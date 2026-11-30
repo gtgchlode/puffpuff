@@ -1,3 +1,216 @@
+# House character reactions — November 24, 2026
+
+Tapping PuffPuff inside his home holds him at the current position and
+uses the official geometric puff morph for about one second, then relaxes him.
+Repeated taps restart the cancellable hold; leaving/backgrounding clears it.
+If he is in bed, keep his reservation and return him to sleep after the puff.
+The fish hit target follows the room camera and leaves furniture placement free.
+PuffPuff and sleeping guests use clean curved eyelids with no iris/glint slivers.
+Small upright Z bubbles drift above actual sleepers, following their positions;
+Reduce Motion shows still bubbles and a still, brief puff pose. Guest wandering
+and bed occupancy remain independent. These effects never change saves or rewards.
+Keep future friends hidden, and preserve all authored eye placement and masters.
+
+# Bud coral — November 23, 2026
+
+This supersedes the mini-board design for fresh attempts. Bud coral replaces all
+32 former mini levels, starting at 150; the other special tiles, footprints,
+tap allowances, 250-level cap and milestone rewards stay unchanged. Levels
+150–151 teach one bud, later boards use two, and 200/220/237/240/247 use three.
+There is no separate board, target pattern, numbered sequence or readiness hint.
+The small center mark changes from a closed bud to an open flower.
+
+A direct tap opens a closed bud only when every existing orthogonal coral
+neighbor is lit BEFORE that tap. Ignore water/pebbles; diagonals do not count.
+The bud itself may be lit or unlit. Every tap still sends the ordinary ripple,
+even if it cannot open. Open buds stay open while their lights keep toggling.
+Win by opening every bud AND lighting every coral. Lighters help light neighbors
+but never open buds. An opening costs a tap and cannot be refunded, including
+when the second same-coral tap opens it; ordinary undo and zero-tap rules remain.
+
+Schema 36 adds optional budCorals/openedBuds and recording initial/frame state.
+Content revision 18 upgrades zero-move mini boards with no purchased hints,
+glimpses, lighters or extra taps, including one already entered. Preserve its
+attempt/life flags. Played or paid-for attempts/checkpoints retain their exact
+mini rules, cells, resources and recordings until Restart or advancing. Legacy UI is a compact compatibility strip. Do not silently reset an
+in-progress phone save. Fresh Replay resets buds; Watch your moves displays the
+recorded openings. Hints minimize the entire order-dependent solution. Future
+Teller shows a final arrangement with the needed bud state. All-held buds remain
+solvable with a direct tap even if their ripple changes no lights.
+
+The introduction and World 2 library lesson are free, skippable, unguided practice:
+explain the neighbor rule and permanent opening once, accept every legal tap,
+and never require a prescribed sequence. New budCoral/budUndoTap local tutorial
+keys do not inherit the rejected mini tutorial. Bud lesson badges use a new ID.
+
+Tests/BudSolutions.json records exact routes and openings. Check with
+scripts/check-bud-corals.sh, check-mini-patterns.sh (retained compatibility),
+check-bloom-layouts.sh, check-bloom-playback.sh, check-future-teller.sh,
+check-glow-extension.sh, check-glow-school.sh, check-bloom-lives.sh and
+check-glow-path.sh, plus the native iOS build. Independent exhaustive BFS covers
+7,680 small-board states. Keep authoring candidates separate until inspected.
+
+# Trail edge and map corrections — November 21, 2026
+
+The Trail button says “Glow.” Keep extra header breathing room (24pt horizontal,
+14pt top, 10pt bottom) around rounded screen corners. Render the whole reef canvas
+behind horizontal safe areas; translate the live safe container into that canvas
+for controls and discoveries. A flat background alone must not fill a side gutter.
+Ignore reserved camera regions outside the cove when arranging discoveries.
+
+Clamp local swimming and action poses using PuffPuff's full sprite envelope,
+including after resizing. Keep area-transition travel continuous. The movable map
+avoids discovery artwork/prices, exits, schools and fold regions at rest. Prefer
+clear positions near its selected corner, shrinking when needed with a 48pt touch
+width where space permits. Start a drag at the visible resting position and retain
+that size until release. Keep the same scene identity, map corner and selection
+through folds. No save schema, progression, pricing or reward changes.
+
+Run check-trail-layouts.sh, check-glow-path.sh and iOS/macOS builds. Added regression
+coverage for asymmetric safe areas, whole-fish bounds, off-canvas camera exclusions,
+corner preference and 960 map placements. Use isolated simulator review saves.
+
+# Adaptive Trail viewport — November 19, 2026
+
+Trail fills the available safe-area width on iPad and wider iPhone windows. Glow
+keeps its separate 560-point board limit. Fit the Trail header to content: one row
+when it fits, the existing compact two-row arrangement otherwise. Do not branch
+or recreate the cove to change layouts; preserve the local swim, selected object,
+map corner and reveal state across resizing. World positions and paths follow the
+whole viewport while coral, discovery and character artwork grow only modestly.
+The mini-map stores its chosen corner rather than pixel offsets, so rotation keeps
+it on the same side. Keep the no-footer Trail and existing bottom safe-area clearance.
+iPhone supports portrait and both landscape directions; iPad retains all orientations.
+
+No save schema, progression, cost, reward, level or artwork-master change accompanies
+this layout pass. Run scripts/check-trail-layouts.sh and check-glow-path.sh, plus
+native iOS/macOS builds. The layout check covers every cove at compact, short/wide,
+tablet and multitasking sizes, including exits, school spacing, map bounds and travel.
+Use isolated simulator fixtures for visual review, never replace a player's save.
+Build with Xcode 27.1 or later for the reserved-region APIs; keep iOS 17 and macOS
+14 deployment targets. On iOS 27.1+, use live division/occlusion regions and their
+margins to keep discoveries, exits, map, school signs and popups clear of a fold.
+Keep drawings and hit targets on the same computed positions. Move discovery
+clusters together, with smaller artwork only when needed to fit a folded pane.
+Measure popup content; cap and scroll it inside one unobstructed pane. Water can
+bleed behind horizontal/bottom safe areas, but interactive controls stay inset.
+The pure layout check includes 800 folded discovery groups and tall popup bounds.
+Xcode 27.2 native iOS/macOS builds pass. Live review passed on iPad portrait/
+landscape, compact iPhone portrait/both landscapes, and Duo outer/flat inner/
+vertical and horizontal partial folds. Treasure selection survives fold/rotation;
+popups move into clear panes; the map retains its corner and still opens there.
+Use the dedicated iOS-27-2-iPhone19-4 runtime for the isolated Duo simulator.
+
+# Map-discovered Glow lessons — November 19, 2026
+
+This supersedes the same-day school locations and numbered lesson unlocks below.
+Glow school is at Coral crossing (lower), reached after roughly 15 Glow wins:
+the shortest path costs 46 Lumes, about 12–16 wins. Shell library is at Shell shelf
+(w2-shell-shelf) in World 2. Keep existing route costs and optional spending.
+An Explore sign enters/discovers each location for free. Explicit discovery enables
+its map book marker and revisit button; merely visiting the cove or completing
+Glow levels does not unlock lessons. World 1 teaches rows, 3x3 bottom corrections
+and 5x5 endings; World 2 teaches directional ripples, links and mini patterns.
+All three lessons at a discovered location are available. Mandatory special-tile
+introductions remain separate. Practice stays free and separate from campaign play.
+
+Save format 35 adds optional firstReef.discoveredSchools world IDs. Preserve older
+progress without automatically discovering a school. Validate each known school's
+visited area; save discovery atomically and roll back access on write failure.
+Discovery changes no Lumes, inventory, clearances, world goals or puzzle state.
+Run check-glow-school.sh, check-glow-path.sh, check-mini-patterns.sh and the native
+build. School checks include actual route pricing, independent discoveries,
+persistence, legacy migration, failure rollback and all existing teaching puzzles.
+
+# Glow schools and solving techniques — November 19, 2026
+
+This supersedes the early same-day lesson-library placement and first two lessons.
+Optional free lessons live at the Glow school at Lagoon edge (start) and the Shell
+library at the World 2 entrance (w2-entry). Both have a book-marked entrance sign
+using the approved blank Affinity sign, and a book marker/visit button on that
+world's explored map. No extra route, paid clearance, reward, save field or world
+gate is added. The Glow header lesson button is removed. Leaving school returns
+to the same saved reef; opening lessons pauses underlying gameplay.
+
+The first lessons teach actual solving techniques: Work down the rows after level
+4; Fix the bottom row (3x3) after 6; Five-wide endings (5x5) after 20. Directional,
+linked and mini-pattern lessons remain after 41/105/149. Guided examples follow
+the taught row method, not the shortest-solution hint order. Unguided challenges
+accept every legal tap. Another cycles all seven valid bottom patterns for each
+size. Reference cards show ON/OFF patterns and top-row correction columns counted
+from the left. Then chase down again. Never present this as a universal rule for
+shaped boards, special tiles or lighter-held coral. A plain, solvable 4x4 board
+needs no bottom correction after chasing; do not apply a 3x3/5x5 table to it.
+
+Lesson state remains disposable, with local practiced badges only. No inventory,
+lives, campaign taps, completion flags or rewards change. New technique IDs rows,
+bottom and fiveWide don't inherit the old ripples/overlap badges. Run
+scripts/check-glow-school.sh and the existing mini-pattern/path checks. Tests cover
+all 512 plain 3x3 starts, 256 larger scrambles, all 14 bottom corrections, every
+guided route, seven practice variants per size, unlocks and entrance/exit spacing.
+
+# Mini patterns and optional Glow lessons — November 19, 2026
+
+This supersedes the old ordered-color mini-board direction. All 32 authored mini
+boards (150–160 and the existing later mini-board levels) use miniPatternMatching.
+miniCells is their static four-light ON/OFF target, mapped to miniColorCorals with
+matching colors and numbers. Every normal ripple can help. Match all four at once;
+miniStep then latches at 1 and stays matched while the player lights the whole reef.
+There is no next-color instruction or prescribed opening. Matching spends the usual
+tap; that checkpoint cannot be refunded by an immediate second tap. Other undo rules
+and the zero-tap block remain. Lighters cannot hold an OFF target on before the match.
+
+Schema 34 and content revision 17 preserve started/completed legacy attempts and
+checkpoints, resources and recordings. Only untouched boards, fresh visits and Restart
+adopt new targets. Keep the legacy sequence decoder/rules for these retained attempts.
+Hints minimize the whole two-stage solution. Future Teller shows the final reef with
+the match already completed. Replay shows target/current lights together and pauses
+at the matching frame; Play continues. Free replay resets both goals.
+
+Glow lessons are optional and free from the Glow header after completing level 4.
+Unlock ripples/overlap/directions/links/pattern after levels 4/10/41/105/149. Each has a
+guided example and an unguided challenge. Use isolated puzzle values, never inventory,
+lives, rewards or campaign saves. Local practiced badges use puffpuff.strategy.finished;
+Debug reset clears them. A new miniPattern tutorial preference lets existing players
+see the redesigned introduction. The numbered level 150 remains a normal puzzle.
+
+Tests/MiniPatternSolutions.json records exact routes and counts. Independent BFS checks
+20,160 starting states/targets and three rule combinations against the production
+solver. Run scripts/check-mini-patterns.sh with layout, playback and Future Teller
+checks. scripts/make-mini-patterns.swift writes candidate JSON/audit to explicit output
+paths; inspect before replacing authored content. Earlier level-generation scripts
+predate this revision: preserve these approved mini targets if authoring later levels.
+
+# Direct house interaction — November 15, 2026
+
+Room furniture uses tap to interact and press-and-hold/drag to move; releasing a
+valid placement saves it. Rug and heart chandelier are ordinary free owned items,
+with the same crate placement/storage controls, never visibility switches. Their
+editable Affinity masters remain in Design/CoralHome/Modular-Room. Windows are fixed.
+Keep legacy hiddenDecorations readable as stored furniture. Optional decorationPlacements
+stores new positions without changing purchases, balances or puzzle/trail progress.
+The shellSeat saved ID now displays Shell bed. Tapping an available bed makes
+PuffPuff swim to its cushion and lie down with closed eyes. A reservation covers
+approach and rest for either PuffPuff or a visiting friend; never evict a friend by
+tapping the bed. Guests choose bed visits on their own wander schedule. Moving or
+storing the bed releases occupancy, and tapping elsewhere gets PuffPuff up. These
+are presentation interactions with no rewards. Keep unavailable future friends hidden.
+
+# Life refill Live Activity — November 10, 2026
+
+Natural lives refill every 10 minutes up to five. Preserve an existing saved
+nextLifeAt deadline, including an older five-minute deadline; subsequent intervals
+use ten minutes. No save-schema change, reset, extra grants or changes to losses.
+iOS 17+ has a local ActivityKit/WidgetKit extension for Dynamic Island and Lock
+Screen. It shows the saved next-life countdown and PuffPuff with the custom heart
+when ready. Use approved PipPaths, not new character artwork. Full/overflow balances
+and active unlimited lives hide the activity. Respect system settings and dismissal.
+Only committed state drives the activity; failed/blocked saves cannot show a new
+grant. The widget never reads or writes the game save. No push server, background
+timer entitlement or notification permission. iOS controls stale-state redraw while
+suspended; the system countdown stops at zero. Reconcile elapsed refills through
+the existing save logic when active. macOS 14 remains supported without ActivityKit.
+
 # App Store title — November 9, 2026
 
 The exact App Store listing title is **PuffPuff: Glow Puzzle**. This is a store-only name.
@@ -14,8 +227,15 @@ Tap goals to read the short story. No visible Bubba name/fish target in World 1.
 House visits unlock after restoring home; grandfather any existing owned furniture.
 The shop still requires completed World 1. Treasure and furniture stay optional.
 
-World 2 The Hidden Reef will rescue Bailey (the clownfish previously called Bubba).
-Turtle reunion and Seabiscuit move to later planned worlds. Only World 1 is playable.
+World 2 The Hidden Reef is a search for Bailey (the clownfish previously called
+Bubba), like World 1's search for the cottage. After World 1 is complete, PuffPuff
+can explore its shell-shelf/kelp-pocket fork, backtrack, and tap free shell clues
+for short thought-bubble hints toward Bailey. The clues are not a checklist. Both
+trails share the existing saved exploration and Lume costs; preserve all prior
+progress. Use the Three-Quarter layers for Bailey, articulated like
+PuffPuff with continuous fin, eye and body motion; do not swap/crossfade profiles. Turtle
+reunion and Seabiscuit move to later planned worlds; only the first two worlds are
+playable.
 Never ship draft friend artwork before the user approves it, or rename the official
 PuffPuff. Old Affinity layer names remain intact while the user edits the drafts.
 
@@ -73,14 +293,53 @@ Controls stay outside the room camera in a bounded scrolling tray. New editable 
 Design/CoralHome/Coral-Cottage-Spacious-Room.af, matching SVG/PNG. Original exterior,
 older interiors and all user-editable rescue-character drafts remain preserved.
 
-# Character artwork hold — November 7, 2026
+# Character artwork approval — November 11, 2026
 
-The user is perfecting the Affinity character designs. DO NOT import or show any new
-rescue character artwork in the game until the user explicitly approves the finished
-masters. Reef-Friends-Family-Draft.af is an editable draft with larger adult-turtle
-proportions, not approved game art. Prior color/style sheets remain untouched.
-The rescue story/save state and house stay; visitor rendering is pending art approval.
-This instruction supersedes the character integration notes below.
+November 21 linework cleanup: latest editable master is
+Design/RescueFriends/Three-Quarter/Linework-Refined/Reef-Friends-Refined-Linework.af,
+with matching SVG, individual sprites, previews and untouched user-edit source.
+The live Affinity edits are authoritative: preserve Bailey, Mama Turtle and
+Seabiscuit's adjusted eye positions/sizes. Baby Turtle's face was separately
+repaired at the user's request. Body/tail bands and shell details use vector
+clips beneath continuous outer ink; highlights must not cross silhouettes.
+Keep these clips in native rendering and preserve named swim joints/pivots.
+Closed blinks blend to smooth lid curves instead of flattened iris/glint slivers.
+Default app sprites remain in Three-Quarter/Sprites; import with
+scripts/import-reef-friend-art.py. Do not rerun the original pose generator over
+these refinements. Earlier front/profile/three-quarter masters remain intact.
+
+November 12 update: the user requested an additional three-quarter pose set,
+sideways bodies with both eyes looking toward the player like PuffPuff. Use
+Design/RescueFriends/Three-Quarter/Sprites as the default swimming artwork.
+Preserve every earlier front/profile SVG, PNG, catalog asset and Affinity master.
+ReefFriendPose.front retains the original front rig; do not swap poses mid-swim.
+The new pose groups carry named motion joints so their markings stay attached.
+Match companion outline weight to PuffPuff in screen space, independent of each
+sprite's crop/size. ReefFriendSprite.outlineReferenceWidth receives PuffPuff's
+canvas width in companion scenes (including camera scale). The renderer reads
+his authored body stroke; keep the originals and black friend outlines intact.
+House guests roam independently through room coordinates on their own random
+swim/rest schedule. Never derive guest targets or timing from PuffPuff's swims,
+position, idle timer, taps, camera focus or furniture selection. ReefGuestSwim is
+presentation state only. Mirror the same three-quarter rig to face left/right,
+retaining that direction at rest; do not use profile swaps or a zero-width flip.
+Pause/backgrounding and Reduce Motion settle guests at their visible positions.
+The old front-only direction below is superseded by this three-quarter default.
+
+The user approved the selected front/profile character sprites in
+Design/RescueFriends/Front-and-Profile/Eye-Colors/Sprites. The user rejected the
+front/profile crossfades and whole-image floating. Use continuous front-facing
+native layers with attached fins/flippers, blinking eyes, glances and subtle
+breathing, following PipRenderer/PipChoreography. ReefFriendArtwork.swift supplies
+the shared motion; scripts/import-reef-friend-art.py imports the approved SVGs.
+Travel uses eased glides with rests, never an orbit or a pose-image cutaway.
+Bailey can appear in the
+playable Hidden Reef and sometimes swim alongside PuffPuff at home after rescue.
+Keep Bailey's rescue animation moving away from the discovery cove. Do not invent
+Bailey's interaction sayings until the user chooses them. Baby Turtle, Mama Turtle
+and Seabiscuit stay hidden until their later worlds are playable. Keep using the
+shared friend swim treatment and preserve vulture-fish art. Do not alter Affinity
+masters. Reef-Friends-Family-Draft.af remains unapproved draft art.
 
 # Reef rescue and home — November 7, 2026
 
@@ -148,7 +407,7 @@ The user's edited `Design/PuffPuff/PuffPuff-Official.af` is the official charact
 
 Use the round, puffed pose during Bloom play, then gently deflate to the elongated happy pose on completion. The large far-left fan is the tail in both poses; the two smaller ribbed fans are the side fins. `scripts/import-puffpuff-art.py` converts the official SVG into native layers in `Art/PipPaths.swift`. `PipView` adds animation relative to the approved resting poses. Reuse the existing Rossark-derived clock and honor Reduce Motion. The corals still have no faces.
 
-Remove only the circular tile perimeter (including the membrane border and coral hover rim). Preserve the original coral colors, contrasting veins/dots, subtle shadow/glow, watery interior and small lit sparkle. Do not wash the coral fill toward its highlight color: that hides the details. Keep the separate targeted gold hint halo. Unlit coral stays still and muted; pebbles remain grey and noninteractive. Undo was intentionally removed. Keep Restart, and consult the mechanics checklist for the more generous tap budgets. Apply future budget changes to both the active board and bloomResumePuzzle without erasing the player’s attempt.
+Remove only the circular tile perimeter (including the membrane border and coral hover rim). Preserve the original coral colors, contrasting veins/dots, subtle shadow/glow, watery interior and small lit sparkle. Do not wash the coral fill toward its highlight color: that hides the details. Keep the separate targeted gold hint halo. Unlit coral stays still and muted; pebbles remain grey and noninteractive. The dedicated Undo button was intentionally removed; immediately tapping the same coral again can still reverse its last counted tap, as documented below. Keep Restart, and consult the mechanics checklist for the more generous tap budgets. Apply future budget changes to both the active board and bloomResumePuzzle without erasing the player’s attempt.
 
 ## First Trail prototype
 
@@ -170,7 +429,7 @@ Bloom-earned Glow lights the reef locally when a hiding place is uncovered. Each
 
 Bonus golf fits its whole fairway on screen, with the tee and home visible together. Keep the reward ladder collapsed initially, available through the gift button. Opening Trail defaults to close-up exploration (except an already collected bonus); Bonus putt resumes an existing attempt, while Retry explicitly starts a fresh one. Keep hit areas at least 44 points. Use the adaptive Lagoon/Deep Sea palette and organic controls. Timed Bloom lives and a stored 15-minute unlimited-lives boost are implemented; unlimited taps remains backlog.
 
-`Design/Trail/First-Reef-Art.af` is the new editable Affinity master for kelp, sand, enemy fish, food and mint/coral/gold chests (closed and open). The matching SVG and native TrailArt paths share the same base geometry. A runtime hooked-beak/hooded-brow overlay and slow circling patrol make enemy fish read as scavengers; preserve the user-editable Affinity master and later user edits. Kelp fronds, their leaves and veins move together around individual root pivots, with staggered 8- and 12-second currents; the roots and sand stay still. Lit Bloom coral has a small rooted bend, branch sway and breathing motion. Sleepy coral and pebbles stay still. Both use the shared 48-second ocean clock with matching loop endpoints and no new timers; Reduce Motion disables motion, pause freezes it.
+`Design/Trail/First-Reef-Art.af` is the new editable Affinity master for kelp, sand, enemy fish, food and mint/coral/gold chests (closed and open). The matching SVG and native TrailArt paths share the same base geometry. Native Affinity paths give the scavenger school bare russet heads, narrow wary eyes, hooked bills and ragged mantles. Animate tail, fins, gills, blinking, glances, breathing and a slight body roll with the shared ReefMotion/PipChoreography loop. Keep the school loosely clustered as fish paddle and drift by a few pixels on independent current arcs; a scare sends them darting outward without circling. Preserve the user-editable Affinity master and later user edits. Clearing the main Kelp grove gate reveals a trampled shell-roof home clue; the first reef is a search for PuffPuff’s home. Kelp fronds, their leaves and veins move together around individual root pivots, with staggered 8- and 12-second currents; the roots and sand stay still. Lit Bloom coral has a small rooted bend, branch sway and breathing motion. Sleepy coral and pebbles stay still. Both use the shared 48-second ocean clock with matching loop endpoints and no new timers; Reduce Motion disables motion, pause freezes it.
 
 `Design/CoralHome/Coral-Cottage.af` is the editable house master; the matching SVG and native `CoralHomeArt.swift` contain the same 52 layers. Respect later user edits to this master. The current generated SVG/native geometry comes from `scripts/make-coral-home.py`.
 
@@ -190,7 +449,7 @@ Vary board shapes and tile types independently. New mechanics join the available
 
 Up/down coral flips itself and the immediately adjacent coral above and below. It never reaches sideways, diagonally, across open water, or through a pebble. Other coral can still affect it normally. Use the centered ↕ icon in both lit and sleepy states, with an accessible up-and-down label. `CoralPuzzle.verticals` is optional for old saves; include it in hints, validation, authored solutions and content migration. Levels 36, 37 and 38 have one, one and two vertical tiles respectively, with three legal introductions that use the new tile. It returns at 45 and remains available for selective use indefinitely in later designs; do not retire it after the introduction or require it everywhere. Keep ordinary coral and familiar shapes in the mix.
 
-New mechanics may have short, unnumbered practices. The vertical practice opens before the player's first board containing vertical coral, uses local demonstration state only, and spends/grants nothing. One tap shows the center, above and below changing while side neighbors stay as they were. Skip/Play or dismissal records the local `puffpuff.tutorial.verticalCoral` preference. The practice is separate from levels 36–38 and pauses the underlying gameplay. Respect Reduce Motion. The numbered levels remain regular puzzles with normal rewards.
+New mechanics may have short, unnumbered practices. The vertical practice opens before the player's first board containing vertical coral, uses local demonstration state only, and spends/grants nothing. One tap shows the center, above and below changing while side neighbors stay as they were. Skip/Play or dismissal records the local `puffpuff.tutorial.verticalCoral` preference. Pebbles (21), open-water gaps (27) and left/right coral (41) also get one free practice before their first appearance, using `puffpuff.tutorial.pebbles`, `puffpuff.tutorial.gaps` and `puffpuff.tutorial.horizontalCoral`. Each practice pauses gameplay and uses isolated demo state. The practices are unnumbered; the numbered levels remain regular puzzles with normal rewards. Debug reset clears these tutorial preferences. Respect Reduce Motion.
 
 ## Directional coral artwork
 
@@ -415,7 +674,7 @@ When the inline Hint supply panel opens, scroll its own bottom anchor into view 
 
 Compact paid-action popups retain only the centered action title and N Glow button; opened receipts have no Found heading or X. Tapping outside dismisses without triggering an underlying purchase, exit or map; open-water taps can still send Puff Puff swimming. Receipt info stays available. Keep actual useful gameplay rules in item descriptions; odds, hidden reward schedules and replay/win counters are internal only.
 
-After a snack is eaten, draw the official food stem/leaves above its open chest. Enemy schools use the exact edited fish layers, visibly brighter above the water shadow, with slow staggered 16-second orbits around planted kelp and the existing flee action. Shared ocean time pauses; Reduce Motion holds still. Preserve the Affinity masters and importer metadata.
+After a snack is eaten, draw the official food stem/leaves above its open chest. Enemy schools use the edited vulture-fish layers, animated with the shared 48-second ocean clock and PuffPuff fin/tail/blink choreography. Fish keep a fixed loose-school formation while paddling in place, then dart outward on a scare; do not use circular motion. Shared ocean time pauses; Reduce Motion holds still. Preserve the Affinity masters and importer metadata.
 
 Sand/kelp coral and passage clearances now grant one authored surprise supply (shot, hint, life, lighter or current adder), recorded by stable object ID in firstReef.clearingRewards with the Glow debit. Only new paid finds award it; old discoveries never receive retroactive supplies. Show the actual prize with brief bubbles and a read-only receipt. No Bloom celebration. Original chest/snack rewards and required-path prices remain intact.
 
@@ -497,7 +756,7 @@ Enemy holes capture once the fish passes into the opening regardless of speed; p
 
 ## Eight shots and tap refunds — November 6, 2026
 User selected EIGHT shots for first-trail multi-shot enemies, superseding the provisional six. Preserve kelp four and timed-school one. Upgrade unfinished four/six-shot enemy attempts to eight without resetting positions, captured fish or spent tokens.
-Bloom: immediately tapping the same coral again reverses that paid tap, restores its board state, and returns one tap to the allowance. The reversal itself costs no tap; two recorded clicks net zero counted taps. Then that reversal pair closes, so a third tap spends one again. A different coral starts a new reversible tap; a successful lighter clears reversal eligibility. Hints and inspection do not change the board. Both real and practice games use this rule. At zero taps, only the immediately reversible coral remains tappable. A reversal refunds taps only, never a heart; preserve existing once-per-attempt loss handling.
+Bloom: immediately tapping the same coral again reverses that paid tap, restores its board state, and returns one tap to the allowance. The reversal itself costs no tap; two recorded clicks net zero counted taps. Then that reversal pair closes, so a third tap spends one again. A different coral starts a new reversible tap; a successful lighter clears reversal eligibility. Hints and inspection do not change the board. Both real and practice games use this rule. At zero taps, only the immediately reversible coral remains tappable. A reversal refunds taps only, never a heart; preserve existing once-per-attempt loss handling. After level 5, show the undo explanation once on the first refundable reversal. Show it again only after six consecutive taps on the same coral during a level. Keep mini-board behavior out of that reminder; after mini-board play is introduced, a separate one-time popup explains that a mini-board advance cannot be undone.
 Keep puzzle.moves as the full physical tap count and recording as all actual actions in order. Optional countedMoves/undoTap in format 26 preserve the allowance and eligibility across relaunch/checkpoints; legacy attempts retain their existing counts without invented refunds. Tap refills use counted taps. Progression uses the board and counted allowance, so a large recorded total cannot block an otherwise valid win. Pearl efficiency and bestBloomMoves retain the actual-tap score. Save lastBloomTapTotals (total/count) per successful campaign level for future Pro statistics, with no new Pro purchase/UI or retrospective invented counts. Free practice never writes statistics, rewards or lives.
 
 
@@ -536,3 +795,85 @@ Levels 1–100 and their saved attempts remain unchanged. Levels 101–185 are a
 
 ## Century Reef special level — November 9, 2026
 Level 100 is the 6×6 Century Reef, marked SPECIAL LEVEL in Bloom and preserved as a milestone. It uses existing row, column, up/down, left/right, diagonal, burst and pebble mechanics. The bonus reward types/payouts are not yet decided; do not invent or grant them. Save validation permits size 6 for this board. Keep existing started attempts intact; untouched level 100 and fresh replays use the oversized content.
+
+## Movable cover artwork approved — November 12, 2026
+The user approved Design/Powerups/Movable-Cover.svg: clear sea-glass dome, shell
+handle and gold rim. Movable-Cover-Approved-Sheet.svg/.png records its appearance
+over lit/unlit coral and at board scale. Preserve Protective-Cover.svg and all
+earlier artwork. The cover is a board-supplied, permanent, freely movable piece
+that blocks changes to its current coral; it is not a consumable or reward.
+Introduce it at 201, superseding the earlier after-185 timing. Levels 186–200
+use existing mechanics only. The extension plan has exactly 16 mini-board levels
+within 201–250: 207, 210, 213, 216, 217, 218, 220, 226, 229, 232, 236, 237, 238,
+240, 244 and 247. Level 250 is approved as a 6×6 milestone; extra bonuses remain
+undecided. The extension is implemented as described below.
+
+## Glow through 250 — November 13, 2026
+Levels 186–250 are authored in Resources/BloomLevels.json. All original 1–185
+entries remain unchanged. The full approved mix and exact shortest tap counts
+are in BLOOM_LEVEL_GUIDE.txt and GLOW_LEVELS_186-250.txt; one verified minimum-tap
+route per new board is in Tests/Glow186-250Solutions.json. Preserve these mixes,
+including the 16 mini-board levels listed above. 200 and 250 are marked 6×6
+milestones; no extra milestone bonuses are granted while those remain undecided.
+Allowances are 42 through 199, 40 at 200–209, 38 at 210–219, 36 at 220–229,
+34 at 230–239, 32 at 240–249 and 30 at 250. Do not lower existing started boards.
+Cover levels are 201–205, 221–223, 225, 241, 243 and 246. The first two teach it
+in 3 and 4 taps; later cover reefs use shaped footprints with at most 16 coral.
+The permanent cover always occupies a coral, blocks every flip to that coral,
+and moves for free through Move cover then a destination tap. Tapping its coral
+normally still sends that coral's ripple. It cannot be removed or consumed.
+A covered sleepy coral cannot receive a lighter. Moving the cover ends the
+previous tap's undo eligibility; it does not unlock a second immediate Restart.
+At zero taps, both undo and cover movement are blocked. Restore cover state on
+restart, relaunch, checkpoints and free replay. A paid hint first marks a cover
+destination with × and then reveals the tap, without a second hint charge.
+Future Teller includes the ending's cover position. Playback records free cover
+moves without counting them as coral taps. Save format 33 protects these rules;
+older boards, balances, Trail state and completion history migrate unchanged.
+The exact cover solver uses exhaustive BFS on bounded authored footprints and
+counts coral taps only. Cover/mini-board combinations are not authored here.
+Run scripts/check-glow-extension.sh along with the existing layout, playback,
+lives, Future Teller, testing-access and Glow-path regression checks.
+
+
+## House floor, ceiling and room artwork — November 19, 2026
+Floor furniture must keep its entire contact footprint inside the curved sand
+floor, including during drags and at every zoom. ReefHomeGeometry follows the
+Affinity floor contour; bed/lamp bases, planter root and rug have distinct
+footprints. Chandelier placement follows the ceiling and its cord changes
+length; interaction swings the cord and pendant from the fixed ceiling anchor.
+Keep legacy saved room coordinates readable; clamp their displayed positions
+without resetting progress, ownership or resources. New moves use floor bounds
+and visible-item collision checks. Save format remains unchanged.
+House navigation keeps zoom/pan; do not restore the four area shortcut icons.
+Sand details and reef-window scenery are clipped inside their outlines.
+Design/CoralHome/Sand-Reef-Room contains the new editable Affinity master and
+matching SVG/native preview. Preserve the previous Modular-Room artwork.
+Moonlit-Pearl/Linework-v3 contains the latest furniture art and redesigned
+fountain; this collection is still design-only. Preserve older masters.
+Check scripts/check-glow-path.sh and scripts/check-house-rest.sh for room
+placement, legacy saves, move/store/reload, rollback and rest behavior.
+
+
+## Concealed cottage room — November 19, 2026
+Remove the decorative ceiling ribs and empty alcove/sill from the house.
+The right wall now has a partly collapsed plaster section and rubble pile
+concealing a future room. The user chose discovery after a later world,
+not after Bailey; the exact world/condition is undecided. Keep it closed
+and noninteractive until that progression is designed. Do not invent
+an unlock level, payment, or reward. RescueArt.hiddenRoomWall is separate
+from the fixed architecture to support its eventual reveal.
+Confirmed direction and bounds: the passage is IN THE RIGHT SIDE WALL,
+with rubble spilling LEFT into the existing room and the future room
+continuing right. Keep ALL artwork INSIDE THE COTTAGE EXTERIOR OUTLINE.
+It crosses the inner side-wall boundary, not the cottage silhouette.
+Do not make a front-facing hole or an alcove. The cavity and rubble use
+the exterior clip, with the cottage perimeter drawn above them.
+Floor furniture constraints remain unchanged.
+Latest editable master: Design/CoralHome/Sand-Reef-Room/Hidden-Room-Wall/
+Grounded-Rubble/Coral-Cottage-Grounded-Rubble.af, with matching SVG
+and native preview. November 21 cleanup: no broad platform-like shadow or
+protruding passage-floor polygon. The recess ends behind the rear stones;
+small pale contact shadows ground the rubble on sand. Keep the lower
+side-wall rim continuous beneath the rubble.
+Preserve earlier room masters. Floor constraints and saves are unchanged.

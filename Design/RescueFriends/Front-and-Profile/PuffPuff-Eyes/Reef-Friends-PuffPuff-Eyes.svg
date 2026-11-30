@@ -1,0 +1,346 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+  <title>PuffPuff friends — rounded expressive eyes, front and profile</title>
+  <desc>Vector recreation of the revised concept sheet. Bailey, baby Bubba, baby and mama turtles, and Seabiscuit. Furniture keeps soft blue-green outlines. Each feature is a named editable vector shape.</desc>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <rect id="Mint-background" x="0" y="0" width="1600" height="1040" fill="#D0EEE2" />
+  <g id="Bailey-profile" transform="translate(50.00 1.00) scale(1.0)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Bailey-profile--Bailey-profile" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Bailey-profile--tail" d="M 91 143 C 67 143 43 122 20 128 Q 35 162 20 201 C 46 204 67 186 94 181 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-profile--tail-white-band" d="M 25 129 Q 42 162 26 200 L 40 198 Q 56 164 41 132 Z" fill="#FFF4D6" stroke="#111510" stroke-width="2.7" />
+      <path id="Bailey-profile--dorsal-fin" d="M 111 119 C 110 91 147 79 173 101 C 194 84 220 91 227 119 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-profile--belly-fin" d="M 144 205 C 153 235 180 241 201 216 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-profile--body" d="M 77 165 C 93 127 124 108 166 106 C 218 101 266 119 281 153 C 298 187 270 209 225 219 C 166 233 106 208 77 165 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-profile--belly-color" d="M 87 180 C 138 193 220 202 284 160 C 297 189 266 212 224 218 C 168 229 114 207 87 180 Z" fill="#FFC66B" stroke="none" />
+      <path id="Bailey-profile--rear-white-band" d="M 112 126 C 123 148 117 175 105 192 L 124 203 C 143 166 140 135 133 115 Z" fill="#FFF7DF" stroke="#111510" stroke-width="3.3" />
+      <path id="Bailey-profile--front-white-band" d="M 192 107 C 181 137 186 184 206 223 L 226 219 C 208 182 204 133 217 110 Z" fill="#FFF7DF" stroke="#111510" stroke-width="3.3" />
+      <path id="Bailey-profile--body-outline" d="M 77 165 C 93 127 124 108 166 106 C 218 101 266 119 281 153 C 298 187 270 209 225 219 C 166 233 106 208 77 165 Z" fill="none" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-profile--side-fin" d="M 155 169 C 140 156 125 165 126 178 C 131 190 151 186 163 178 Z" fill="url(#gold)" stroke="#111510" stroke-width="3" />
+      <path id="Bailey-profile--fin-ray" d="M 131 176 L 155 172" fill="none" stroke="#FFE9AD" stroke-width="3" />
+      <g id="Bailey-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bailey-profile--warm-white" cx="253" cy="149" rx="20.900000000000002" ry="22.744117647058825" fill="#FFFEF6" stroke="#111510" stroke-width="2.7661764705882357" />
+        <ellipse id="Bailey-profile--colored-iris" cx="255.508" cy="149.90976470588237" rx="13.585000000000003" ry="15.238558823529415" fill="#63B8DE" stroke="#111510" stroke-width="1.4752941176470589" />
+        <ellipse id="Bailey-profile--dark-pupil" cx="256.135" cy="150.2281823529412" rx="8.987" ry="10.007411764705884" fill="#172326" stroke="none" />
+        <ellipse id="Bailey-profile--large-glint" cx="259.8134" cy="144.7013617647059" rx="3.0723000000000003" ry="3.502594117647059" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bailey-profile--small-glint" cx="251.8296" cy="155.75500294117649" rx="1.1077000000000001" ry="1.1144617647058825" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Bailey-profile--cheek" cx="269" cy="179" rx="8" ry="5" fill="#F6AF9B" stroke="none" />
+      <path id="Bailey-profile--smile" d="M 274 188 Q 280 192 284 187" fill="none" stroke="#111510" stroke-width="2.5" />
+      <path id="Bailey-profile--forehead-glint" d="M 151 117 Q 165 112 178 114" fill="none" stroke="#FFE8B3" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Bailey-profile-label" x="200" y="304" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Bailey · profile</text>
+  <g id="Bailey-front" transform="translate(477.00 28.00) scale(0.82)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Bailey-front--Bailey-front" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Bailey-front--top-fin" d="M 134 81 C 129 47 166 42 167 80 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-front--lower-fin" d="M 133 224 C 134 254 165 260 172 225 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-front--left-fin" d="M 91 151 C 68 136 43 138 44 157 C 46 180 65 194 80 184 L 100 171 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-front--right-fin" d="M 91 151 C 68 136 43 138 44 157 C 46 180 65 194 80 184 L 100 171 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+      <path id="Bailey-front--left-fin-glint" d="M 61 153 Q 57 164 69 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+      <path id="Bailey-front--right-fin-glint" d="M 239 153 Q 243 164 231 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+      <ellipse id="Bailey-front--white-body-band" cx="150" cy="153" rx="74" ry="78" fill="#FFF4D7" stroke="#111510" stroke-width="4" />
+      <ellipse id="Bailey-front--orange-face" cx="150" cy="159" rx="65" ry="66" fill="url(#orange)" stroke="#111510" stroke-width="3" />
+      <path id="Bailey-front--lower-face-warmth" d="M 95 184 Q 150 211 205 184 C 196 213 175 225 150 225 C 125 225 104 213 95 184 Z" fill="#FFC466" stroke="none" />
+      <g id="Bailey-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bailey-front--warm-white" cx="124" cy="146" rx="19.549999999999997" ry="21.275" fill="#FFFEF6" stroke="#111510" stroke-width="2.5875" />
+        <ellipse id="Bailey-front--colored-iris" cx="125.46625" cy="146.851" rx="12.707499999999998" ry="14.25425" fill="#63B8DE" stroke="#111510" stroke-width="1.38" />
+        <ellipse id="Bailey-front--dark-pupil" cx="126.05275" cy="147.14885" rx="8.4065" ry="9.360999999999999" fill="#172326" stroke="none" />
+        <ellipse id="Bailey-front--large-glint" cx="129.49355" cy="141.979025" rx="2.8738499999999996" ry="3.27635" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bailey-front--small-glint" cx="122.02545" cy="152.318675" rx="1.03615" ry="1.042475" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Bailey-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bailey-front--warm-white" cx="176" cy="146" rx="19.549999999999997" ry="21.275" fill="#FFFEF6" stroke="#111510" stroke-width="2.5875" />
+        <ellipse id="Bailey-front--colored-iris" cx="177.46625" cy="146.851" rx="12.707499999999998" ry="14.25425" fill="#63B8DE" stroke="#111510" stroke-width="1.38" />
+        <ellipse id="Bailey-front--dark-pupil" cx="178.05275" cy="147.14885" rx="8.4065" ry="9.360999999999999" fill="#172326" stroke="none" />
+        <ellipse id="Bailey-front--large-glint" cx="181.49355" cy="141.979025" rx="2.8738499999999996" ry="3.27635" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bailey-front--small-glint" cx="174.02545" cy="152.318675" rx="1.03615" ry="1.042475" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Bailey-front--left-cheek" cx="111" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+      <ellipse id="Bailey-front--right-cheek" cx="189" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+      <path id="Bailey-front--smile" d="M 135 187 Q 150 204 165 187" fill="none" stroke="#111510" stroke-width="3.6" />
+      <path id="Bailey-front--forehead-glint" d="M 127 106 Q 145 98 159 102" fill="none" stroke="#FFE7B3" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Bailey-front-label" x="600" y="304" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Bailey · front</text>
+  <g id="Bubba-profile" transform="translate(904.00 55.00) scale(0.64)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Bubba-profile--Bubba-profile" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Bubba-profile--tail" d="M 102 144 C 77 143 57 128 39 134 Q 49 160 39 186 C 63 191 82 177 106 178 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-profile--tail-white-band" d="M 44 135 Q 58 159 45 186 L 60 184 Q 72 161 60 138 Z" fill="#FFF5D4" stroke="#111510" stroke-width="2.5" />
+      <path id="Bubba-profile--dorsal-fin" d="M 126 103 C 124 78 159 72 181 99 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-profile--lower-fin" d="M 147 216 Q 156 243 178 228 L 189 213 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-profile--body" d="M 92 163 C 101 124 124 101 166 97 C 210 89 255 111 269 145 C 287 183 258 219 214 226 C 155 237 106 206 92 163 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-profile--cream-belly" d="M 100 175 C 144 194 221 204 275 161 C 279 197 248 222 210 224 C 161 229 119 205 100 175 Z" fill="#FFCA68" stroke="none" />
+      <path id="Bubba-profile--rear-white-band" d="M 120 119 Q 137 158 112 195 L 130 208 C 154 165 147 128 141 105 Z" fill="#FFF7DE" stroke="#111510" stroke-width="3" />
+      <path id="Bubba-profile--front-white-band" d="M 184 96 C 171 136 180 197 201 228 L 217 225 C 199 185 195 130 208 101 Z" fill="#FFF7DE" stroke="#111510" stroke-width="3" />
+      <path id="Bubba-profile--body-outline" d="M 92 163 C 101 124 124 101 166 97 C 210 89 255 111 269 145 C 287 183 258 219 214 226 C 155 237 106 206 92 163 Z" fill="none" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-profile--side-fin" d="M 143 183 C 122 173 114 187 123 201 C 136 207 151 199 154 192 Z" fill="url(#gold)" stroke="#111510" stroke-width="3" />
+      <path id="Bubba-profile--fin-glint" d="M 128 186 L 143 191" fill="#FFF0B7" stroke="#FFE5A0" stroke-width="2.5" />
+      <g id="Bubba-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bubba-profile--warm-white" cx="239" cy="146" rx="25.3" ry="27.53235294117647" fill="#FFFEF6" stroke="#111510" stroke-width="3.348529411764706" />
+        <ellipse id="Bubba-profile--colored-iris" cx="242.036" cy="147.10129411764706" rx="16.445" ry="18.446676470588237" fill="#B98453" stroke="#111510" stroke-width="1.7858823529411765" />
+        <ellipse id="Bubba-profile--dark-pupil" cx="242.795" cy="147.48674705882354" rx="10.879" ry="12.114235294117647" fill="#172326" stroke="none" />
+        <ellipse id="Bubba-profile--large-glint" cx="247.24779999999998" cy="140.79638529411767" rx="3.7191" ry="4.239982352941176" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bubba-profile--small-glint" cx="237.58319999999998" cy="154.1771088235294" rx="1.3409" ry="1.349085294117647" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Bubba-profile--cheek" cx="258" cy="181" rx="8" ry="5" fill="#F5AA99" stroke="none" />
+      <path id="Bubba-profile--smile" d="M 258 193 Q 266 196 271 191" fill="none" stroke="#111510" stroke-width="2.4" />
+      <path id="Bubba-profile--head-glint" d="M 161 106 Q 170 102 178 103" fill="none" stroke="#FFE8B3" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Bubba-profile-label" x="1000" y="304" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Bubba · profile</text>
+  <g id="Bubba-front" transform="translate(1322.00 73.00) scale(0.52)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Bubba-front--Bubba-front" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Bubba-front--top-fin" d="M 134 89 C 129 47 166 42 167 89 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-front--lower-fin" d="M 133 224 C 134 254 165 260 172 225 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-front--left-fin" d="M 95 155 C 65 141 57 156 66 177 Q 74 190 96 180 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bubba-front--right-fin" d="M 95 155 C 65 141 57 156 66 177 Q 74 190 96 180 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+      <path id="Bubba-front--left-fin-glint" d="M 73 157 Q 69 166 79 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+      <path id="Bubba-front--right-fin-glint" d="M 227 157 Q 231 166 221 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+      <ellipse id="Bubba-front--white-body-band" cx="150" cy="153" rx="74" ry="74" fill="#FFF4D7" stroke="#111510" stroke-width="4" />
+      <ellipse id="Bubba-front--orange-face" cx="150" cy="157" rx="65" ry="63" fill="url(#orange)" stroke="#111510" stroke-width="3" />
+      <path id="Bubba-front--lower-face-warmth" d="M 95 184 Q 150 207 205 184 C 196 209 175 220 150 220 C 125 220 104 209 95 184 Z" fill="#FFC466" stroke="none" />
+      <g id="Bubba-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bubba-front--warm-white" cx="122" cy="149" rx="23.0" ry="25.029411764705884" fill="#FFFEF6" stroke="#111510" stroke-width="3.0441176470588234" />
+        <ellipse id="Bubba-front--colored-iris" cx="123.725" cy="150.00117647058823" rx="14.950000000000001" ry="16.769705882352945" fill="#B98453" stroke="#111510" stroke-width="1.6235294117647057" />
+        <ellipse id="Bubba-front--dark-pupil" cx="124.41499999999999" cy="150.35158823529412" rx="9.89" ry="11.012941176470589" fill="#172326" stroke="none" />
+        <ellipse id="Bubba-front--large-glint" cx="128.463" cy="144.2694411764706" rx="3.381" ry="3.854529411764706" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bubba-front--small-glint" cx="119.67699999999999" cy="156.43373529411764" rx="1.2189999999999999" ry="1.2264411764705883" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Bubba-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Bubba-front--warm-white" cx="178" cy="149" rx="23.0" ry="25.029411764705884" fill="#FFFEF6" stroke="#111510" stroke-width="3.0441176470588234" />
+        <ellipse id="Bubba-front--colored-iris" cx="179.725" cy="150.00117647058823" rx="14.950000000000001" ry="16.769705882352945" fill="#B98453" stroke="#111510" stroke-width="1.6235294117647057" />
+        <ellipse id="Bubba-front--dark-pupil" cx="180.415" cy="150.35158823529412" rx="9.89" ry="11.012941176470589" fill="#172326" stroke="none" />
+        <ellipse id="Bubba-front--large-glint" cx="184.463" cy="144.2694411764706" rx="3.381" ry="3.854529411764706" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Bubba-front--small-glint" cx="175.677" cy="156.43373529411764" rx="1.2189999999999999" ry="1.2264411764705883" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Bubba-front--left-cheek" cx="111" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+      <ellipse id="Bubba-front--right-cheek" cx="189" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+      <path id="Bubba-front--smile" d="M 135 187 Q 150 204 165 187" fill="none" stroke="#111510" stroke-width="3.6" />
+      <path id="Bubba-front--forehead-glint" d="M 127 106 Q 145 98 159 102" fill="none" stroke="#FFE7B3" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Bubba-front-label" x="1400" y="304" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Bubba · front</text>
+  <g id="Baby-turtle-profile" transform="translate(95.00 386.00) scale(0.7)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Baby-turtle-profile--Baby-turtle-profile" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Baby-turtle-profile--tail" d="M 67 180 C 39 169 33 187 51 193 L 73 192 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--far-flipper" d="M 149 181 Q 170 179 169 199 Q 154 216 143 202 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--cream-belly" d="M 59 174 Q 105 159 175 174 L 173 204 Q 112 216 63 201 Z" fill="#E5EDBB" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--shell" d="M 58 178 C 66 146 84 113 124 107 C 162 102 187 125 188 162 Q 189 184 172 193 C 135 204 87 196 58 178 Z" fill="url(#honey)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--shell-plates" d="M 80 145 L 104 139 L 118 113 M 104 139 L 128 169 L 161 163 L 176 143 L 160 113 M 128 169 L 122 195 M 161 163 L 178 186 M 80 145 L 62 170" fill="none" stroke="#FFE8AF" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--shell-rim" d="M 61 179 Q 119 202 180 182" fill="none" stroke="#111510" stroke-width="3" />
+      <path id="Baby-turtle-profile--back-flipper" d="M 79 194 C 61 193 47 211 52 221 C 59 232 91 214 96 201 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--front-flipper" d="M 157 191 C 171 194 168 217 155 224 C 135 230 132 210 139 198 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--front-flipper-glint" d="M 147 204 Q 141 214 147 217" fill="none" stroke="#E2F0BE" stroke-width="3" />
+      <path id="Baby-turtle-profile--head" d="M 166 161 C 158 134 177 101 203 99 C 229 96 261 113 270 139 C 281 169 256 188 231 192 C 201 198 176 183 166 161 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-profile--head-glint" d="M 186 115 Q 199 105 212 109" fill="none" stroke="#E9F3C8" stroke-width="4" />
+      <g id="Baby-turtle-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Baby-turtle-profile--warm-white" cx="244" cy="134" rx="18.700000000000003" ry="20.35" fill="#FFFEF6" stroke="#111510" stroke-width="2.475" />
+        <ellipse id="Baby-turtle-profile--colored-iris" cx="246.244" cy="134.814" rx="12.155000000000003" ry="13.634500000000001" fill="#DBAB4D" stroke="#111510" stroke-width="1.32" />
+        <ellipse id="Baby-turtle-profile--dark-pupil" cx="246.805" cy="135.0989" rx="8.041" ry="8.954" fill="#172326" stroke="none" />
+        <ellipse id="Baby-turtle-profile--large-glint" cx="250.0962" cy="130.15384999999998" rx="2.7489000000000003" ry="3.1339" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Baby-turtle-profile--small-glint" cx="242.9528" cy="140.04395" rx="0.9911000000000001" ry="0.9971500000000001" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Baby-turtle-profile--cheek" cx="255" cy="163" rx="7" ry="4.5" fill="#ECAF98" stroke="none" />
+      <path id="Baby-turtle-profile--smile" d="M 258 174 Q 268 176 270 170" fill="none" stroke="#111510" stroke-width="2.6" />
+    </g>
+  </g>
+  <text id="Baby-turtle-profile-label" x="200" y="644" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Baby turtle · profile</text>
+  <g id="Baby-turtle-front" transform="translate(498.00 389.00) scale(0.68)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Baby-turtle-front--Baby-turtle-front" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Baby-turtle-front--shell" d="M 77 178 C 67 131 90 86 125 76 C 169 60 207 87 220 124 Q 230 150 222 182 Z" fill="url(#honey)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-front--shell-plates" d="M 89 130 L 120 115 L 129 80 M 120 115 L 156 119 L 173 83 M 156 119 L 202 126 L 217 150" fill="none" stroke="#FFE8AF" stroke-width="4" />
+      <path id="Baby-turtle-front--shell-rim" d="M 82 158 Q 150 171 218 158 L 221 183 Q 152 202 78 182 Z" fill="#E4C98D" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-front--belly" d="M 111 178 L 191 178 L 189 214 Q 151 233 108 213 Z" fill="#E7EDBF" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-front--belly-ridge" d="M 116 206 Q 152 215 187 206" fill="none" stroke="#A4BC8A" stroke-width="2.8" />
+      <path id="Baby-turtle-front--left-flipper" d="M 112 185 C 90 176 66 207 77 221 C 88 234 113 217 127 199 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-front--right-flipper" d="M 112 185 C 90 176 66 207 77 221 C 88 234 113 217 127 199 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+      <ellipse id="Baby-turtle-front--head" cx="150" cy="155" rx="63" ry="56" fill="url(#mint)" stroke="#111510" stroke-width="4" />
+      <g id="Baby-turtle-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Baby-turtle-front--warm-white" cx="122" cy="143" rx="20.7" ry="22.526470588235295" fill="#FFFEF6" stroke="#111510" stroke-width="2.7397058823529408" />
+        <ellipse id="Baby-turtle-front--colored-iris" cx="123.5525" cy="143.9010588235294" rx="13.455" ry="15.092735294117649" fill="#DBAB4D" stroke="#111510" stroke-width="1.4611764705882353" />
+        <ellipse id="Baby-turtle-front--dark-pupil" cx="124.17349999999999" cy="144.2164294117647" rx="8.901" ry="9.91164705882353" fill="#172326" stroke="none" />
+        <ellipse id="Baby-turtle-front--large-glint" cx="127.81669999999998" cy="138.74249705882352" rx="3.0429" ry="3.4690764705882353" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Baby-turtle-front--small-glint" cx="119.90929999999999" cy="149.69036176470587" rx="1.0971" ry="1.1037970588235295" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Baby-turtle-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Baby-turtle-front--warm-white" cx="178" cy="143" rx="20.7" ry="22.526470588235295" fill="#FFFEF6" stroke="#111510" stroke-width="2.7397058823529408" />
+        <ellipse id="Baby-turtle-front--colored-iris" cx="179.5525" cy="143.9010588235294" rx="13.455" ry="15.092735294117649" fill="#DBAB4D" stroke="#111510" stroke-width="1.4611764705882353" />
+        <ellipse id="Baby-turtle-front--dark-pupil" cx="180.17350000000002" cy="144.2164294117647" rx="8.901" ry="9.91164705882353" fill="#172326" stroke="none" />
+        <ellipse id="Baby-turtle-front--large-glint" cx="183.81670000000003" cy="138.74249705882352" rx="3.0429" ry="3.4690764705882353" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Baby-turtle-front--small-glint" cx="175.90930000000003" cy="149.69036176470587" rx="1.0971" ry="1.1037970588235295" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Baby-turtle-front--left-cheek" cx="107" cy="173" rx="8" ry="5" fill="#EDB09A" stroke="none" />
+      <ellipse id="Baby-turtle-front--right-cheek" cx="193" cy="173" rx="8" ry="5" fill="#EDB09A" stroke="none" />
+      <path id="Baby-turtle-front--smile" d="M 136 184 Q 150 199 164 184" fill="none" stroke="#111510" stroke-width="3.2" />
+      <path id="Baby-turtle-front--head-glint" d="M 126 111 Q 143 105 153 109" fill="none" stroke="#E9F1C7" stroke-width="4" />
+      <path id="Baby-turtle-front--left-flipper-glint" d="M 100 199 L 87 212" fill="none" stroke="#E4EFBC" stroke-width="3" />
+      <path id="Baby-turtle-front--right-flipper-glint" d="M 200 199 L 213 212" fill="none" stroke="#E4EFBC" stroke-width="3" />
+    </g>
+  </g>
+  <text id="Baby-turtle-front-label" x="600" y="644" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Baby turtle · front</text>
+  <g id="Mama-turtle-profile" transform="translate(844.00 335.00) scale(1.04)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Mama-turtle-profile--Mama-turtle-profile" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Mama-turtle-profile--tail" d="M 48 160 C 30 151 16 153 21 165 Q 33 178 49 172 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--far-flipper" d="M 170 177 C 196 172 204 192 190 215 Q 179 228 166 218 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--back-flipper" d="M 73 179 C 50 180 18 219 27 228 C 50 244 90 206 95 188 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--belly" d="M 39 160 C 85 156 157 157 195 169 L 179 205 C 125 216 77 197 47 180 Z" fill="#DEEBB7" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--neck-and-head" d="M 176 180 C 192 171 211 148 213 128 C 190 112 191 81 210 65 C 231 46 260 52 278 73 C 301 97 286 119 260 126 C 249 128 243 142 235 158 C 223 180 202 199 181 201 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--neck-highlight" d="M 227 131 Q 225 152 204 173" fill="none" stroke="#CBE1B6" stroke-width="4" />
+      <path id="Mama-turtle-profile--shell" d="M 38 158 C 54 121 91 101 132 107 C 163 110 192 126 208 148 C 188 176 142 186 103 181 Q 62 180 38 158 Z" fill="url(#teal)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--shell-plates" d="M 66 130 L 91 139 L 87 173 M 91 139 L 136 118 L 169 141 L 153 174 M 136 118 L 132 108 M 169 141 L 195 139 M 169 141 L 197 155" fill="none" stroke="#88C5A8" stroke-width="3" />
+      <path id="Mama-turtle-profile--shell-rim" d="M 42 161 C 95 190 166 187 206 152" fill="none" stroke="#B3DDB6" stroke-width="3" />
+      <path id="Mama-turtle-profile--shell-shine" d="M 70 121 Q 90 111 110 112" fill="none" stroke="#8ACBB0" stroke-width="4" />
+      <path id="Mama-turtle-profile--front-flipper" d="M 163 178 C 181 170 189 184 182 201 C 174 225 144 252 126 254 C 113 252 123 227 133 210 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-profile--flipper-glint" d="M 159 194 Q 155 215 136 233" fill="none" stroke="#C1DDB5" stroke-width="3" />
+      <g id="Mama-turtle-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Mama-turtle-profile--warm-white" cx="262" cy="84" rx="15.400000000000002" ry="16.758823529411767" fill="#FFFEF6" stroke="#111510" stroke-width="2.3" />
+        <ellipse id="Mama-turtle-profile--colored-iris" cx="263.848" cy="84.67035294117647" rx="10.010000000000002" ry="11.228411764705886" fill="#55AC9D" stroke="#111510" stroke-width="1.0870588235294119" />
+        <ellipse id="Mama-turtle-profile--dark-pupil" cx="264.31" cy="84.90497647058824" rx="6.622000000000001" ry="7.373882352941178" fill="#172326" stroke="none" />
+        <ellipse id="Mama-turtle-profile--large-glint" cx="267.0204" cy="80.83258235294117" rx="2.2638000000000003" ry="2.5808588235294123" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Mama-turtle-profile--small-glint" cx="261.1376" cy="88.9773705882353" rx="0.8162" ry="0.8211823529411766" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Mama-turtle-profile--cheek" cx="274" cy="108" rx="7" ry="4" fill="#E9AA96" stroke="none" />
+      <path id="Mama-turtle-profile--smile" d="M 278 115 Q 285 118 289 112" fill="none" stroke="#111510" stroke-width="2.5" />
+      <path id="Mama-turtle-profile--head-glint" d="M 218 65 Q 233 58 242 64" fill="none" stroke="#C2DFBD" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Mama-turtle-profile-label" x="1000" y="644" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Mama turtle · profile</text>
+  <g id="Mama-turtle-front" transform="translate(1262.00 353.00) scale(0.92)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Mama-turtle-front--Mama-turtle-front" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Mama-turtle-front--shell" d="M 51 188 C 62 134 89 111 117 102 L 183 102 C 217 115 244 143 251 188 C 218 194 194 191 150 188 C 103 192 81 195 51 188 Z" fill="url(#teal)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-front--shell-plates" d="M 62 170 L 100 156 L 115 116 M 100 156 L 132 137 M 238 170 L 200 156 L 185 116 M 200 156 L 168 137" fill="none" stroke="#93C9AD" stroke-width="3.2" />
+      <path id="Mama-turtle-front--shell-lower-rim" d="M 52 188 Q 82 177 111 175 M 189 175 Q 222 178 249 188" fill="none" stroke="#B4D9B2" stroke-width="4" />
+      <path id="Mama-turtle-front--neck-and-belly" d="M 127 100 L 173 100 Q 168 142 188 186 L 194 208 C 168 227 128 225 105 208 L 115 183 Q 132 145 127 100 Z" fill="#DDEAB8" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-front--neck-skin" d="M 127 105 L 173 105 Q 169 132 177 153 Q 151 166 122 153 Q 131 132 127 105 Z" fill="url(#green)" stroke="none" />
+      <path id="Mama-turtle-front--neck-outline" d="M 127 115 Q 130 143 121 159 M 173 115 Q 170 141 180 162" fill="none" stroke="#111510" stroke-width="3" />
+      <path id="Mama-turtle-front--belly-ridges" d="M 121 171 Q 150 184 181 171 M 115 190 Q 151 203 187 189" fill="none" stroke="#97BF91" stroke-width="3.3" />
+      <path id="Mama-turtle-front--left-flipper" d="M 111 169 C 86 161 60 193 50 226 C 37 265 57 263 80 246 C 101 229 116 206 122 186 Q 123 174 111 169 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-front--right-flipper" d="M 111 169 C 86 161 60 193 50 226 C 37 265 57 263 80 246 C 101 229 116 206 122 186 Q 123 174 111 169 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+      <path id="Mama-turtle-front--left-flipper-glint" d="M 101 186 Q 90 215 68 236" fill="none" stroke="#BBDDB7" stroke-width="3.2" />
+      <path id="Mama-turtle-front--right-flipper-glint" d="M 199 186 Q 210 215 232 236" fill="none" stroke="#BBDDB7" stroke-width="3.2" />
+      <ellipse id="Mama-turtle-front--head" cx="150" cy="84" rx="57" ry="49" fill="url(#green)" stroke="#111510" stroke-width="4" />
+      <g id="Mama-turtle-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Mama-turtle-front--warm-white" cx="125" cy="80" rx="18.4" ry="20.023529411764706" fill="#FFFEF6" stroke="#111510" stroke-width="2.4352941176470586" />
+        <ellipse id="Mama-turtle-front--colored-iris" cx="126.38" cy="80.80094117647059" rx="11.959999999999999" ry="13.415764705882353" fill="#55AC9D" stroke="#111510" stroke-width="1.2988235294117647" />
+        <ellipse id="Mama-turtle-front--dark-pupil" cx="126.932" cy="81.0812705882353" rx="7.911999999999999" ry="8.81035294117647" fill="#172326" stroke="none" />
+        <ellipse id="Mama-turtle-front--large-glint" cx="130.1704" cy="76.21555294117647" rx="2.7047999999999996" ry="3.083623529411765" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Mama-turtle-front--small-glint" cx="123.1416" cy="85.94698823529413" rx="0.9751999999999998" ry="0.9811529411764707" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Mama-turtle-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Mama-turtle-front--warm-white" cx="176" cy="80" rx="18.4" ry="20.023529411764706" fill="#FFFEF6" stroke="#111510" stroke-width="2.4352941176470586" />
+        <ellipse id="Mama-turtle-front--colored-iris" cx="177.38" cy="80.80094117647059" rx="11.959999999999999" ry="13.415764705882353" fill="#55AC9D" stroke="#111510" stroke-width="1.2988235294117647" />
+        <ellipse id="Mama-turtle-front--dark-pupil" cx="177.932" cy="81.0812705882353" rx="7.911999999999999" ry="8.81035294117647" fill="#172326" stroke="none" />
+        <ellipse id="Mama-turtle-front--large-glint" cx="181.1704" cy="76.21555294117647" rx="2.7047999999999996" ry="3.083623529411765" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Mama-turtle-front--small-glint" cx="174.14159999999998" cy="85.94698823529413" rx="0.9751999999999998" ry="0.9811529411764707" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Mama-turtle-front--left-cheek" cx="110" cy="106" rx="8" ry="4.8" fill="#E7AC97" stroke="none" />
+      <ellipse id="Mama-turtle-front--right-cheek" cx="190" cy="106" rx="8" ry="4.8" fill="#E7AC97" stroke="none" />
+      <path id="Mama-turtle-front--smile" d="M 136 111 Q 150 125 165 111" fill="none" stroke="#111510" stroke-width="3.2" />
+      <path id="Mama-turtle-front--head-glint" d="M 123 47 Q 141 40 152 45" fill="none" stroke="#C6E1BF" stroke-width="4" />
+    </g>
+  </g>
+  <text id="Mama-turtle-front-label" x="1400" y="644" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Mama turtle · front</text>
+  <g id="Seabiscuit-profile" transform="translate(45.50 660.50) scale(1.03)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Seabiscuit-profile--Seabiscuit-profile" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Seabiscuit-profile--back-fin" d="M 107 141 C 87 128 68 135 79 151 C 60 157 70 174 87 178 C 67 184 80 199 108 191 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-profile--back-fin-rays" d="M 86 147 L 104 155 M 82 164 L 103 170 M 86 184 L 109 180" fill="none" stroke="#DDE9AE" stroke-width="3" />
+      <path id="Seabiscuit-profile--body" d="M 111 59 C 92 70 98 92 101 108 C 104 125 89 140 87 160 C 84 184 100 200 126 205 C 132 222 117 236 111 249 C 103 268 119 283 138 279 C 157 277 170 258 159 249 C 152 242 141 248 142 256 C 144 263 151 261 151 255 C 155 261 147 272 137 271 C 122 270 118 257 131 246 C 145 232 159 225 167 208 C 180 183 167 154 168 129 C 190 136 213 137 232 128 L 228 109 C 210 114 192 108 178 100 C 181 78 167 59 145 55 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-profile--belly" d="M 143 135 C 132 147 118 154 119 172 C 119 188 135 198 138 212 C 139 222 131 236 125 245 C 143 233 159 222 166 205 C 176 185 162 155 166 137 Z" fill="#FFE5A1" stroke="none" />
+      <path id="Seabiscuit-profile--belly-ridges" d="M 132 151 L 165 151 M 123 164 L 165 164 M 122 178 L 167 179 M 129 192 L 166 193 M 138 207 L 159 207 M 136 220 L 150 220" fill="none" stroke="#DAAB64" stroke-width="2.5" />
+      <path id="Seabiscuit-profile--body-outline" d="M 111 59 C 92 70 98 92 101 108 C 104 125 89 140 87 160 C 84 184 100 200 126 205 C 132 222 117 236 111 249 C 103 268 119 283 138 279 C 157 277 170 258 159 249 C 152 242 141 248 142 256 C 144 263 151 261 151 255 C 155 261 147 272 137 271 C 122 270 118 257 131 246 C 145 232 159 225 167 208 C 180 183 167 154 168 129 C 190 136 213 137 232 128 L 228 109 C 210 114 192 108 178 100 C 181 78 167 59 145 55 Z" fill="none" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-profile--crown" d="M 113 59 L 107 32 L 123 43 L 133 24 L 143 43 L 161 32 L 155 60 Z" fill="#FFD26B" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-profile--crown-shine" d="M 119 49 L 148 51" fill="none" stroke="#FFE7A4" stroke-width="3" />
+      <path id="Seabiscuit-profile--small-side-fin" d="M 111 160 C 97 150 90 161 98 173 C 106 179 117 169 122 164 Z" fill="#EEB995" stroke="#111510" stroke-width="3" />
+      <g id="Seabiscuit-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Seabiscuit-profile--warm-white" cx="148" cy="88" rx="18.700000000000003" ry="20.35" fill="#FFFEF6" stroke="#111510" stroke-width="2.475" />
+        <ellipse id="Seabiscuit-profile--colored-iris" cx="150.244" cy="88.814" rx="12.155000000000003" ry="13.634500000000001" fill="#B58BBC" stroke="#111510" stroke-width="1.32" />
+        <ellipse id="Seabiscuit-profile--dark-pupil" cx="150.805" cy="89.09889999999999" rx="8.041" ry="8.954" fill="#172326" stroke="none" />
+        <ellipse id="Seabiscuit-profile--large-glint" cx="154.0962" cy="84.15384999999999" rx="2.7489000000000003" ry="3.1339" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Seabiscuit-profile--small-glint" cx="146.9528" cy="94.04394999999998" rx="0.9911000000000001" ry="0.9971500000000001" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Seabiscuit-profile--cheek" cx="126" cy="113" rx="7" ry="4.5" fill="#EFAB99" stroke="none" />
+      <path id="Seabiscuit-profile--snout-smile" d="M 211 121 Q 221 125 230 119" fill="none" stroke="#111510" stroke-width="2.5" />
+      <path id="Seabiscuit-profile--head-glint" d="M 108 81 Q 111 69 122 67" fill="none" stroke="#FFE4A0" stroke-width="3" />
+    </g>
+  </g>
+  <text id="Seabiscuit-profile-label" x="200" y="984" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Seabiscuit · profile</text>
+  <g id="Seabiscuit-front" transform="translate(445.50 660.50) scale(1.03)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Seabiscuit-front--Seabiscuit-front" stroke-linecap="round" stroke-linejoin="round">
+      <path id="Seabiscuit-front--left-fin" d="M 121 151 C 103 138 81 146 91 164 C 78 173 87 188 108 188 L 128 177 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-front--right-fin" d="M 121 151 C 103 138 81 146 91 164 C 78 173 87 188 108 188 L 128 177 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+      <path id="Seabiscuit-front--left-fin-rays" d="M 96 158 L 120 165 M 94 177 L 122 174" fill="none" stroke="#DDE9AE" stroke-width="3" />
+      <path id="Seabiscuit-front--right-fin-rays" d="M 204 158 L 180 165 M 206 177 L 178 174" fill="none" stroke="#DDE9AE" stroke-width="3" />
+      <path id="Seabiscuit-front--body-and-curled-tail" d="M 128 129 C 112 144 111 162 116 180 C 122 204 140 220 142 235 C 142 245 129 251 128 261 C 125 276 140 283 153 277 C 168 270 172 257 163 252 C 153 245 145 255 148 261 C 150 265 156 263 157 258 C 160 264 152 273 145 271 C 135 269 138 260 146 253 C 164 239 182 210 186 187 C 192 164 181 143 172 129 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-front--belly" d="M 149 143 C 125 145 120 166 127 186 C 131 204 144 222 146 239 C 158 224 174 201 176 182 C 180 161 167 144 149 143 Z" fill="#FFE4A0" stroke="none" />
+      <path id="Seabiscuit-front--belly-ridges" d="M 129 160 Q 150 166 172 160 M 126 175 Q 151 181 177 175 M 132 191 Q 151 197 174 190 M 138 207 Q 149 212 165 205 M 145 222 L 157 218" fill="none" stroke="#DCAE66" stroke-width="2.5" />
+      <ellipse id="Seabiscuit-front--head" cx="150" cy="94" rx="49" ry="47" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-front--crown" d="M 121 54 L 114 31 L 130 40 L 141 23 L 152 42 L 172 28 L 175 55 Z" fill="#FFD16A" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-front--crown-glint" d="M 130 47 L 163 48" fill="none" stroke="#FFE7A4" stroke-width="3" />
+      <g id="Seabiscuit-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Seabiscuit-front--warm-white" cx="129" cy="87" rx="18.4" ry="20.023529411764706" fill="#FFFEF6" stroke="#111510" stroke-width="2.4352941176470586" />
+        <ellipse id="Seabiscuit-front--colored-iris" cx="130.38" cy="87.80094117647059" rx="11.959999999999999" ry="13.415764705882353" fill="#B58BBC" stroke="#111510" stroke-width="1.2988235294117647" />
+        <ellipse id="Seabiscuit-front--dark-pupil" cx="130.932" cy="88.0812705882353" rx="7.911999999999999" ry="8.81035294117647" fill="#172326" stroke="none" />
+        <ellipse id="Seabiscuit-front--large-glint" cx="134.1704" cy="83.21555294117647" rx="2.7047999999999996" ry="3.083623529411765" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Seabiscuit-front--small-glint" cx="127.14159999999998" cy="92.94698823529413" rx="0.9751999999999998" ry="0.9811529411764707" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Seabiscuit-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse id="Seabiscuit-front--warm-white" cx="172" cy="87" rx="18.4" ry="20.023529411764706" fill="#FFFEF6" stroke="#111510" stroke-width="2.4352941176470586" />
+        <ellipse id="Seabiscuit-front--colored-iris" cx="173.38" cy="87.80094117647059" rx="11.959999999999999" ry="13.415764705882353" fill="#B58BBC" stroke="#111510" stroke-width="1.2988235294117647" />
+        <ellipse id="Seabiscuit-front--dark-pupil" cx="173.932" cy="88.0812705882353" rx="7.911999999999999" ry="8.81035294117647" fill="#172326" stroke="none" />
+        <ellipse id="Seabiscuit-front--large-glint" cx="177.1704" cy="83.21555294117647" rx="2.7047999999999996" ry="3.083623529411765" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Seabiscuit-front--small-glint" cx="170.14159999999998" cy="92.94698823529413" rx="0.9751999999999998" ry="0.9811529411764707" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Seabiscuit-front--left-cheek" cx="117" cy="112" rx="7" ry="4" fill="#EEA995" stroke="none" />
+      <ellipse id="Seabiscuit-front--right-cheek" cx="185" cy="112" rx="7" ry="4" fill="#EEA995" stroke="none" />
+      <ellipse id="Seabiscuit-front--front-snout" cx="151" cy="119" rx="16" ry="10" fill="#F7AB38" stroke="#111510" stroke-width="2.5" />
+      <ellipse id="Seabiscuit-front--left-nostril" cx="145" cy="118" rx="2" ry="2.1" fill="#111510" stroke="none" />
+      <ellipse id="Seabiscuit-front--right-nostril" cx="157" cy="118" rx="2" ry="2.1" fill="#111510" stroke="none" />
+      <path id="Seabiscuit-front--forehead-glint" d="M 129 61 Q 138 56 144 59" fill="none" stroke="#FFE4A0" stroke-width="3" />
+    </g>
+  </g>
+  <text id="Seabiscuit-front-label" x="600" y="984" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Seabiscuit · front</text>
+  <g id="Shell-seat" transform="translate(844.00 675.00) scale(1.04)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Shell-seat--Shell-seat">
+      <path id="Shell-seat--base" d="M 74 220 C 81 204 218 202 224 220 C 222 241 78 242 74 220 Z" fill="#8DBAA8" stroke="#47796F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Shell-seat--shell" d="M 85 207 C 59 180 45 139 67 123 C 83 114 90 123 95 131 C 80 92 106 75 123 98 C 122 63 156 57 166 92 C 189 63 217 87 204 117 C 235 97 254 123 236 152 C 267 153 246 194 215 212 C 179 223 119 223 85 207 Z" fill="#F3CDA5" stroke="#47796F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Shell-seat--ribs" d="M 91 147 L 119 200 M 126 110 L 141 198 M 165 104 L 163 200 M 203 132 L 187 201" fill="none" stroke="#FFF0C7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Shell-seat--cushion" d="M 85 207 C 119 189 180 189 216 208 C 208 229 101 233 85 207 Z" fill="#EDAB9B" stroke="#47796F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <text id="Shell-seat-label" x="1000" y="984" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Shell seat</text>
+  <g id="Pearl-lantern" transform="translate(1227.50 658.50) scale(1.15)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Pearl-lantern--Pearl-lantern">
+      <path id="Pearl-lantern--stem" d="M 146 223 C 144 171 132 89 160 70 C 185 53 211 80 194 99" fill="none" stroke="#81AE96" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Pearl-lantern--foot" d="M 112 234 C 124 207 165 205 178 233 C 164 244 126 246 112 234 Z" fill="#A5CAB3" stroke="#47796F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Pearl-lantern--cage" d="M 173 100 C 151 110 149 152 174 165 C 202 160 218 120 194 100 Z" fill="#EED59C" stroke="#47796F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Pearl-lantern--pearl" d="M 161 131 C 161 118.29745075 169.954305 108 181 108 C 192.045695 108 201 118.29745075 201 131 C 201 143.70254925 192.045695 154 181 154 C 169.954305 154 161 143.70254925 161 131 Z" fill="#FFF7CE" stroke="#D8BE83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="Pearl-lantern--cage-ribs" d="M 173 100 C 164 125 166 147 174 165 M 194 100 C 203 125 197 149 174 165" fill="none" stroke="#92BAA3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <text id="Pearl-lantern-label" x="1400" y="984" font-family="Chalkboard SE" font-size="24" fill="#285957" text-anchor="middle">Pearl lantern</text>
+</svg>

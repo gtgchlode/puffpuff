@@ -5,13 +5,15 @@ struct CoveActionTiming {
     let eats:Bool
     let treasure:Bool
     let restores:Bool
+    let rescuesFriend:Bool
     var clearedAt:Double {scares ? 1.65:0.8}
     var eatAt:Double {clearedAt+0.15}
-    var duration:Double {clearedAt+(treasure || restores ? 1.55:0.45)}
+    var duration:Double {clearedAt+(rescuesFriend ? 2.35:treasure || restores ? 1.55:0.45)}
     init(_ object:ReefCove.Object) {
         scares=object.barrier == .enemy && !object.isChest && object.find != .food && object.find != .home
         eats=false
-        restores=object.find == .food || object.find == .home
+        restores=object.find == .food || object.find == .home || object.find == .bailey
+        rescuesFriend=object.find == .bailey
         treasure=object.isChest || object.find == .treasure || object.clearingReward != nil
     }
 }
@@ -27,11 +29,76 @@ struct ReefCoveView:View {
     let onVisit:(FirstReef.Destination)->Void
     let onUncover:(ReefCove.Object)->Void
     let onMap:()->Void
+    var onSchool: () -> Void = {}
+    var onMapCornerChange:(Bool,Bool)->Void = {_,_ in}
     var bottomInset:Double = 0
+    var body:some View {
+        GeometryReader { safeGeometry in
+            Color.clear.overlay {
+                GeometryReader { canvas in
+                    // Compare live view frames in one coordinate space. The reef
+                    // paints edge to edge; controls retain the offered safe area.
+                    let safeBounds=ReefTrailLayout.contentBounds(safeFrame:safeGeometry.frame(in:.global),
+                        canvasFrame:canvas.frame(in:.global),bottomInset:bottomInset)
+                    let regions=ReefTrailLayout.reservedAreas(in:canvas)
+                    let layout=ReefCovePresentation(area:progress.location ?? "start",
+                                                    contentBounds:safeBounds,regions:regions)
+                    // One stable scene retains its swim, map and selection on resize.
+                    ReefCoveScene(progress:progress,departure:departure,journey:journey,
+                                  elapsed:elapsed,time:time,reduceMotion:reduceMotion,enabled:enabled,
+                                  onVisit:onVisit,onUncover:onUncover,onMap:onMap,onSchool:onSchool,
+                                  onMapCornerChange:onMapCornerChange,
+                                  viewport:canvas.size,safeBounds:safeBounds,reservedAreas:regions,layout:layout)
+                }.ignoresSafeArea(.container,edges:.horizontal)
+            }
+        }
+    }
+}
+
+private struct ReefCovePresentation {
+    let artSize:Double
+    let points:[Int:CGPoint]
+    init(area:String,contentBounds:CGRect,regions:[CGRect]) {
+        let objects=ReefCove.objects(in:area)
+        let bounds=contentBounds.insetBy(dx:12,dy:12)
+        let size=contentBounds.size
+        let scale=min(1.25,max(1,min(size.width,size.height)/520))
+        let preferred=min(128*scale,min(size.width*0.36,size.height*0.27))
+        let desired=objects.map { object in
+            let p=ReefCove.objectPoint(object.slot,in:area,width:size.width,height:size.height)
+            return CGPoint(x:contentBounds.minX+p.x,y:contentBounds.minY+p.y)
+        }
+        artSize=ReefTrailLayout.discoverySize(preferred,desired:desired,bounds:bounds,regions:regions)
+        let arranged=ReefTrailLayout.discoveries(desired,item:.init(width:artSize+20,height:artSize+40),
+                                               bounds:bounds,regions:regions)
+        points=Dictionary(uniqueKeysWithValues:zip(objects,arranged).map{($0.slot,$1)})
+    }
+}
+
+private struct ReefCoveScene:View {
+    let progress:FirstReefProgress
+    let departure:FirstReefProgress?
+    let journey:ReefJourney?
+    let elapsed:Double
+    let time:Double
+    let reduceMotion:Bool
+    let enabled:Bool
+    let onVisit:(FirstReef.Destination)->Void
+    let onUncover:(ReefCove.Object)->Void
+    let onMap:()->Void
+    var onSchool: () -> Void = {}
+    var onMapCornerChange:(Bool,Bool)->Void = {_,_ in}
+    let viewport:CGSize
+    let safeBounds:CGRect
+    let reservedAreas:[CGRect]
+    let layout:ReefCovePresentation
     @Environment(\.reefPaused) private var paused
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var selectedID:String?
-    @State private var mapPosition=ReefPoint(x:0,y:0)
+    @State private var storyThoughtID:String?
+    // Store a corner, not a pixel offset, so resizing cannot move a right-hand map left.
+    @State private var mapAnchor=ReefPoint(x:0,y:0)
     @GestureState private var mapDrag=CGSize.zero
     @State private var rest=CGPoint(x:0.5,y:0.51)
     @State private var swimFrom=CGPoint(x:0.5,y:0.51)
@@ -51,21 +118,32 @@ struct ReefCoveView:View {
                 && !searches.contains(object.id)
         }
     }
+    private var hasSwimmingFriend:Bool {action?.isBaileyObject == true && progress.hasFoundBailey}
+    private func unresolvedClueThoughtID(in area:String)->String? {
+        guard !progress.hasFoundBailey else{return nil}
+        return ReefCove.objects(in:area).first { object in
+            object.isStoryClue && (progress.coveSearches ?? []).contains(object.id)
+                && object.thoughtBubble(in:progress) != nil
+        }?.id
+    }
     private var action:ReefCove.Object? {objects.first{$0.id == journey?.coveDiscovery}}
     private var exits:[FirstReef.Destination] {
         FirstReef.neighbors(area,state:progress).filter {
             ReefCove.passageOpen(area,in:progress) || progress.visited?.contains($0) == true
+                || area == "home" && progress.completed
         }.map(FirstReef.node)
     }
     var body:some View {
-        GeometryReader {g in
-            TimelineView(.animation(minimumInterval:1.0/30,paused:(!swimming && !hasPatrollingEnemies) || paused || reduceMotion)) { clock in
-                scene(size:g.size,now:clock.date)
-            }
+        TimelineView(.animation(minimumInterval:1.0/30,paused:(!swimming && !hasPatrollingEnemies && !hasSwimmingFriend) || paused || reduceMotion)) { clock in
+            scene(size:viewport,now:clock.date)
         }
         .accessibilityElement(children:.contain).accessibilityLabel(ReefQuestView.areaName(area))
-        .onChange(of:area) {_,_ in
+        .onAppear {
+            if storyThoughtID == nil { storyThoughtID = unresolvedClueThoughtID(in: area) }
+        }
+        .onChange(of:area) {_,newArea in
             rest = .init(x:0.5,y:0.51);swimFrom=rest;swimming=false;hasSwum=false;selectedID=nil
+            storyThoughtID=unresolvedClueThoughtID(in:newArea)
             if let departure {facing=progress.position.x>=departure.position.x ? 1:-1}
         }
         .onChange(of:paused) {_,value in if value {holdSwim();selectedID=nil} }
@@ -92,14 +170,28 @@ struct ReefCoveView:View {
     private func scene(size:CGSize,now:Date)->some View {
         let movement=travel(in:size),pose=fishPose(size:size,now:now)
         let exitPositions=exitPositions(in:size)
+        let waterColors=ReefWorldPalette.coveWater(worldID:SecondReef.contains(area) ? 2:1,
+                                                   colorScheme:colorScheme)
+        let rememberedClue=storyThoughtID.flatMap { id in
+            objects.first(where:{$0.id == id && searches.contains(id)})
+        }
+        let storyThought=(action ?? rememberedClue)?.thoughtBubble(in:progress)
+        let baileyThought=action?.isBaileyObject == true && progress.hasFoundBailey
+            ? "Bailey! I found you." : nil
+        let thoughtText=storyThought ?? baileyThought
+        let shouldShowStoryThought=action.map {
+            thoughtText != nil && ($0.isStoryClue || reduceMotion || elapsed>=CoveActionTiming($0).clearedAt)
+        } ?? (thoughtText != nil && journey == nil)
         return ZStack {
-            LinearGradient(colors:[ReefTheme.deep,ReefTheme.glass,ReefTheme.deep],startPoint:.topLeading,endPoint:.bottomTrailing)
+            LinearGradient(colors:waterColors,startPoint:.topLeading,endPoint:.bottomTrailing)
             Color.clear.contentShape(Rectangle()).onTapGesture {p in
                 guard enabled else{return};selectedID=nil;swim(to:p,in:size)
             }
             if let movement,let departure {
-                let previous=ReefCoveView(progress:departure,departure:nil,journey:nil,elapsed:0,time:time,
-                                          reduceMotion:reduceMotion,enabled:false,onVisit:{_ in},onUncover:{_ in},onMap:{},bottomInset:bottomInset)
+                let previous=ReefCoveScene(progress:departure,departure:nil,journey:nil,elapsed:0,time:time,
+                                          reduceMotion:reduceMotion,enabled:false,onVisit:{_ in},onUncover:{_ in},onMap:{},
+                                          viewport:size,safeBounds:safeBounds,reservedAreas:reservedAreas,
+                                          layout:ReefCovePresentation(area:departure.location ?? "start",contentBounds:safeBounds,regions:reservedAreas))
                 previous.ground(size:size,pose:pose)
                     .offset(x:movement.oldOffset.x,y:movement.oldOffset.y)
                 ground(size:size,pose:pose)
@@ -115,10 +207,49 @@ struct ReefCoveView:View {
                 Canvas {c,s in drawDarkness(in:c,size:s,fish:pose.point)}.allowsHitTesting(false).accessibilityHidden(true)
                 foreground(size:size,pose:pose,interactive:!paused && journey == nil)
             }
+            if journey == nil, let school = ReefCove.school(in: area) {
+                let discovered = school.isDiscovered(in: progress)
+                Button { selectedID = nil; holdSwim(); onSchool() } label: {
+                    ReefSchoolSign(title: discovered ? school.title : "Explore", discovered: discovered)
+                }.buttonStyle(ReefButtonStyle(kind: .navigation)).disabled(!enabled)
+                    .frame(width: min(104, size.width * 0.25), height: 76)
+                    .position(schoolPosition(in:size))
+                    .accessibilityLabel(discovered ? "Enter \(school.title)" : "Explore a hidden building")
+                    .accessibilityHint(discovered ? "Free Glow strategy lessons and practice." : "Discover what is here.")
+            }
             Canvas {c,s in drawFish(in:c,pose:pose,size:s)}.allowsHitTesting(false).accessibilityHidden(true)
+            if let bailey=objects.first(where:{$0.isBaileyObject}),searches.contains(bailey.id) {
+                let artSize=discoveryArtSize(in:size)
+                if action?.id == bailey.id {
+                    let origin=point(bailey.slot,in:size)
+                    let exitPoint=exitPositions.values.min {lhs,rhs in
+                        hypot(lhs.x-Double(origin.x),lhs.y-Double(origin.y))
+                            < hypot(rhs.x-Double(origin.x),rhs.y-Double(origin.y))
+                    } ?? ReefPoint(x:Double(size.width-24),y:Double(origin.y))
+                    let exit=CGPoint(x:exitPoint.x,y:exitPoint.y)
+                    let timing=CoveActionTiming(bailey)
+                    let departure=reduceMotion ? 1:smooth((elapsed-(timing.duration-1.6))/1.6)
+                    let arrival=reduceMotion ? 1:smooth((elapsed-timing.clearedAt)/0.35)
+                    ReefFriendSprite(character:.bailey,width:artSize*0.48,time:time,moving:!reduceMotion,
+                                     seed:Double(bailey.slot+area.count),
+                                     heading:(exit.x>origin.x ? 1:-1)*sin(departure * .pi),
+                                     effort:sin(departure * .pi),outlineReferenceWidth:pose.size)
+                        .position(x:origin.x+(exit.x-origin.x)*departure,
+                                  y:origin.y+(exit.y-origin.y)*departure-sin(departure * .pi)*12)
+                        .opacity(arrival*(1-smooth((departure-0.68)/0.32)))
+                        .zIndex(2)
+                        .accessibilityHidden(true)
+                }
+            }
+            if shouldShowStoryThought,let thoughtText {
+                ReefTrailFloating(preferred:.init(x:pose.point.x+pose.facing*58,y:pose.point.y-78),
+                                  bounds:controlBounds(in:size),regions:reservedAreas,maxWidth:230) {
+                    ReefThoughtBubble(text:thoughtText,tailOnLeft:pose.facing>0)
+                }.transition(.scale(scale:0.88).combined(with:.opacity)).zIndex(3)
+            }
             if journey == nil { ForEach(exits) {destination in
                 if let p=exitPositions[destination.id] {
-                    exitButton(destination).position(x:p.x,y:p.y)
+                    exitButton(destination,size:size).position(x:p.x,y:p.y)
                 }
             } }
             miniMap(size:size,movement:movement)
@@ -127,41 +258,83 @@ struct ReefCoveView:View {
                     self.selectedID=nil
                     if enabled {swim(to:p,in:size)}
                 }.accessibilityLabel("Dismiss details").accessibilityAddTraits(.isButton)
-                let halfHeight=86.0
-                details(object,size:size)
-                    .position(x:min(size.width-140,max(140,point(object.slot,in:size).x)),
-                              y:min(size.height-bottomInset-halfHeight-12,max(halfHeight+12,point(object.slot,in:size).y+(object.slot<2 ? 120:-120))))
-                    .accessibilityAction(named:"Dismiss") {self.selectedID=nil}
+                let objectPoint=point(object.slot,in:size)
+                ReefTrailFloating(preferred:.init(x:objectPoint.x,y:objectPoint.y+(object.slot<2 ? 120:-120)),
+                                  bounds:controlBounds(in:size),regions:reservedAreas) {
+                    details(object,size:size)
+                }.accessibilityAction(named:"Dismiss") {self.selectedID=nil}
             }
         }.clipped().coordinateSpace(name:"reef-cove")
     }
     private func miniMap(size:CGSize,movement:ReefCove.TravelFrame?)->some View {
-        let bounds=ReefPoint(x:size.width,y:size.height)
-        let offset=ReefCove.mapOffset(mapPosition+ReefPoint(x:mapDrag.width,y:mapDrag.height),size:bounds,bottomInset:bottomInset)
+        let bounds=ReefPoint(x:safeBounds.width,y:safeBounds.height)
+        let restingPosition=ReefCove.mapCorner(.init(x:mapAnchor.x*bounds.x,y:mapAnchor.y*bounds.y),size:bounds,bottomInset:0)
+        let desired=CGPoint(x:safeBounds.minX+56+restingPosition.x,y:safeBounds.minY+68+restingPosition.y)
+        let restingFrame=ReefTrailLayout.mapFrame(preferred:desired,bounds:controlBounds(in:size),
+                                                  avoiding:reservedAreas+mapObstacles(in:size))
+        // Start the drag at the visible map, even when a nearby obstacle moved it.
+        let dragged=ReefTrailLayout.position(.init(x:restingFrame.midX+mapDrag.width,y:restingFrame.midY+mapDrag.height),
+                                            item:restingFrame.size,bounds:controlBounds(in:size),avoiding:reservedAreas)
+        let frame=mapDrag == .zero ? restingFrame :
+            CGRect(x:dragged.x-restingFrame.width/2,y:dragged.y-restingFrame.height/2,
+                   width:restingFrame.width,height:restingFrame.height)
+        let scale=frame.width/96
+        let mapSize=frame.size
         return ReefMiniMap(progress:progress,position:departure.map {
             $0.position+(progress.position-$0.position)*(movement?.progress ?? 1)
         } ?? progress.position,onExpand:{selectedID=nil;onMap()})
-            .frame(width:96,height:120)
+            .scaleEffect(scale)
+            .frame(width:mapSize.width,height:mapSize.height)
             .highPriorityGesture(DragGesture(minimumDistance:8,coordinateSpace:.named("reef-cove"))
                 .updating($mapDrag) {value,state,_ in state=value.translation}
                 .onEnded {value in
-                    let drag=ReefPoint(x:value.translation.width,y:value.translation.height)
-                    let projected=ReefPoint(x:value.predictedEndTranslation.width,y:value.predictedEndTranslation.height)-drag
-                    // Keep a fast flick gentle; never launch the chart across the whole screen.
-                    let coast=reduceMotion ? ReefPoint(x:0,y:0):projected*min(1,70/max(1,projected.length))
-                    let proposed=mapPosition+drag+coast
-                    withAnimation(reduceMotion ? nil:.easeOut(duration:0.28)) {
-                        mapPosition=ReefCove.mapOffset(proposed,size:bounds,bottomInset:bottomInset)
-                    }
+                    let translation=reduceMotion
+                        ? ReefPoint(x:value.translation.width,y:value.translation.height)
+                        : ReefPoint(x:value.predictedEndTranslation.width,y:value.predictedEndTranslation.height)
+                    setMapCorner(mapCorner(after:translation,from:restingPosition,size:bounds),size:bounds)
                 })
-            .position(x:56+offset.x,y:68+offset.y)
+            .position(x:frame.midX,y:frame.midY)
             .allowsHitTesting(journey == nil && !paused)
-            .accessibilityHint("Tap to expand. Drag or flick to move the map.")
-            .accessibilityAction(named:"Return to upper left") {mapPosition = .init(x:0,y:0)}
+            .accessibilityHint("Tap to expand. Drag or flick to snap the map between the four corners.")
+            .accessibilityAction(named:"Move map to upper left") {setMapCorner(.init(x:0,y:0),size:bounds)}
+            .accessibilityAction(named:"Move map to upper right") {setMapCorner(.init(x:bounds.x,y:0),size:bounds)}
+            .accessibilityAction(named:"Move map to lower left") {setMapCorner(.init(x:0,y:bounds.y),size:bounds)}
+            .accessibilityAction(named:"Move map to lower right") {setMapCorner(.init(x:bounds.x,y:bounds.y),size:bounds)}
+    }
+    private func setMapCorner(_ proposed:ReefPoint,size:ReefPoint) {
+        let snapped=ReefCove.mapCorner(proposed,size:size,bottomInset:0)
+        withAnimation(reduceMotion ? nil:.easeOut(duration:0.28)) {
+            mapAnchor = .init(x:snapped.x>0 ? 1:0,y:snapped.y>0 ? 1:0)
+        }
+        onMapCornerChange(snapped.x>0,snapped.y>0)
+    }
+    private func mapCorner(after translation:ReefPoint,from current:ReefPoint,size:ReefPoint)->ReefPoint {
+        let maxX=max(0,size.x-112),maxY=max(0,size.y-136)
+        let flicksHorizontally=abs(translation.x)>=max(36,maxX*0.12)
+        let flicksVertically=abs(translation.y)>=max(36,maxY*0.12)
+        let target=ReefPoint(x:flicksHorizontally ? (translation.x>0 ? maxX:0):current.x,
+                             y:flicksVertically ? (translation.y>0 ? maxY:0):current.y)
+        return ReefCove.mapCorner(target,size:size,bottomInset:0)
+    }
+    private func mapObstacles(in size:CGSize)->[CGRect] {
+        let art=discoveryArtSize(in:size)
+        var occupied=layout.points.values.map { p in
+            CGRect(x:p.x-art/2-10,y:p.y-art/2-10,width:art+20,height:art+40)
+        }
+        occupied += exitPositions(in:size).values.map { p in
+            CGRect(x:p.x-48,y:p.y-41,width:96,height:82)
+        }
+        if ReefCove.school(in:area) != nil {
+            let p=schoolPosition(in:size)
+            occupied.append(.init(x:p.x-54,y:p.y-40,width:108,height:80))
+        }
+        return occupied
     }
     private func ground(size:CGSize,pose:CoveFishPose)->some View {
-        let artSize=min(128,min(size.width*0.36,size.height*0.27))
-        let bleed=size.width*0.5
+        let artSize=discoveryArtSize(in:size)
+        let gardenWidth=min(size.width,520*sceneArtScale(in:size))
+        let gardenHeight=min(size.height,780*sceneArtScale(in:size))
+        let bleed=gardenWidth*0.5
         // Render planted coral beyond the viewport so a pan never exposes cut edges.
         return Canvas {raw,_ in
             var c=raw;c.translateBy(x:bleed,y:bleed)
@@ -170,12 +343,12 @@ struct ReefCoveView:View {
             for object in objects.prefix(4) {
                 let p=point(object.slot,in:s)
                 let bed=SeaGlassShape(seed:Double(object.slot+area.count)).path(in:
-                    CGRect(x:p.x-s.width*0.23,y:p.y-s.height*0.035,width:s.width*0.46,height:s.height*0.20))
+                    CGRect(x:p.x-gardenWidth*0.23,y:p.y-gardenHeight*0.035,width:gardenWidth*0.46,height:gardenHeight*0.20))
                 let life=light(object)
                 c.fill(bed,with:.color(CoralArt.blend(0x747F70,0xEAD7A6,life).opacity(0.20)))
                 for chip in 0..<9 {
-                    let x=p.x+Double((chip*31+object.slot*17)%97-48)*s.width/300
-                    let y=p.y+s.height*0.10+Double((chip*13)%19)
+                    let x=p.x+Double((chip*31+object.slot*17)%97-48)*gardenWidth/300
+                    let y=p.y+gardenHeight*0.10+Double((chip*13)%19)
                     c.fill(Path(ellipseIn:.init(x:x,y:y,width:4+Double(chip%3)*3,height:2.5)),with:.color(Color(hex:0xA2AA94).opacity((1-life)*0.55)))
                 }
             }
@@ -196,7 +369,7 @@ struct ReefCoveView:View {
     // The departing cove is a drawing snapshot, not an installed SwiftUI view.
     // Resolve environment-driven interaction in scene(), never through that snapshot.
     private func foreground(size:CGSize,pose:CoveFishPose,interactive:Bool)->some View {
-        let artSize=min(128,min(size.width*0.36,size.height*0.27))
+        let artSize=discoveryArtSize(in:size)
         return ZStack {
             Canvas {c,s in
                 for object in objects where object.isChest || object.find == .treasure {
@@ -221,22 +394,34 @@ struct ReefCoveView:View {
             ForEach(objects.filter{!searches.contains($0.id)}) {object in
                 Button {
                     guard enabled,interactive else{return}
-                    swim(to:standPoint(object,in:size),in:size)
-                    selectedID=object.id
+                    if object.isStoryClue {
+                        selectedID=nil
+                        storyThoughtID=object.id
+                        onUncover(object)
+                    } else {
+                        swim(to:standPoint(object,in:size),in:size)
+                        selectedID=object.id
+                    }
                 } label: {
-                    VStack(spacing:0) {
-                        if object.isChest {Spacer(minLength:0)}
-                        HStack(spacing:0) {
-                            ReefIcon(.glowKey,size:object.isChest ? 33:43,sparkleSeed:object.slot+area.utf8.reduce(0){$0+Int($1)})
-                            Text("\(object.cost)").reefFont(size:object.isChest ? 18:20,weight:.semibold)
-                        }.padding(.leading,4).padding(.trailing,12).padding(.vertical,4)
-                            .background(MembraneShape().fill(ReefTheme.glass.opacity(0.98)))
+                    Group {
+                        if object.isStoryClue {
+                            ReefHomeClueMarker()
+                        } else {
+                            VStack(spacing:0) {
+                                if object.isChest {Spacer(minLength:0)}
+                                HStack(spacing:0) {
+                                    ReefIcon(.glowKey,size:object.isChest ? 33:43,sparkleSeed:object.slot+area.utf8.reduce(0){$0+Int($1)})
+                                    Text("\(object.cost)").reefFont(size:object.isChest ? 18:20,weight:.semibold)
+                                }.padding(.leading,4).padding(.trailing,12).padding(.vertical,4)
+                                    .background(MembraneShape().fill(ReefTheme.glass.opacity(0.98)))
+                            }
+                        }
                     }.frame(width:artSize+10,height:artSize+20)
                         .contentShape(Rectangle())
                 }.buttonStyle(.plain).disabled(!enabled || !interactive)
                     .position(point(object.slot,in:size))
-                    .accessibilityLabel(object.isChest ? "Open treasure chest, \(object.cost) Lumes":"\(object.cost) Lumes to uncover hiding place \(object.slot+1)")
-                    .accessibilityHint("Show the action and Lumes price.")
+                    .accessibilityLabel(object.isStoryClue ? "Shell clue" : object.isChest ? "Open treasure chest, \(object.cost) Lumes":"\(object.cost) Lumes to uncover hiding place \(object.slot+1)")
+                    .accessibilityHint(object.isStoryClue ? "Read PuffPuff’s thought about this clue." : "Show the action and Lumes price.")
             }
 
         }
@@ -249,13 +434,14 @@ struct ReefCoveView:View {
             Button {
                 actionFrom=freeSpot(at:Date())
                 facing=object.slot%2 == 0 ? -1:1
+                storyThoughtID=object.isStoryClue ? object.id:nil
                 selectedID=nil;onUncover(object)
             } label: {
                 HStack(spacing:8) {Text("\(object.cost) Lumes").reefFont(size:16,weight:.semibold);ReefIcon(.glow,size:27)}
                     .frame(maxWidth:.infinity,alignment:.center)
             }.buttonStyle(ReefButtonStyle(kind:.action)).disabled(!enabled)
                 .accessibilityLabel("\(object.cost) Lumes, \(object.action.lowercased())")
-        }.padding(.horizontal,24).padding(.top,18).padding(.bottom,26).frame(width:min(280,size.width-24))
+        }.padding(.horizontal,24).padding(.top,18).padding(.bottom,26)
             .background(MembraneShape().fill(ReefTheme.glass))
             .shadow(color:ReefTheme.abyss.opacity(0.4),radius:12,y:4)
             .contentShape(Rectangle()).onTapGesture {}
@@ -323,14 +509,16 @@ struct ReefCoveView:View {
     private func drawGarden(in c:GraphicsContext,size:CGSize) {
         let seed=area.utf8.reduce(0){$0+Int($1)}
         var plants:[CoveCoralPlant]=[]
+        let gardenWidth=min(size.width,520*sceneArtScale(in:size))
+        let gardenHeight=min(size.height,780*sceneArtScale(in:size))
         // Overlapping little gardens wrap each discovery, leaving the middle swimmable.
         for object in objects.prefix(4) {
             let p=point(object.slot,in:size)
             for j in 0..<3 {
                 let side=object.slot%2 == 0 ? -1.0:1.0
-                let dx=[side*0.12,-side*0.075,side*0.015][j]*size.width
-                let dy=[0.075,0.105,0.16][j]*size.height
-                plants.append(.init(x:p.x+dx,y:p.y+dy,size:size.width*[0.31,0.28,0.34][j],
+                let dx=[side*0.12,-side*0.075,side*0.015][j]*gardenWidth
+                let dy=[0.075,0.105,0.16][j]*gardenHeight
+                plants.append(.init(x:p.x+dx,y:p.y+dy,size:gardenWidth*[0.31,0.28,0.34][j],
                     species:(seed+object.slot+j)%3,opacity:j == 0 ? 0.72:0.96,seed:Double(object.slot*3+j),restored:light(object)))
             }
         }
@@ -338,7 +526,7 @@ struct ReefCoveView:View {
         let edges:[(Double,Double,Double)]=[(-0.04,0.34,0.42),(0.98,0.20,0.37),
             (0.03,0.97,0.46),(0.22,1.06,0.44),(0.76,1.03,0.46),(1.03,0.78,0.40)]
         for (i,edge) in edges.enumerated() {
-            plants.append(.init(x:edge.0*size.width,y:edge.1*size.height,size:edge.2*size.width,
+            plants.append(.init(x:edge.0*size.width,y:edge.1*size.height,size:edge.2*gardenWidth,
                 species:(seed+i+1)%3,opacity:0.88,seed:Double(i+20),
                 restored:restoration(at:.init(x:edge.0*size.width,y:edge.1*size.height),size:size)))
         }
@@ -353,7 +541,7 @@ struct ReefCoveView:View {
             var kelp=c;kelp.opacity=0.42+health*0.10
             kelp.addFilter(.saturation(0.1+health*0.9))
             TrailArt.draw(.kelpForest,in:kelp,at:.init(x:-size.width*0.08,y:size.height*0.88),
-                size:size.width*0.64,time:health>0.5 && !reduceMotion ? time:0)
+                size:gardenWidth*0.64,time:health>0.5 && !reduceMotion ? time:0)
         }
         // Slow, sparse plankton stays part of the shared, pausable ocean clock.
         for i in 0..<20 {
@@ -364,7 +552,7 @@ struct ReefCoveView:View {
                 with:.color(ReefTheme.glint.opacity((i%3 == 0 ? 0.5:0.23)*(0.15+0.85*restoration(at:.init(x:x,y:y),size:size)))))
         }
     }
-    private func drawTravelDarkness(in c:GraphicsContext,size:CGSize,movement:ReefCove.TravelFrame,previous:ReefCoveView,fish:CGPoint) {
+    private func drawTravelDarkness(in c:GraphicsContext,size:CGSize,movement:ReefCove.TravelFrame,previous:ReefCoveScene,fish:CGPoint) {
         // One continuous water shadow covers both coves, including diagonal gaps.
         let bounds=Path(CGRect(origin:.zero,size:size))
         let scenes=[(previous,movement.oldOffset),(self,movement.newOffset)]
@@ -470,12 +658,16 @@ struct ReefCoveView:View {
         if object.find == .treasure || object.isChest {
             // Rendered above the water shadow, with the saved prize contents.
             return
+        } else if object.isStoryClue {
+            drawStoryClue(object,in:found,size:size,artSize:artSize,reveal:reveal)
         } else if object.find == .passage {
             for n in 0..<3 {
                 var wave=Path();wave.move(to:.init(x:p.x-artSize*0.3,y:p.y+Double(n-1)*14))
                 wave.addQuadCurve(to:.init(x:p.x+artSize*0.3,y:p.y+Double(n-1)*14-7),control:.init(x:p.x,y:p.y+Double(n-1)*14+7))
                 found.stroke(wave,with:.color(ReefTheme.glint.opacity(0.8)),style:.init(lineWidth:3,lineCap:.round))
             }
+        } else if object.isBaileyObject {
+            return
         } else {
             var coral=found;coral.translateBy(x:p.x-artSize*0.4,y:p.y-artSize*0.4);coral.scaleBy(x:artSize*0.008,y:artSize*0.008)
             let species=CoralSpecies.allCases[(object.slot+area.count)%3]
@@ -483,6 +675,108 @@ struct ReefCoveView:View {
             coral.stroke(species.veins,with:.color(Color(hex:species.tip)),style:.init(lineWidth:2.8,lineCap:.round))
         }
     }
+    private func drawStoryClue(_ object:ReefCove.Object,in c:GraphicsContext,size:CGSize,artSize:Double,reveal:Double) {
+        guard object.isStoryClue else{return}
+        let p=point(object.slot,in:size),amount=min(1,max(0,reveal)),width=artSize*0.72,height=artSize*0.42
+        let bounds=CGRect(x:p.x-width/2,y:p.y-height/2,width:width,height:height)
+        let archBaseY=bounds.minY+height*0.82
+        var fragment=c
+        fragment.opacity=amount
+        drawClueBubbleTrail(object,in:fragment,size:size,artSize:artSize)
+        var shell=Path();shell.move(to:.init(x:bounds.minX,y:archBaseY))
+        shell.addQuadCurve(to:.init(x:bounds.maxX,y:archBaseY),control:.init(x:p.x,y:bounds.minY-4))
+        shell.addLine(to:.init(x:bounds.maxX-8,y:bounds.maxY-4));shell.addLine(to:.init(x:p.x+4,y:bounds.maxY-11))
+        shell.addLine(to:.init(x:bounds.minX+width*0.58,y:bounds.maxY-2));shell.addLine(to:.init(x:bounds.minX,y:archBaseY));shell.closeSubpath()
+        fragment.fill(shell,with:.color(Color(hex:0xEED5A5)))
+        fragment.stroke(shell,with:.color(Color(hex:0x6C6253)),style:.init(lineWidth:3,lineCap:.round,lineJoin:.round))
+        for index in 0..<5 {
+            let x=bounds.minX+width*(0.16+Double(index)*0.17)
+            var rib=Path();rib.move(to:.init(x:x,y:bounds.maxY-6));rib.addQuadCurve(to:.init(x:p.x,y:bounds.minY+4),control:.init(x:x+6,y:bounds.minY+height*0.2))
+            fragment.stroke(rib,with:.color(Color(hex:0xB17A61).opacity(0.8)),style:.init(lineWidth:2,lineCap:.round))
+        }
+        var crack=Path();crack.move(to:.init(x:p.x,y:bounds.maxY-9));crack.addLine(to:.init(x:p.x-5,y:bounds.maxY-16));crack.addLine(to:.init(x:p.x+2,y:bounds.maxY-23))
+        fragment.stroke(crack,with:.color(Color(hex:0x76594F)),style:.init(lineWidth:2.4,lineCap:.round,lineJoin:.round))
+        if object.id == "w2-shell-shelf:2" && !progress.hasFoundBailey {
+            let scaleSize=artSize*0.12
+            let scale=CGRect(x:p.x+width*0.22,y:p.y+height*0.12,width:scaleSize,height:scaleSize*0.62)
+            fragment.fill(Path(ellipseIn:scale),with:.color(Color(hex:0xF18F64)))
+            fragment.stroke(Path(ellipseIn:scale),with:.color(Color(hex:0x9C5C4C)),lineWidth:0.8)
+            for index in 0..<3 {
+                let x=scale.minX+scale.width*(0.27+Double(index)*0.23)
+                var stripe=Path();stripe.move(to:.init(x:x,y:scale.minY+1));stripe.addQuadCurve(to:.init(x:x+1,y:scale.maxY-1),control:.init(x:x-1,y:scale.midY))
+                fragment.stroke(stripe,with:.color(Color(hex:0xFFF2DF)),style:.init(lineWidth:1.4,lineCap:.round))
+            }
+        }
+        let badge=CGPoint(x:bounds.maxX-2,y:bounds.minY+3)
+        fragment.fill(Path(ellipseIn:.init(x:badge.x-12,y:badge.y-12,width:24,height:24)),with:.color(ReefTheme.gold))
+        fragment.draw(Text("!").font(.custom("ChalkboardSE-Bold",size:18)).foregroundColor(ReefTheme.ink),at:badge)
+    }
+
+    private func drawClueBubbleTrail(_ object:ReefCove.Object,in context:GraphicsContext,size:CGSize,artSize:Double) {
+        guard object.isBaileyClue,!progress.hasFoundBailey,
+              let targetID=object.clueDestinationArea,
+              let destination=FirstReef.destinations.first(where:{$0.id == targetID}) else{return}
+        let layout=ReefCove.exitLayout(from:area,exits:[destination],width:safeBounds.width,height:safeBounds.height)
+        guard let local=layout[targetID] else{return}
+        let exit=exitPositions(in:size)[targetID] ?? ReefPoint(x:local.x+safeBounds.minX,y:local.y+safeBounds.minY)
+        let clue=point(object.slot,in:size)
+        let initial=CGPoint(x:exit.x-clue.x,y:exit.y-clue.y)
+        let distance=max(1,hypot(initial.x,initial.y)),ux=initial.x/distance,uy=initial.y/distance
+        let start=CGPoint(x:clue.x+ux*artSize*0.28,y:clue.y+uy*artSize*0.22)
+        let end=CGPoint(x:exit.x-ux*16,y:exit.y-uy*16)
+        let span=CGPoint(x:end.x-start.x,y:end.y-start.y)
+        let spanLength=max(1,hypot(span.x,span.y))
+        let perpendicular=CGPoint(x:-span.y,y:span.x)
+        let bend=min(34,spanLength*0.12)*(object.slot.isMultiple(of:2) ? 1:-1)
+        let c1=CGPoint(x:start.x+span.x*0.32+perpendicular.x/spanLength*bend,
+                       y:start.y+span.y*0.32+perpendicular.y/spanLength*bend)
+        let c2=CGPoint(x:start.x+span.x*0.68-perpendicular.x/spanLength*bend,
+                       y:start.y+span.y*0.68-perpendicular.y/spanLength*bend)
+        func cubic(_ t:Double)->CGPoint {
+            let u=1-t
+            return CGPoint(x:u*u*u*start.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*end.x,
+                           y:u*u*u*start.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*end.y)
+        }
+        for index in 0..<13 {
+            let t=0.08+Double(index)*0.068,p=cubic(t),radius=2.0+Double(index%4)*0.65
+            let circle=Path(ellipseIn:CGRect(x:p.x-radius,y:p.y-radius,width:radius*2,height:radius*2))
+            context.fill(circle,with:.color(ReefWorldPalette.clueBubble.opacity(0.12)))
+            context.stroke(circle,with:.color(ReefWorldPalette.clueBubble.opacity(0.52-Double(index)*0.022)),lineWidth:0.9)
+            var shine=Path();shine.addArc(center:p,radius:radius*0.48,startAngle:.degrees(205),endAngle:.degrees(270),clockwise:false)
+            context.stroke(shine,with:.color(ReefTheme.glint.opacity(0.74)),style:.init(lineWidth:0.75,lineCap:.round))
+        }
+    }
+
+    private func drawBuriedCottage(_ object:ReefCove.Object,in c:GraphicsContext,size:CGSize,artSize:Double,reveal:Double) {
+        guard object.isHomeObject else{return}
+        let p=point(object.slot,in:size),scale=artSize*1.22/300,amount=min(1,max(0,reveal))
+        let entrance=CGPoint(x:p.x,y:p.y+artSize*0.33)
+        var house=c;house.addFilter(.saturation(0.18+amount*0.82));house.addFilter(.brightness(-0.20*(1-amount)))
+        CoralHomeArt.draw(in:house,at:entrance,scale:scale,open:amount>0.72 || progress.hasRestoredHome)
+        var dune=c
+        dune.translateBy(x:entrance.x-155*scale,y:entrance.y-227*scale)
+        dune.scaleBy(x:scale,y:scale)
+        let crest = -8 + amount*254
+        var mound=Path();mound.move(to:.init(x:18,y:crest+12))
+        mound.addCurve(to:.init(x:282,y:crest+12),control1:.init(x:72,y:crest-20),control2:.init(x:211,y:crest-17))
+        mound.addCurve(to:.init(x:291,y:278),control1:.init(x:300,y:crest+94),control2:.init(x:292,y:239))
+        mound.addCurve(to:.init(x:14,y:278),control1:.init(x:218,y:296),control2:.init(x:76,y:297))
+        mound.addCurve(to:.init(x:18,y:crest+12),control1:.init(x:8,y:231),control2:.init(x:8,y:crest+69));mound.closeSubpath()
+        dune.fill(mound,with:.color(Color(hex:0xD7C598)))
+        var ridge=Path();ridge.move(to:.init(x:22,y:crest+14));ridge.addCurve(to:.init(x:277,y:crest+14),control1:.init(x:83,y:crest-13),control2:.init(x:211,y:crest-12))
+        dune.stroke(ridge,with:.color(Color(hex:0xF1DEAE).opacity(0.88)),style:.init(lineWidth:5,lineCap:.round))
+        for (x,offset,w,h) in [(44.0,32.0,18.0,8.0),(82,57,12,6),(231,35,17,8),(263,66,11,5),(123,18,13,6)] {
+            let y=min(273,crest+offset)
+            dune.fill(Path(ellipseIn:.init(x:x,y:y,width:w,height:h)),with:.color(Color(hex:0xB9A477).opacity(0.76)))
+        }
+        if amount>0.92 {
+            var welcome=c;welcome.opacity=(amount-0.92)/0.08
+            let label=CGRect(x:p.x-77,y:p.y-artSize*0.80,width:154,height:25)
+            welcome.fill(Path(roundedRect:label,cornerSize:.init(width:12,height:12)),with:.color(ReefTheme.glass.opacity(0.96)))
+            welcome.draw(Text("PuffPuff’s home!").font(.custom("ChalkboardSE-Bold",size:14)).foregroundColor(ReefTheme.ink),at:.init(x:label.midX,y:label.midY))
+        }
+    }
+
     private func drawKelpGate(_ object:ReefCove.Object,in c:GraphicsContext,size:CGSize,artSize:Double) {
         guard object.barrier == .kelp,!object.isChest,object.find != .food,object.find != .home else{return}
         let opened=searches.contains(object.id),active=action?.id == object.id
@@ -532,9 +826,8 @@ struct ReefCoveView:View {
         guard object.find == .food || object.find == .home else{return}
         let p=point(object.slot,in:size),opened=searches.contains(object.id)
         let amount=light(object)
-        if object.find == .home {
-            var cottage=c;cottage.addFilter(.saturation(0.08+amount*0.92));cottage.addFilter(.brightness(-0.18*(1-amount)))
-            CoralHomeArt.draw(in:cottage,at:.init(x:p.x,y:p.y+artSize*0.37),scale:artSize*1.12/300,open:opened)
+        if object.isHomeObject {
+            drawBuriedCottage(object,in:c,size:size,artSize:artSize,reveal:amount)
         } else {
             for i in 0..<3 {
                 ReefRestorationArt.coral(CoralSpecies.allCases[i],in:c,
@@ -577,8 +870,15 @@ struct ReefCoveView:View {
             }
         }
     }
+    /// World positions use all available space; artwork never stretches with it.
+    private func sceneArtScale(in size:CGSize)->Double {
+        min(1.25,max(1,min(safeBounds.width,safeBounds.height)/520))
+    }
+    private func discoveryArtSize(in size:CGSize)->Double {
+        layout.artSize
+    }
     private func fishPose(size:CGSize,now:Date)->CoveFishPose {
-        var p=freeSpot(at:now),inflation=0.0,chew=0.0,fishSize=88.0,heading=facing
+        var p=freeSpot(at:now),inflation=0.0,chew=0.0,fishSize=88.0*sceneArtScale(in:size),heading=facing
         if let action,!reduceMotion {
             let timing=CoveActionTiming(action)
             // A chest reveals its prize beside the fish. No second swim or victory hop.
@@ -593,7 +893,12 @@ struct ReefCoveView:View {
             p = .init(x:movement.fish.x/size.width,y:movement.fish.y/size.height)
             heading=progress.position.x>=departure.position.x ? 1:-1
         }
-        return .init(point:.init(x:p.x*size.width,y:p.y*size.height),size:fishSize,inflation:inflation,chew:chew,facing:heading)
+        let raw=CGPoint(x:p.x*size.width,y:p.y*size.height)
+        // Keep local swimming and resized/action poses whole. Area transitions
+        // retain their continuous camera/seam choreography.
+        let point=travel(in:size) == nil
+            ? ReefTrailLayout.fishPoint(raw,width:fishSize,bounds:safeBounds):raw
+        return .init(point:point,size:fishSize,inflation:inflation,chew:chew,facing:heading)
     }
     private func freeSpot(at now:Date)->CGPoint {
         guard swimming,!reduceMotion else{return rest}
@@ -603,9 +908,14 @@ struct ReefCoveView:View {
     private func swim(to p:CGPoint,in size:CGSize) {
         // A paused TimelineView's date is the last frame, not the tap time.
         // Capture a fresh clock here so an idle tap cannot start at the end.
+        storyThoughtID=nil
         let now=Date()
-        let target=normalized(CGPoint(x:min(size.width-35,max(35,p.x)),y:min(size.height-35,max(35,p.y))),in:size)
-        let from=freeSpot(at:now);facing=target.x>=from.x ? 1:-1;swimFrom=from;rest=target
+        let width=88.0*sceneArtScale(in:size)
+        let target=normalized(ReefTrailLayout.fishPoint(p,width:width,bounds:safeBounds),in:size)
+        let current=freeSpot(at:now)
+        let from=normalized(ReefTrailLayout.fishPoint(.init(x:current.x*size.width,y:current.y*size.height),
+                                                     width:width,bounds:safeBounds),in:size)
+        facing=target.x>=from.x ? 1:-1;swimFrom=from;rest=target
         swimDuration=min(1.25,max(0.3,hypot((target.x-from.x)*size.width,(target.y-from.y)*size.height)/240))
         swimBegan=now;swimming = !reduceMotion;hasSwum=true
     }
@@ -619,30 +929,150 @@ struct ReefCoveView:View {
         return .init(x:p.x-side*42,y:p.y)
     }
     private func point(_ slot:Int,in s:CGSize)->CGPoint {
-        let p=ReefCove.objectPoint(slot,in:area,width:s.width,height:s.height)
-        return .init(x:p.x,y:p.y)
+        layout.points[slot] ?? .init(x:s.width/2,y:s.height/2)
     }
 
-    private func exitPositions(in s:CGSize)->[String:ReefPoint] {
-        ReefCove.exitLayout(from:area,exits:exits,width:s.width,height:s.height-bottomInset,contentHeight:s.height)
+    private func controlBounds(in size:CGSize)->CGRect {
+        safeBounds.insetBy(dx:12,dy:12)
     }
-    private func exitButton(_ destination:FirstReef.Destination)->some View {
+    private func schoolPosition(in size:CGSize)->CGPoint {
+        let local=ReefCove.schoolPoint(width:safeBounds.width,height:safeBounds.height)
+        let p=CGPoint(x:safeBounds.minX+local.x,y:safeBounds.minY+local.y)
+        guard !reservedAreas.isEmpty else{return p}
+        let art=discoveryArtSize(in:size)
+        let occupied=layout.points.values.map {p in
+            CGRect(x:p.x-art/2-5,y:p.y-art/2-10,width:art+10,height:art+20)
+        }
+        return ReefTrailLayout.position(.init(x:p.x,y:p.y),item:.init(width:104,height:76),
+                                        bounds:controlBounds(in:size),avoiding:reservedAreas+occupied)
+    }
+    private func exitPositions(in s:CGSize)->[String:ReefPoint] {
+        let positions=ReefCove.exitLayout(from:area,exits:exits,width:safeBounds.width,height:safeBounds.height)
+            .mapValues { ReefPoint(x:$0.x+safeBounds.minX,y:$0.y+safeBounds.minY) }
+        guard !reservedAreas.isEmpty else{return positions}
+        let art=discoveryArtSize(in:s)
+        var avoid=reservedAreas+objects.map {object in
+            let p=point(object.slot,in:s)
+            return CGRect(x:p.x-art/2-5,y:p.y-art/2-10,width:art+10,height:art+20)
+        }
+        if ReefCove.school(in:area) != nil {
+            let p=schoolPosition(in:s)
+            avoid.append(.init(x:p.x-52,y:p.y-38,width:104,height:76))
+        }
+        var result:[String:ReefPoint]=[:]
+        for id in positions.keys.sorted() {
+            let original=positions[id]!
+            let p=ReefTrailLayout.position(.init(x:original.x,y:original.y),item:.init(width:92,height:78),
+                                          bounds:controlBounds(in:s),avoiding:avoid)
+            result[id] = .init(x:p.x,y:p.y)
+            avoid.append(.init(x:p.x-46,y:p.y-39,width:92,height:78))
+        }
+        return result
+    }
+    private func exitButton(_ destination:FirstReef.Destination,size:CGSize)->some View {
         let known=progress.visited?.contains(destination.id)==true
-        return Button {arrivalFrom=freeSpot(at:Date());selectedID=nil;onVisit(destination)} label:{
+        let worldSign=destination.id == "w2-entry" ? "The Hidden Reef" : destination.id == "home" && SecondReef.contains(area) ? "The Faded Garden":nil
+        let targetWorld=destination.id == "w2-entry" ? 2:1
+        return Button {arrivalFrom=normalized(fishPose(size:size,now:Date()).point,in:size);selectedID=nil;onVisit(destination)} label:{
             VStack(spacing:2) {
-                Image(systemName:"arrow.up").font(.system(size:18,weight:.bold))
-                    .rotationEffect(.radians(ReefCove.exitBearing(to:destination,from:area)))
-                    .frame(width:42,height:36).background(SeaGlassShape().fill(ReefTheme.glass.opacity(0.93)))
-                Text(known ? ReefQuestView.areaName(destination.id):"Explore").reefFont(size:10,weight:.semibold).multilineTextAlignment(.center).lineLimit(2)
-                    .padding(.horizontal,10).padding(.vertical,5).background(MembraneShape().fill(ReefTheme.glass.opacity(0.95)))
+                if let worldSign {
+                    ReefWorldSignBadge(title:worldSign)
+                        .frame(width:84,height:58)
+                    Text("World \(targetWorld)")
+                        .reefFont(size:9,weight:.semibold).multilineTextAlignment(.center)
+                } else {
+                    Image(systemName:"arrow.up").font(.system(size:18,weight:.bold))
+                        .rotationEffect(.radians(ReefCove.exitBearing(to:destination,from:area)))
+                        .frame(width:42,height:36).background(SeaGlassShape().fill(ReefTheme.glass.opacity(0.93)))
+                    Text(known ? ReefQuestView.areaName(destination.id):"Explore")
+                        .reefFont(size:10,weight:.semibold).multilineTextAlignment(.center).lineLimit(2)
+                        .padding(.horizontal,10).padding(.vertical,5).background(MembraneShape().fill(ReefTheme.glass.opacity(0.95)))
+                }
             }.frame(width:92,height:78)
         }.buttonStyle(ReefButtonStyle(kind:.navigation)).disabled(!enabled)
-            .accessibilityLabel(known ? "Swim to \(ReefQuestView.areaName(destination.id))":"Explore a new area")
+            .accessibilityLabel(worldSign.map{"Sign to \($0)"} ?? (known ? "Swim to \(ReefQuestView.areaName(destination.id))":"Explore a new area"))
             .accessibilityHint("Swim \(ReefCove.exitDirectionName(to:destination,from:area)) on the map")
+    }
+}
+private struct ReefWorldSignBadge:View {
+    let title:String
+    var body:some View {
+        ZStack {
+            Image("WorldSwitchSignRoomy").resizable().scaledToFit()
+            GeometryReader { geometry in
+            Text(title.replacingOccurrences(of:"The ",with:"").uppercased())
+                .font(.system(size:8,weight:.heavy,design:.rounded)).lineLimit(1).minimumScaleFactor(0.55)
+                .foregroundStyle(Color(hex:0x3D2B1D)).padding(.horizontal,5)
+                    .frame(width:geometry.size.width*0.67,height:geometry.size.height*0.34)
+                    .position(x:geometry.size.width*0.5,y:geometry.size.height*0.384)
+            }
+        }
+        .frame(width:84,height:58)
+        .shadow(color:ReefTheme.abyss.opacity(0.28),radius:2,y:1)
+        .accessibilityHidden(true)
     }
 }
 private struct CoveCoralPlant {var x:Double;var y:Double;var size:Double;var species:Int;var opacity:Double;var seed:Double;var restored:Double}
 private struct CoveFishPose {var point:CGPoint;var size:Double;var inflation:Double;var chew:Double;var facing:Double}
+
+private struct ReefHomeClueMarker:View {
+    var body:some View {
+        ZStack(alignment:.topTrailing) {
+            Canvas {c,s in
+                c.scaleBy(x:s.width/64,y:s.height/48)
+                var shell=Path();shell.move(to:.init(x:7,y:34))
+                shell.addQuadCurve(to:.init(x:57,y:34),control:.init(x:32,y:1))
+                shell.addLine(to:.init(x:51,y:42));shell.addQuadCurve(to:.init(x:13,y:42),control:.init(x:32,y:47));shell.closeSubpath()
+                c.fill(shell,with:.color(Color(hex:0xF0D9A5)))
+                c.stroke(shell,with:.color(Color(hex:0x47796F)),style:.init(lineWidth:2.8,lineCap:.round,lineJoin:.round))
+                for x in [15.0,22,29,36,43,50] {
+                    var rib=Path();rib.move(to:.init(x:x,y:40));rib.addQuadCurve(to:.init(x:32,y:8),control:.init(x:(x+32)/2+2,y:22))
+                    c.stroke(rib,with:.color(Color(hex:0xB17A61)),style:.init(lineWidth:1.8,lineCap:.round))
+                }
+            }.frame(width:52,height:42)
+            Text("!").font(.system(size:14,weight:.black,design:.rounded)).foregroundStyle(ReefTheme.ink)
+                .frame(width:20,height:20).background(Circle().fill(ReefTheme.rose))
+                .overlay(Circle().stroke(ReefTheme.glint,lineWidth:1.2)).offset(x:4,y:-3)
+        }
+        .frame(width:58,height:46).padding(6)
+        .background(MembraneShape().fill(ReefTheme.glass.opacity(0.98)))
+        .overlay(MembraneShape().stroke(ReefTheme.gold.opacity(0.82),lineWidth:1.4))
+        .shadow(color:ReefTheme.abyss.opacity(0.35),radius:6,y:2)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct ReefThoughtBubble:View {
+    let text:String
+    let tailOnLeft:Bool
+    var body:some View {
+        HStack(alignment:.center,spacing:8) {
+            ReefHomeClueMarker().scaleEffect(0.48).frame(width:32,height:27)
+                .accessibilityHidden(true)
+            Text(text).reefFont(size:14,weight:.semibold)
+                .multilineTextAlignment(.leading).fixedSize(horizontal:false,vertical:true)
+        }
+        .padding(.horizontal,12).padding(.vertical,10).frame(maxWidth:230)
+        .background(MembraneShape().fill(ReefTheme.glass))
+        .overlay(MembraneShape().stroke(ReefWorldPalette.clueBubble.opacity(0.82),lineWidth:1.4))
+        .overlay(alignment:tailOnLeft ? .bottomLeading:.bottomTrailing) {
+            HStack(spacing:3) {
+                thoughtDot(4)
+                thoughtDot(7)
+                thoughtDot(10)
+            }
+            .scaleEffect(x:tailOnLeft ? 1:-1,y:1)
+            .offset(x:tailOnLeft ? 16:-16,y:8)
+        }
+        .shadow(color:ReefTheme.abyss.opacity(0.36),radius:8,y:3)
+        .accessibilityLabel("PuffPuff thinks: \(text)")
+    }
+
+    private func thoughtDot(_ size:CGFloat)->some View {
+        Circle().fill(ReefTheme.glass).frame(width:size,height:size)
+            .overlay(Circle().stroke(ReefWorldPalette.clueBubble.opacity(0.82),lineWidth:0.9))
+    }
+}
 
 
 /// Presentation only: contents come from the same authored loot that the store grants.
@@ -774,5 +1204,22 @@ struct ReefTreasureCluster:View {
         Canvas {c,s in
             ReefTreasureArt.cluster(prize,in:c,at:.init(x:s.width/2,y:s.height/2),size:min(s.width,s.height)*0.72)
         }
+    }
+}
+
+
+/// Reuse the user's blank Affinity sign, with a book marking the school entrance.
+struct ReefSchoolSign: View {
+    let title: String
+    let discovered: Bool
+    var body: some View {
+        ZStack(alignment: .top) {
+            Image("WorldSwitchSignRoomy").resizable().scaledToFit()
+            VStack(spacing: 1) {
+                Image(systemName: discovered ? "book.closed.fill" : "questionmark").font(.system(size: 14, weight: .semibold))
+                Text(title).reefFont(size: 13, weight: .bold).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }.foregroundStyle(Color(hex: 0x244F50)).padding(.top, 8).padding(.horizontal, 12)
+        }.accessibilityHidden(true)
     }
 }

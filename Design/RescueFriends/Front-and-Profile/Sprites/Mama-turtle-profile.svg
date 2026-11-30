@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Mama turtle · profile</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Mama-turtle-profile--Mama-turtle-profile" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Mama-turtle-profile--tail" d="M 48 160 C 30 151 16 153 21 165 Q 33 178 49 172 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--far-flipper" d="M 170 177 C 196 172 204 192 190 215 Q 179 228 166 218 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--back-flipper" d="M 73 179 C 50 180 18 219 27 228 C 50 244 90 206 95 188 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--belly" d="M 39 160 C 85 156 157 157 195 169 L 179 205 C 125 216 77 197 47 180 Z" fill="#DEEBB7" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--neck-and-head" d="M 176 180 C 192 171 211 148 213 128 C 190 112 191 81 210 65 C 231 46 260 52 278 73 C 301 97 286 119 260 126 C 249 128 243 142 235 158 C 223 180 202 199 181 201 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--neck-highlight" d="M 227 131 Q 225 152 204 173" fill="none" stroke="#CBE1B6" stroke-width="4" />
+    <path id="Mama-turtle-profile--shell" d="M 38 158 C 54 121 91 101 132 107 C 163 110 192 126 208 148 C 188 176 142 186 103 181 Q 62 180 38 158 Z" fill="url(#teal)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--shell-plates" d="M 66 130 L 91 139 L 87 173 M 91 139 L 136 118 L 169 141 L 153 174 M 136 118 L 132 108 M 169 141 L 195 139 M 169 141 L 197 155" fill="none" stroke="#88C5A8" stroke-width="3" />
+    <path id="Mama-turtle-profile--shell-rim" d="M 42 161 C 95 190 166 187 206 152" fill="none" stroke="#B3DDB6" stroke-width="3" />
+    <path id="Mama-turtle-profile--shell-shine" d="M 70 121 Q 90 111 110 112" fill="none" stroke="#8ACBB0" stroke-width="4" />
+    <path id="Mama-turtle-profile--front-flipper" d="M 163 178 C 181 170 189 184 182 201 C 174 225 144 252 126 254 C 113 252 123 227 133 210 Z" fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-profile--flipper-glint" d="M 159 194 Q 155 215 136 233" fill="none" stroke="#C1DDB5" stroke-width="3" />
+    <g id="Mama-turtle-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Mama-turtle-profile--white" cx="264" cy="84" rx="14" ry="18" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Mama-turtle-profile--pupil" cx="267.78" cy="85" rx="9.38" ry="13.68" fill="#151B1C" stroke="none" />
+      <ellipse id="Mama-turtle-profile--large-glint" cx="269.88" cy="77.34" rx="3.7800000000000002" ry="5.040000000000001" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Mama-turtle-profile--small-glint" cx="261.48" cy="92.46" rx="1.54" ry="1.8" fill="#FFFFFF" stroke="none" />
+    </g>
+    <ellipse id="Mama-turtle-profile--cheek" cx="274" cy="108" rx="7" ry="4" fill="#E9AA96" stroke="none" />
+    <path id="Mama-turtle-profile--smile" d="M 278 115 Q 285 118 289 112" fill="none" stroke="#111510" stroke-width="2.5" />
+    <path id="Mama-turtle-profile--head-glint" d="M 218 65 Q 233 58 242 64" fill="none" stroke="#C2DFBD" stroke-width="4" />
+  </g>
+</svg>

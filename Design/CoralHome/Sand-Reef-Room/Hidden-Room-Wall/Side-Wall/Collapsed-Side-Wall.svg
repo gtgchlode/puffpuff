@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="840" viewBox="210 114 63 90">
+  <g id="Hidden-room-collapsed-wall">
+    <g id="Fractured-plaster">
+      <path id="hidden-room-fractures" d="M 233.38 139 L 229.98 132 L 227.94 124 L 221.82 124 M 227.94 124 L 229.98 118 M 249.02 139 L 253.78 134 L 257.18 125 L 256.5 119 M 257.18 125 L 261.26 126 M 222.5 150 L 217.74 150 L 214.34 153 M 259.9 155 L 264.66 159 L 266.02 155" fill="none" stroke="#829F8B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-broken-edge" d="M 223.18 180 L 223.18 163 L 225.22 157 L 222.5 150 L 227.26 148 L 227.94 138 L 233.38 139 L 236.1 130 L 240.86 134 L 246.3 129 L 249.02 139 L 254.46 138 L 254.46 149 L 259.9 155 L 257.86 163 L 261.26 177 L 257.18 184 L 229.3 187 Z" fill="#D4D4B8" stroke="#799786" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-recess" d="M 229.3 177 L 228.62 163 L 232.7 158 L 230.66 149 L 236.78 147 L 240.18 140 L 244.26 145 L 249.7 144 L 249.02 155 L 253.78 161 L 251.74 178 Z" fill="#73978A" stroke="#658678" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-plaster-gleams" d="M 226.58 166 L 226.58 175 M 231.34 143 L 234.74 144 M 244.26 136 L 246.3 141 M 255.14 163 L 256.5 174" fill="none" stroke="#E6E2C6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Rubble-ground-shadow">
+      <path id="hidden-room-contact-shadow" d="M 219.1 190 C 221.14 184 255.82 183 265.34 190 C 270.1 198 229.3 200 220.46 195 C 218.42 194 217.74 192 219.1 190 Z" fill="#CCBE98" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Back-rubble">
+      <path id="hidden-room-upper-block" d="M 234.74 153 Q 234.06 149 237.46 148 L 244.26 149 Q 246.98 150 246.3 155 L 243.58 162 Q 240.86 164 236.78 161 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-upper-face" d="M 237.46 152 L 243.58 153 M 237.46 154 L 238.82 158" fill="none" stroke="#E4E3C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-block" d="M 225.22 167 Q 223.18 162 226.58 159 L 233.38 157 Q 236.1 157 236.78 162 L 236.1 174 L 228.62 178 Q 225.9 176 225.22 172 Z" fill="#DDD9BE" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-face" d="M 227.94 163 L 233.38 161 M 227.94 166 L 228.62 171" fill="none" stroke="#EEE5CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-block" d="M 246.3 164 L 250.38 156 Q 252.42 153 255.14 158 L 259.22 167 Q 260.58 173 256.5 176 L 248.34 175 Q 245.62 171 246.3 164 Z" fill="#B2BBA9" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-face" d="M 249.7 165 L 252.42 160 L 255.14 166" fill="none" stroke="#D5DAC1" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Front-rubble">
+      <path id="hidden-room-center-block" d="M 234.74 170 L 242.22 162 Q 244.94 160 247.66 164 L 252.42 176 Q 253.78 180 250.38 184 L 240.18 188 Q 236.1 187 234.06 181 Q 232.7 176 234.74 170 Z" fill="#DDD9BE" stroke="#678377" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-center-face" d="M 236.78 172 L 242.9 166 L 246.3 169 M 236.78 175 L 236.78 179" fill="none" stroke="#EEE5CB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-foot-block" d="M 221.82 181 L 226.58 174 Q 229.3 171 232.02 176 L 235.42 186 Q 236.78 191 233.38 193 L 223.86 194 Q 220.46 192 220.46 188 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-foot-face" d="M 223.86 183 L 227.94 177 L 229.98 180" fill="none" stroke="#E6E4C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-foot-block" d="M 250.38 182 L 255.14 175 Q 257.18 172 259.9 178 L 263.3 187 Q 263.98 192 260.58 194 L 251.06 194 Q 247.66 191 250.38 182 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-foot-face" d="M 252.42 184 L 256.5 178 L 258.54 182" fill="none" stroke="#E6E4C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-flat-front-block" d="M 234.06 190 Q 234.74 186 238.14 186 L 246.3 187 Q 250.38 188 249.7 193 Q 249.02 197 245.62 197 L 236.1 197 Q 232.7 196 234.06 190 Z" fill="#D8CDB0" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-front-face" d="M 237.46 190 L 244.94 191" fill="none" stroke="#EDE1C2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Small-plaster-chips">
+      <path id="hidden-room-chip-left" d="M 217.06 195 L 219.1 191 L 221.14 196 Z" fill="#DAD6B8" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-chip-right" d="M 264.66 197 L 266.7 193 L 268.74 197 Q 266.7 199 264.66 197 Z" fill="#C4CBB2" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-chip-front" d="M 255.14 201 L 257.18 198 L 259.22 201 Z" fill="#DAD6B8" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

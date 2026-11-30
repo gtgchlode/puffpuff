@@ -146,7 +146,8 @@ enum BloomLifeGift: String, Codable {
 /// Real-time supplies are saved with gameplay. Gifts may exceed the natural life cap.
 struct BloomSupplies: Codable, Equatable {
     static let lifeCap = 5
-    static let refillInterval: TimeInterval = 5 * 60
+    // Keep any existing nextLifeAt deadline; subsequent intervals use ten minutes.
+    static let refillInterval: TimeInterval = 10 * 60
     static let boostDuration: TimeInterval = 15 * 60
     var lives = lifeCap
     var nextLifeAt: Date?
@@ -155,6 +156,10 @@ struct BloomSupplies: Codable, Equatable {
     var lighters = 0
 
     func unlimited(at now: Date = Date()) -> Bool { (unlimitedUntil ?? .distantPast) > now }
+    var fullAt: Date? {
+        guard lives < Self.lifeCap, let nextLifeAt else { return nil }
+        return nextLifeAt.addingTimeInterval(Double(Self.lifeCap - lives - 1) * Self.refillInterval)
+    }
     func refreshed(at now: Date = Date()) -> Self {
         var next = self
         if lives < Self.lifeCap, let due = nextLifeAt, now >= due {
@@ -206,7 +211,7 @@ struct ReefDiscoveryReceipt: Identifiable {
 enum ReefIntroKind { case trail }
 
 struct ReefProgress: Codable {
-    var version = 32
+    var version = 36
     var firstReef = FirstReefProgress()
     var glow = 0
     var shots = 0 // Legacy golf inventory: retained for existing saves, never granted or spent here.
@@ -255,7 +260,7 @@ struct ReefProgress: Codable {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         let storedVersion = try values.decode(Int.self, forKey: .version)
-        guard (1...32).contains(storedVersion) else { throw ReefSaveError.newerVersion }
+        guard (1...36).contains(storedVersion) else { throw ReefSaveError.newerVersion }
         version = storedVersion
         hasSeenTrailIntro = try values.decodeIfPresent(Bool.self, forKey: .hasSeenTrailIntro) ?? false
         hasSeenBonusIntro = try values.decodeIfPresent(Bool.self, forKey: .hasSeenBonusIntro) ?? false
@@ -273,7 +278,7 @@ struct ReefProgress: Codable {
         shots = try values.decode(Int.self, forKey: .shots)
         puzzle = try values.decode(CoralPuzzle.self, forKey: .puzzle)
         bloomResumePuzzle = try values.decodeIfPresent(CoralPuzzle.self, forKey: .bloomResumePuzzle)
-        guard (1...185).contains(puzzle.level) else { throw ReefSaveError.invalidData }
+        guard (1...CoralPuzzle.levelLimit).contains(puzzle.level) else { throw ReefSaveError.invalidData }
         clearedObjects = try values.decode(Set<String>.self, forKey: .clearedObjects)
         restoredStops = try values.decode(Set<Int>.self, forKey: .restoredStops)
         distances = try values.decode([String: Double].self, forKey: .distances)
@@ -365,8 +370,7 @@ final class ReefStore {
         return receipt.items.filter{progress.pendingDiscoveries.contains($0) && !progress.learnedDiscoveries.contains($0)}
     }
 
-    // The authored Glow campaign currently runs through level 185.
-    static let levelLimit = 185
+    static let levelLimit = CoralPuzzle.levelLimit
     static let refillTapCount = 5
     static let hintBundleCount = 3
     private(set) var progress: ReefProgress
@@ -387,7 +391,7 @@ final class ReefStore {
         saveFile = ReefSaveFile(defaults: defaults, directory: saveDirectory)
         let loaded = saveFile.load()
         progress = loaded.progress ?? ReefProgress()
-        progress.version = 32
+        progress.version = 36
         isSaveBlocked = loaded.blocked
         notice = loaded.message
         guard !isSaveBlocked else { return }
@@ -483,17 +487,19 @@ final class ReefStore {
                        (puzzle.burstCorals ?? []) != (updated.burstCorals ?? []) ||
                        (puzzle.linkedPairs ?? []) != (updated.linkedPairs ?? []) ||
                        (puzzle.cagedCorals ?? []) != (updated.cagedCorals ?? []) ||
+                       (puzzle.budCorals ?? []) != (updated.budCorals ?? []) ||
+                       puzzle.miniPatternMatching != updated.miniPatternMatching ||
                        puzzle.miniCells != updated.miniCells ||
                        (puzzle.miniColorCorals ?? []) != (updated.miniColorCorals ?? []) ||
                        (puzzle.miniPatterns ?? []) != (updated.miniPatterns ?? []) ||
                        (puzzle.miniOrder ?? []) != (updated.miniOrder ?? []) ||
                        puzzle.specialLevel != updated.specialLevel), puzzle.moves == 0,
-                      (puzzle.level < 71 || puzzle.attemptStarted != true),
+                      (puzzle.level < 71 || puzzle.attemptStarted != true || (puzzle.hasMiniBoard && updated.hasBuds)),
                       puzzle.history.isEmpty, puzzle.revealedHint == nil, puzzle.futureTellerFinalTap == nil,
                       (puzzle.lighterCorals ?? []).isEmpty,
                       (puzzle.extraTaps ?? 0) == 0, !puzzle.rewarded, !puzzle.isComplete {
-                // Only untouched boards adopt a new layout. An attempt or saved
-                // checkpoint keeps its cells, hints and footprint until Restart.
+                // An untouched mini attempt can adopt buds even after entering it.
+                // Any played or paid-for board keeps its exact rules until Restart.
                 puzzle = updated
             } else {
                 puzzle.tapLimit = max(puzzle.baseTapLimit, updated.baseTapLimit)
@@ -540,7 +546,8 @@ final class ReefStore {
     }
 
     var restartCostsLife: Bool {
-        puzzle.attemptStarted == true && !isComplete && puzzle.lifeLossHandled != true
+        puzzle.restartLockedUntilMove != true && puzzle.attemptStarted == true
+            && !isComplete && puzzle.lifeLossHandled != true
             && puzzle.unlimitedLifeAttempt != true && !progress.supplies.unlimited()
             && progress.supplies.refreshed().lives > 0
     }
@@ -548,6 +555,8 @@ final class ReefStore {
     /// Failure and abandonment share a persisted, once-per-attempt debit.
     private func resolveBloomLoss() {
         guard puzzle.attemptStarted == true, !isComplete, puzzle.lifeLossHandled != true else { return }
+        progress.puzzle.undoTap = nil
+        progress.puzzle.undoTapRefundable = nil
         let now = Date()
         progress.supplies = progress.supplies.refreshed(at: now)
         if puzzle.unlimitedLifeAttempt != true && !progress.supplies.unlimited(at: now) {
@@ -640,6 +649,34 @@ final class ReefStore {
         return false
     }
 
+    /// Debug entry point for testing a Trail world without replaying earlier worlds.
+    /// Glow levels, puzzle progress, and supplies are preserved; only Trail progress is reset.
+    @discardableResult
+    func startDebugWorld(_ worldID: Int) -> Bool {
+        guard testingToolsEnabled, !isSaveBlocked,
+              ReefWorldPlan.worlds.contains(where: { $0.id == worldID && $0.built }) else { return false }
+        let previous = progress
+        var reef = FirstReefProgress()
+        if worldID == 2 {
+            reef.completed = true
+            reef.bubbaRescued = true
+            reef.food = Set(FirstReef.food.map(\.id))
+            reef.nextWorldUnlocked = true
+            reef.visited = ["start", "home", "w2-entry"]
+            reef.location = "w2-entry"
+            reef.position = FirstReef.node("w2-entry").point
+            reef.coveSearches = ["home:2"]
+        }
+        progress.firstReef = reef
+        progress.activeScreen = .trail
+        progress.activeStopID = nil
+        refreshGuidance()
+        if save() { return true }
+        progress = previous
+        refreshGuidance()
+        return false
+    }
+
     @discardableResult
     func startFromLatest() -> Bool {
         guard !isSaveBlocked else { return false }
@@ -713,7 +750,7 @@ final class ReefStore {
         if let saved = loaded.progress,
            isSaveBlocked || (!lastSaveFailed && (saved.savedAt ?? .distantPast) > (progress.savedAt ?? .distantPast)) {
             progress = saved
-            progress.version = 32
+            progress.version = 36
             isSaveBlocked = false
             let contentChanged = refreshPuzzleContent()
             let trailChanged = refreshFirstReefLayout()
@@ -738,7 +775,9 @@ final class ReefStore {
         hint = nil
         hintMessage = nil
         progress.puzzle.revealedHint = nil
+        progress.puzzle.revealedCover = nil
         progress.puzzle.playTap(at: index)
+        progress.puzzle.restartLockedUntilMove = false
         rewardBloomIfComplete()
         if isOutOfTaps { resolveBloomLoss() }
         if !save() { progress = previous }
@@ -751,6 +790,7 @@ final class ReefStore {
             progress.glow += puzzle.earnedPearl ? 4 : 3
             progress.puzzle.rewarded = true
             progress.puzzle.futureTellerFinalTap = nil
+            progress.puzzle.futureTellerCoverCoral = nil
             let firstBloom = progress.completedBloomLevels.insert(puzzle.level).inserted
             if firstBloom, puzzle.level > 4, let gift = lifeGift(for: "bloom-\(puzzle.level)") {
                 grantLifeGift(gift)
@@ -785,16 +825,18 @@ final class ReefStore {
 
     @discardableResult
     func restartPuzzle(usingAdLife: Bool = false) -> Bool {
-        guard !isSaveBlocked, !isComplete, usingAdLife ? !canStartBloom : canStartBloom else { return false }
+        guard !isSaveBlocked, !isComplete, puzzle.restartLockedUntilMove != true,
+              usingAdLife ? !canStartBloom : canStartBloom else { return false }
         let previous = progress
         // Resolve the old attempt before the ad grant, so its loss cannot
         // consume the one life intended for the new attempt.
         resolveBloomLoss()
         if usingAdLife { progress.supplies.addLives(1) }
         progress.puzzle = .make(level: puzzle.level)
-        // Eligibility was checked before the loss. Spending the final life funds
-        // this new attempt; a zero balance blocks only the following restart.
+        // Eligibility was checked before the loss. The new attempt is funded,
+        // but it needs a coral tap before another restart is allowed.
         _ = beginBloomAttempt(allowPaidRestart: !usingAdLife)
+        progress.puzzle.restartLockedUntilMove = true
         if usingAdLife { queueDiscoveries(from:previous) }
         let saved = save()
         if !saved { progress = previous }
@@ -804,8 +846,7 @@ final class ReefStore {
 
     @discardableResult
     func lightCoral(_ index: Int) -> Bool {
-        guard !isSaveBlocked, canPlayBloom, !isComplete, puzzle.isCoral(index), !puzzle.isCaged(index),
-              !puzzle.cells[index], progress.supplies.lighters > 0 else { return false }
+        guard !isSaveBlocked, canPlayBloom, !isComplete, puzzle.canLight(index), progress.supplies.lighters > 0 else { return false }
         let previous = progress
         progress.puzzle.record(.init(kind: .lighter, index: index))
         progress.puzzle.undoTap = nil
@@ -813,13 +854,26 @@ final class ReefStore {
         progress.supplies.lighters -= 1
         progress.puzzle.cells[index] = true
         progress.puzzle.lighterCorals = (puzzle.lighterCorals ?? []) + [index]
+        progress.puzzle.checkMiniMatch()
         // Keep the purchased glimpse useful if a lighter removes every target
         // of its old final pulse. This adjustment never spends another item.
-        if let final = puzzle.futureTellerFinalTap, puzzle.affected(at: final).isEmpty {
-            progress.puzzle.futureTellerFinalTap = puzzle.solution()?.last
+        if puzzle.futureTellerFinalTap != nil, puzzle.futureTellerBoard == nil {
+            progress.puzzle.revealEnding(from: puzzle.solutionActions() ?? [])
         }
         progress.puzzle.revealedHint = nil
+        progress.puzzle.revealedCover = nil
         rewardBloomIfComplete()
+        let saved = save()
+        if !saved { progress = previous }
+        refreshGuidance()
+        return saved
+    }
+
+    @discardableResult
+    func moveCover(to index: Int) -> Bool {
+        guard !isSaveBlocked, canPlayBloom, puzzle.canMoveCover(to: index) else { return false }
+        let previous = progress
+        guard progress.puzzle.moveCover(to: index) else { return false }
         let saved = save()
         if !saved { progress = previous }
         refreshGuidance()
@@ -831,6 +885,9 @@ final class ReefStore {
     func claimFreeTapRefill(source: TapRefillRecord.Source = .purchasePreview) {
         guard !isSaveBlocked, isOutOfTaps else { return }
         let previous = progress
+        // Hitting zero ends the last-move undo window, even after a refill.
+        progress.puzzle.undoTap = nil
+        progress.puzzle.undoTapRefundable = nil
         // Include any over-budget moves from a legacy save so the player
         // receives exactly five usable taps, even on an older attempt.
         progress.puzzle.extraTaps = max(0, puzzle.spentTaps - puzzle.baseTapLimit) + Self.refillTapCount
@@ -846,14 +903,14 @@ final class ReefStore {
               progress.futureTellerUnlocked else { return false }
         if puzzle.futureTellerBoard != nil { return true }
         guard !isOutOfTaps, progress.futureTellers > 0 else { return false }
-        guard let solution = puzzle.solution(), solution.count <= puzzle.tapsRemaining,
-              let final = solution.last else {
+        guard let solution = puzzle.solutionActions(), solution.filter({ $0.kind == .tap }).count <= puzzle.tapsRemaining,
+              solution.contains(where: { $0.kind == .tap }) else {
             hintMessage = "More taps needed. Future Teller kept."
             return false
         }
         let previous = progress
         progress.futureTellers -= 1
-        progress.puzzle.futureTellerFinalTap = final
+        progress.puzzle.revealEnding(from: solution)
         if save() { return true }
         progress = previous
         return false
@@ -867,15 +924,16 @@ final class ReefStore {
             refreshGuidance()
             return true
         }
-        guard let solution = puzzle.solution(), solution.count <= puzzle.tapsRemaining,
-              let next = solution.first else {
+        guard let solution = puzzle.solutionActions(), solution.filter({ $0.kind == .tap }).count <= puzzle.tapsRemaining,
+              let next = solution.first(where: { $0.kind == .tap }) else {
             hintMessage = "Restart for fresh taps. No hint used."
             return true
         }
         guard progress.hints > 0 else { return false }
         let previous = progress
         progress.hints -= 1
-        progress.puzzle.revealedHint = next
+        progress.puzzle.revealedHint = next.index
+        progress.puzzle.revealedCover = solution.first?.kind == .cover ? solution.first?.index : nil
         // Save the debit and reveal together; a failed save spends nothing.
         if !save() { progress = previous }
         refreshGuidance()
@@ -891,9 +949,11 @@ final class ReefStore {
         progress.hintRefillHistory.append(.init(date: Date(), hints: count, source: source))
         if source == .purchasePreview,canPlayBloom,!isComplete,!isOutOfTaps,
            !puzzle.isTutorial,puzzle.revealedHint == nil,
-           let solution=puzzle.solution(),solution.count<=puzzle.tapsRemaining,let next=solution.first {
+           let solution=puzzle.solutionActions(),solution.filter({$0.kind == .tap}).count<=puzzle.tapsRemaining,
+           let next=solution.first(where:{$0.kind == .tap}) {
             progress.hints -= 1
-            progress.puzzle.revealedHint = next
+            progress.puzzle.revealedHint = next.index
+            progress.puzzle.revealedCover = solution.first?.kind == .cover ? solution.first?.index : nil
         }
         queueDiscoveries(from:previous)
         if save() { refreshGuidance(); return true }
@@ -906,8 +966,8 @@ final class ReefStore {
         hintMessage = nil
         guard !isComplete, !isOutOfTaps else { return }
         if let revealed = puzzle.revealedHint {
-            hint = revealed
-            hintMessage = "Tap the gold ring."
+            hint = puzzle.revealedCover == nil ? revealed : nil
+            hintMessage = puzzle.revealedCover == nil ? "Tap the gold ring." : "Move the cover to the ×, then follow the gold ring."
             return
         }
         guard puzzle.isTutorial else { return }
@@ -963,6 +1023,20 @@ final class ReefStore {
         return false
     }
 
+    /// Enter a school in its cove once; map revisits use its persisted discovery.
+    @discardableResult
+    func discoverSchool(_ world: Int) -> Bool {
+        guard !isSaveBlocked, let school = ReefCove.school(forWorld: world),
+              progress.firstReef.location == school.area,
+              progress.firstReef.visited?.contains(school.area) == true else { return false }
+        if school.isDiscovered(in: progress.firstReef) { return true }
+        let previous = progress
+        progress.firstReef.discoveredSchools = (progress.firstReef.discoveredSchools ?? []).union([world])
+        if save() { return true }
+        progress = previous
+        return false
+    }
+
     func visitFirstReef(_ id: String) -> ReefJourney? {
         guard !isSaveBlocked,
               let destination = FirstReef.destinations.first(where: { $0.id == id }) else { return nil }
@@ -999,7 +1073,7 @@ final class ReefStore {
 
     @discardableResult
     func buyHomeItem(_ item:ReefHomeItem)->Bool {
-        guard !isSaveBlocked,isHomeShopUnlocked,progress.glow>=item.cost,
+        guard !isSaveBlocked,!item.isBuiltIn,isHomeShopUnlocked,progress.glow>=item.cost,
               !(progress.firstReef.homeDecorations ?? []).contains(item.rawValue) else{return false}
         let previous=progress
         var room=progress.firstReef.furnishedRoom
@@ -1015,12 +1089,13 @@ final class ReefStore {
     /// Moving, storing and using owned furnishings never spend or grant resources.
     @discardableResult
     func arrangeHomeItem(_ item:ReefHomeItem,placement:ReefHomePlacement?)->Bool {
-        guard !isSaveBlocked,(progress.firstReef.homeDecorations ?? []).contains(item.id) else{return false}
+        guard !isSaveBlocked,canVisitHome,
+              item.isBuiltIn || (progress.firstReef.homeDecorations ?? []).contains(item.id) else{return false}
         var room=progress.firstReef.furnishedRoom
         if let placement {
             guard room.canPlace(item,at:placement.position) else{return false}
-            room.placements[item.id]=placement
-        } else {room.placements.removeValue(forKey:item.id)}
+        }
+        room.setPlacement(item,placement)
         guard room != progress.firstReef.furnishedRoom else{return true}
         let previous=progress
         progress.firstReef.homeRoom=room

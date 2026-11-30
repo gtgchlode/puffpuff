@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+    <clipPath id="Bailey-three-quarter--tail-clip" clipPathUnits="userSpaceOnUse">
+      <path d="M 89 145 C 66 145 48 121 30 127 C 22 139 24 167 31 181 C 48 188 68 165 90 167 L 89 145 Z " />
+    </clipPath>
+    <clipPath id="Bailey-three-quarter--body-clip" clipPathUnits="userSpaceOnUse">
+      <path d="M 78 153 C 92 121 128 103 173 104 C 216 104 250 118 266 146 C 285 179 254 202 213 209 C 160 220 105 197 78 153 Z " />
+    </clipPath>
+  </defs>
+  <g id="Bailey-three-quarter--Bailey">
+    <g id="Bailey-three-quarter--tail-joint" data-motion="tail" data-pivot="85 156">
+      <path id="Bailey-three-quarter--tail" d="M 89 145 C 66 145 48 121 30 127 C 22 139 24 167 31 181 C 48 188 68 165 90 167 L 89 145 Z " fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-three-quarter--tail-white-band" d="M 35 122 C 29 143 30 164 37 186 L 50 180 C 42 159 42 145 49 128 Z" fill="#FFF4D7" stroke="#111510" stroke-width="2.6" clip-path="url(#Bailey-three-quarter--tail-clip)" />
+      <path id="Bailey-three-quarter--tail-rays" d="M 53 143 L 78 155 M 52 165 L 78 157" fill="none" stroke="#FFE7A0" stroke-width="2.8" clip-path="url(#Bailey-three-quarter--tail-clip)" />
+      <path id="Bailey-three-quarter--tail-outline" d="M 89 145 C 66 145 48 121 30 127 C 22 139 24 167 31 181 C 48 188 68 165 90 167 L 89 145 Z " fill="none" stroke="#111510" stroke-width="3.8" />
+    </g>
+    <g id="Bailey-three-quarter--dorsal-joint" data-motion="dorsal" data-pivot="160 113">
+      <path id="Bailey-three-quarter--dorsal-fin" d="M 113 122 C 112 98 129 88 145 96 C 151.667 97.333 157.333 100 162 104 C 180 91 202 95 217 119 L 113 122 Z " fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-three-quarter--dorsal-glint" d="M 127 102 Q 132 99 137 101" fill="none" stroke="#FFE7A0" stroke-width="3" />
+    </g>
+    <g id="Bailey-three-quarter--lower-joint" data-motion="dorsal" data-pivot="168 202">
+      <path id="Bailey-three-quarter--lower-fin" d="M 148 197 C 146 217 177 234 199 205 L 148 197 Z " fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-three-quarter--lower-glint" d="M 163 214 Q 168 217 173 217" fill="none" stroke="#FFE7A0" stroke-width="3" />
+    </g>
+    <g id="Bailey-three-quarter--far-fin-joint" data-motion="far-fin" data-pivot="248 151">
+      <path id="Bailey-three-quarter--far-fin" d="M 247 142 C 270 133 283 144 278 157 C 273 169 256 174 246 161 L 247 142 Z " fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+      <path id="Bailey-three-quarter--far-fin-glint" d="M 266 145 C 271.333 149 271 153.667 265 159" fill="none" stroke="#FFE7A0" stroke-width="3" />
+    </g>
+    <path id="Bailey-three-quarter--body" d="M 78 153 C 92 121 128 103 173 104 C 216 104 250 118 266 146 C 285 179 254 202 213 209 C 160 220 105 197 78 153 Z " fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bailey-three-quarter--belly-color" d="M 88 169 C 139 187 206 196 272 159 C 275 185 248 204 213 209 C 163 218 113 199 88 169 Z " fill="#FFC66B" clip-path="url(#Bailey-three-quarter--body-clip)" />
+    <path id="Bailey-three-quarter--rear-white-band" d="M 106 112 C 119 138 116 165 101 190 L 124 202 C 139 164 136 132 130 104 Z" fill="#FFF4D7" stroke="#111510" stroke-width="3" clip-path="url(#Bailey-three-quarter--body-clip)" />
+    <path id="Bailey-three-quarter--front-white-band" d="M 178 98 C 165 127 170 175 192 219 L 210 218 C 188 171 183 132 196 99 Z" fill="#FFF4D7" stroke="#111510" stroke-width="3" clip-path="url(#Bailey-three-quarter--body-clip)" />
+    <path id="Bailey-three-quarter--body-outline" d="M 78 153 C 92 121 128 103 173 104 C 216 104 250 118 266 146 C 285 179 254 202 213 209 C 160 220 105 197 78 153 Z " fill="none" stroke="#111510" stroke-width="3.8" />
+    <g id="Bailey-three-quarter--near-fin-joint" data-motion="near-fin" data-pivot="167 169">
+      <path id="Bailey-three-quarter--near-fin" d="M 164 160 C 148 150 129 162 133 176 C 138 190 156 183 167 173 Q 169 172 167 170 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.2" />
+      <path id="Bailey-three-quarter--near-fin-rays" d="M 141 166 L 160 168 M 142 176 L 160 171" fill="none" stroke="#FFE7A0" stroke-width="2.6" />
+    </g>
+    <g id="Bailey-three-quarter--face-joint" data-motion="head" data-pivot="220 151">
+      <g id="Bailey-three-quarter--left-eye">
+        <ellipse id="Bailey-three-quarter-left-eye--warm-white" cx="203.4" cy="141.9" rx="20.2" ry="22.4" fill="#FFFEF6" stroke="#111510" stroke-width="2.7" />
+        <ellipse id="Bailey-three-quarter-left-eye--colored-iris" cx="203.715" cy="142.796" rx="13.13" ry="15.008" fill="#B98453" stroke="#111510" stroke-width="1.44" />
+        <ellipse id="Bailey-three-quarter-left-eye--dark-pupil" cx="204.321" cy="143.11" rx="8.686" ry="9.856" fill="#172326" />
+        <ellipse id="Bailey-three-quarter-left-eye--large-glint" cx="207.876" cy="137.666" rx="2.969" ry="3.45" fill="#FFFFFF" />
+        <ellipse id="Bailey-three-quarter-left-eye--small-glint" cx="200.16" cy="148.553" rx="1.071" ry="1.098" fill="#FFF5DE" />
+      </g>
+      <g id="Bailey-three-quarter--right-eye">
+        <ellipse id="Bailey-three-quarter-right-eye--warm-white" cx="240" cy="139" rx="16.4" ry="19.5" fill="#FFFEF6" stroke="#111510" stroke-width="2.27" />
+        <ellipse id="Bailey-three-quarter-right-eye--colored-iris" cx="240.03" cy="139.78" rx="10.66" ry="13.065" fill="#B98453" stroke="#111510" stroke-width="1.21" />
+        <ellipse id="Bailey-three-quarter-right-eye--dark-pupil" cx="240.522" cy="140.053" rx="7.052" ry="8.58" fill="#172326" />
+        <ellipse id="Bailey-three-quarter-right-eye--large-glint" cx="243.408" cy="135.315" rx="2.411" ry="3.003" fill="#FFFFFF" />
+        <ellipse id="Bailey-three-quarter-right-eye--small-glint" cx="237.144" cy="144.792" rx="0.869" ry="0.956" fill="#FFF5DE" />
+      </g>
+      <ellipse id="Bailey-three-quarter--left-cheek" cx="190" cy="173" rx="8.5" ry="5" fill="#F6AB97" />
+      <ellipse id="Bailey-three-quarter--right-cheek" cx="254" cy="166" rx="6.5" ry="4.3" fill="#F6AB97" />
+      <path id="Bailey-three-quarter--smile" d="M 208 178 C 216 190 237 189 245 175" fill="none" stroke="#111510" stroke-width="3.3" />
+      <path id="Bailey-three-quarter--forehead-glint" d="M 207 114 Q 215 113 223 116" fill="none" stroke="#FFE7B3" stroke-width="3.3" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Seabiscuit · front</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Seabiscuit-front--Seabiscuit-front" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Seabiscuit-front--left-fin" d="M 121 151 C 103 138 81 146 91 164 C 78 173 87 188 108 188 L 128 177 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-front--right-fin" d="M 121 151 C 103 138 81 146 91 164 C 78 173 87 188 108 188 L 128 177 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+    <path id="Seabiscuit-front--left-fin-rays" d="M 96 158 L 120 165 M 94 177 L 122 174" fill="none" stroke="#DDE9AE" stroke-width="3" />
+    <path id="Seabiscuit-front--right-fin-rays" d="M 204 158 L 180 165 M 206 177 L 178 174" fill="none" stroke="#DDE9AE" stroke-width="3" />
+    <path id="Seabiscuit-front--body-and-curled-tail" d="M 128 129 C 112 144 111 162 116 180 C 122 204 140 220 142 235 C 142 245 129 251 128 261 C 125 276 140 283 153 277 C 168 270 172 257 163 252 C 153 245 145 255 148 261 C 150 265 156 263 157 258 C 160 264 152 273 145 271 C 135 269 138 260 146 253 C 164 239 182 210 186 187 C 192 164 181 143 172 129 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-front--belly" d="M 149 143 C 125 145 120 166 127 186 C 131 204 144 222 146 239 C 158 224 174 201 176 182 C 180 161 167 144 149 143 Z" fill="#FFE4A0" stroke="none" />
+    <path id="Seabiscuit-front--belly-ridges" d="M 129 160 Q 150 166 172 160 M 126 175 Q 151 181 177 175 M 132 191 Q 151 197 174 190 M 138 207 Q 149 212 165 205 M 145 222 L 157 218" fill="none" stroke="#DCAE66" stroke-width="2.5" />
+    <ellipse id="Seabiscuit-front--head" cx="150" cy="94" rx="49" ry="47" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-front--crown" d="M 121 54 L 114 31 L 130 40 L 141 23 L 152 42 L 172 28 L 175 55 Z" fill="#FFD16A" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-front--crown-glint" d="M 130 47 L 163 48" fill="none" stroke="#FFE7A4" stroke-width="3" />
+    <g id="Seabiscuit-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Seabiscuit-front--white" cx="129" cy="87" rx="16" ry="21" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Seabiscuit-front--pupil" cx="133.32" cy="88" rx="10.72" ry="15.96" fill="#151B1C" stroke="none" />
+      <ellipse id="Seabiscuit-front--large-glint" cx="135.72" cy="79.23" rx="4.32" ry="5.880000000000001" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Seabiscuit-front--small-glint" cx="126.12" cy="96.87" rx="1.76" ry="2.1" fill="#FFFFFF" stroke="none" />
+    </g>
+    <g id="Seabiscuit-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Seabiscuit-front--white" cx="172" cy="87" rx="16" ry="21" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Seabiscuit-front--pupil" cx="167.68" cy="88" rx="10.72" ry="15.96" fill="#151B1C" stroke="none" />
+      <ellipse id="Seabiscuit-front--large-glint" cx="165.28" cy="79.23" rx="4.32" ry="5.880000000000001" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Seabiscuit-front--small-glint" cx="174.88" cy="96.87" rx="1.76" ry="2.1" fill="#FFFFFF" stroke="none" />
+    </g>
+    <ellipse id="Seabiscuit-front--left-cheek" cx="117" cy="112" rx="7" ry="4" fill="#EEA995" stroke="none" />
+    <ellipse id="Seabiscuit-front--right-cheek" cx="185" cy="112" rx="7" ry="4" fill="#EEA995" stroke="none" />
+    <ellipse id="Seabiscuit-front--front-snout" cx="151" cy="119" rx="16" ry="10" fill="#F7AB38" stroke="#111510" stroke-width="2.5" />
+    <ellipse id="Seabiscuit-front--left-nostril" cx="145" cy="118" rx="2" ry="2.1" fill="#111510" stroke="none" />
+    <ellipse id="Seabiscuit-front--right-nostril" cx="157" cy="118" rx="2" ry="2.1" fill="#111510" stroke="none" />
+    <path id="Seabiscuit-front--forehead-glint" d="M 129 61 Q 138 56 144 59" fill="none" stroke="#FFE4A0" stroke-width="3" />
+  </g>
+</svg>

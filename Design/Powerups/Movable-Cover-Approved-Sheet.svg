@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><linearGradient id="background" x2=".85" y2="1"><stop stop-color="#E5F4E5"/><stop offset="1" stop-color="#B3DFD0"/></linearGradient>
+<radialGradient id="lit-water"><stop stop-color="#FFE8B3" stop-opacity=".9"/><stop offset=".63" stop-color="#E1E7B6" stop-opacity=".7"/><stop offset="1" stop-color="#A1D7C5" stop-opacity=".6"/></radialGradient></defs>
+<rect width="1200" height="900" fill="url(#background)"/>
+<g font-family="Chalkboard SE, sans-serif" fill="#164C50">
+<text x="60" y="86" font-size="48" font-weight="bold">Movable cover</text>
+<text x="62" y="126" font-size="20" fill="#527A70">Level 201 · artwork for approval</text>
+<rect x="48" y="174" width="336" height="454" rx="28" fill="#F5FAEE" fill-opacity=".55"/>
+<text x="216" y="225" text-anchor="middle" font-size="25" font-weight="bold">The cover</text>
+<rect x="432" y="174" width="336" height="454" rx="28" fill="#F5FAEE" fill-opacity=".55"/>
+<text x="600" y="225" text-anchor="middle" font-size="25" font-weight="bold">Over lit coral</text>
+<rect x="816" y="174" width="336" height="454" rx="28" fill="#F5FAEE" fill-opacity=".55"/>
+<text x="984" y="225" text-anchor="middle" font-size="25" font-weight="bold">Over unlit coral</text>
+<g transform="translate(78,274) scale(2.76)"><ellipse cx="50" cy="92" rx="41" ry="6" fill="#477D72" opacity=".15"/><g id="standalone-movable-cover" stroke-linecap="round" stroke-linejoin="round">
+  <path id="standalone-glass-dome" d="M 13 80 C 13 49 22 22 44 20 Q 50 18 56 20 C 78 22 87 49 87 80 Q 50 91 13 80 Z" fill="#B8E6D6" fill-opacity=".17" stroke="#285957" stroke-width="2.5" />
+  <path id="standalone-glass-left-reflection" d="M 20 65 C 20 46 27 32 39 27" fill="none" stroke="#FFF9E4" stroke-width="3.7" opacity=".9" />
+  <path id="standalone-glass-short-reflection" d="M 20 73 L 20 70" fill="none" stroke="#FFF9E4" stroke-width="3" opacity=".9" />
+  <path id="standalone-glass-right-reflection" d="M 79 62 Q 80 70 79 74" fill="none" stroke="#73AE9F" stroke-width="2.2" opacity=".6" />
+  <path id="standalone-shell-handle" d="M 43 20 C 41 16 35 12 38 8 Q 40 5 44 8 C 43 1 49 1 51 5 C 54 1 60 4 58 9 Q 64 6 64 11 C 64 15 58 17 56 20 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.2" />
+  <path id="standalone-shell-handle-ridges" d="M 43 10 L 48 17 M 50 7 L 51 17 M 58 11 L 54 17" fill="none" stroke="#FFF1C9" stroke-width="1.6" />
+  <path id="standalone-shell-handle-foot" d="M 43 20 Q 50 22 57 20" fill="none" stroke="#285957" stroke-width="2.2" />
+  <path id="standalone-gold-rim" d="M 11 80 Q 50 91 89 80 L 89 87 Q 50 100 11 87 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.6" />
+  <path id="standalone-rim-cream-highlight" d="M 17 84 Q 49 93 82 84" fill="none" stroke="#FFF1C9" stroke-width="2.4" />
+</g></g>
+<g id="lit-example" transform="translate(462,266) scale(2.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="url(#lit-water)"/><path d="M 17 21 L 19 27 L 25 29 L 19 31 L 17 37 L 15 31 L 9 29 L 15 27 Z" fill="#FFF3CE"/><g transform="translate(14.0,19) scale(0.72)"><g xmlns="http://www.w3.org/2000/svg" id="lit-example-peachSprig-awake">
+<ellipse id="lit-example-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="lit-example-left-sway-from-base" d="M 48 81 C 32 80 17 67 17 53 L 16 38 C 15 28 28 27 30 37 L 32 48 C 33 52 36 55 40 56 L 39 40 C 38 32 48 31 50 40 L 54 67 Z" fill="#F49B87" />
+<path id="lit-example-right-sway-from-base" d="M 53 80 C 70 77 84 65 85 50 L 85 37 C 84 28 72 28 71 38 L 70 47 C 67 53 61 55 55 55 L 57 44 C 59 36 48 34 46 43 L 43 68 Z" fill="#F49B87" />
+<path id="lit-example-body-sway-from-base" d="M 31 85 C 34 77 41 70 41 55 L 38 25 C 36 15 42 10 49 11 C 57 11 62 17 59 27 L 58 48 C 58 64 61 75 68 84 C 70 91 34 93 31 85 Z" fill="#F49B87" />
+<path id="lit-example-branch-highlights" d="M 46 26 C 45 42 49 49 48 56 M 23 39 L 25 51 M 78 39 L 77 48" fill="none" stroke="#FFD0AF" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+<circle id="lit-example-polyp-0" cx="44" cy="18" r="2" fill="#FFD0AF" />
+<circle id="lit-example-polyp-1" cx="24" cy="32" r="1.6" fill="#FFD0AF" />
+<circle id="lit-example-polyp-2" cx="78" cy="32" r="1.6" fill="#FFD0AF" />
+<circle id="lit-example-polyp-3" cx="37" cy="80" r="1.6" fill="#FFD0AF" />
+<circle id="lit-example-polyp-4" cx="61" cy="81" r="1.5" fill="#FFD0AF" />
+</g></g><g id="lit-example-movable-cover" stroke-linecap="round" stroke-linejoin="round">
+  <path id="lit-example-glass-dome" d="M 13 80 C 13 49 22 22 44 20 Q 50 18 56 20 C 78 22 87 49 87 80 Q 50 91 13 80 Z" fill="#B8E6D6" fill-opacity=".17" stroke="#285957" stroke-width="2.5" />
+  <path id="lit-example-glass-left-reflection" d="M 20 65 C 20 46 27 32 39 27" fill="none" stroke="#FFF9E4" stroke-width="3.7" opacity=".9" />
+  <path id="lit-example-glass-short-reflection" d="M 20 73 L 20 70" fill="none" stroke="#FFF9E4" stroke-width="3" opacity=".9" />
+  <path id="lit-example-glass-right-reflection" d="M 79 62 Q 80 70 79 74" fill="none" stroke="#73AE9F" stroke-width="2.2" opacity=".6" />
+  <path id="lit-example-shell-handle" d="M 43 20 C 41 16 35 12 38 8 Q 40 5 44 8 C 43 1 49 1 51 5 C 54 1 60 4 58 9 Q 64 6 64 11 C 64 15 58 17 56 20 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.2" />
+  <path id="lit-example-shell-handle-ridges" d="M 43 10 L 48 17 M 50 7 L 51 17 M 58 11 L 54 17" fill="none" stroke="#FFF1C9" stroke-width="1.6" />
+  <path id="lit-example-shell-handle-foot" d="M 43 20 Q 50 22 57 20" fill="none" stroke="#285957" stroke-width="2.2" />
+  <path id="lit-example-gold-rim" d="M 11 80 Q 50 91 89 80 L 89 87 Q 50 100 11 87 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.6" />
+  <path id="lit-example-rim-cream-highlight" d="M 17 84 Q 49 93 82 84" fill="none" stroke="#FFF1C9" stroke-width="2.4" />
+</g></g>
+<g id="unlit-example" transform="translate(846,266) scale(2.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="#345F5D"/><g transform="translate(18.5,25) scale(0.63)"><g xmlns="http://www.w3.org/2000/svg" id="unlit-example-peachSprig-awake">
+<ellipse id="unlit-example-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="unlit-example-left-sway-from-base" d="M 48 81 C 32 80 17 67 17 53 L 16 38 C 15 28 28 27 30 37 L 32 48 C 33 52 36 55 40 56 L 39 40 C 38 32 48 31 50 40 L 54 67 Z" fill="#77978E" />
+<path id="unlit-example-right-sway-from-base" d="M 53 80 C 70 77 84 65 85 50 L 85 37 C 84 28 72 28 71 38 L 70 47 C 67 53 61 55 55 55 L 57 44 C 59 36 48 34 46 43 L 43 68 Z" fill="#77978E" />
+<path id="unlit-example-body-sway-from-base" d="M 31 85 C 34 77 41 70 41 55 L 38 25 C 36 15 42 10 49 11 C 57 11 62 17 59 27 L 58 48 C 58 64 61 75 68 84 C 70 91 34 93 31 85 Z" fill="#77978E" />
+</g></g><g id="unlit-example-movable-cover" stroke-linecap="round" stroke-linejoin="round">
+  <path id="unlit-example-glass-dome" d="M 13 80 C 13 49 22 22 44 20 Q 50 18 56 20 C 78 22 87 49 87 80 Q 50 91 13 80 Z" fill="#B8E6D6" fill-opacity=".17" stroke="#285957" stroke-width="2.5" />
+  <path id="unlit-example-glass-left-reflection" d="M 20 65 C 20 46 27 32 39 27" fill="none" stroke="#FFF9E4" stroke-width="3.7" opacity=".9" />
+  <path id="unlit-example-glass-short-reflection" d="M 20 73 L 20 70" fill="none" stroke="#FFF9E4" stroke-width="3" opacity=".9" />
+  <path id="unlit-example-glass-right-reflection" d="M 79 62 Q 80 70 79 74" fill="none" stroke="#73AE9F" stroke-width="2.2" opacity=".6" />
+  <path id="unlit-example-shell-handle" d="M 43 20 C 41 16 35 12 38 8 Q 40 5 44 8 C 43 1 49 1 51 5 C 54 1 60 4 58 9 Q 64 6 64 11 C 64 15 58 17 56 20 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.2" />
+  <path id="unlit-example-shell-handle-ridges" d="M 43 10 L 48 17 M 50 7 L 51 17 M 58 11 L 54 17" fill="none" stroke="#FFF1C9" stroke-width="1.6" />
+  <path id="unlit-example-shell-handle-foot" d="M 43 20 Q 50 22 57 20" fill="none" stroke="#285957" stroke-width="2.2" />
+  <path id="unlit-example-gold-rim" d="M 11 80 Q 50 91 89 80 L 89 87 Q 50 100 11 87 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.6" />
+  <path id="unlit-example-rim-cream-highlight" d="M 17 84 Q 49 93 82 84" fill="none" stroke="#FFF1C9" stroke-width="2.4" />
+</g></g>
+<text x="216" y="586" text-anchor="middle" font-size="21">Clear glass · shell handle</text>
+<text x="600" y="586" text-anchor="middle" font-size="21">Stays lit</text>
+<text x="984" y="586" text-anchor="middle" font-size="21">Stays unlit</text>
+<text x="600" y="689" text-anchor="middle" font-size="25">Move it for free. The coral underneath keeps its current state.</text>
+<text x="340" y="790" text-anchor="end" font-size="23" font-weight="bold">On a board</text>
+<rect x="382" y="730" width="436" height="118" rx="28" fill="#9BCAB8" fill-opacity=".35"/>
+<g id="board-0" transform="translate(398,748) scale(0.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="url(#lit-water)"/><path d="M 17 21 L 19 27 L 25 29 L 19 31 L 17 37 L 15 31 L 9 29 L 15 27 Z" fill="#FFF3CE"/><g transform="translate(6.0,5) scale(0.88)"><g xmlns="http://www.w3.org/2000/svg" id="board-0-rosyFan-awake">
+<ellipse id="board-0-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="board-0-left-sway-from-base" d="M 45 81 C 24 72 11 59 10 42 C 10 34 17 31 23 35 C 18 25 23 17 31 20 C 34 21 36 25 38 29 L 54 63 Z" fill="#EB8196" />
+<path id="board-0-right-sway-from-base" d="M 55 81 C 76 72 89 59 90 43 C 91 35 83 31 77 35 C 82 25 76 17 69 20 C 65 21 63 26 62 30 L 46 63 Z" fill="#EB8196" />
+<path id="board-0-body-sway-from-base" d="M 30 79 C 22 66 23 51 29 43 C 21 34 27 23 36 28 C 33 15 41 10 48 17 C 52 7 64 12 63 24 C 72 16 81 25 75 35 C 84 40 78 53 70 61 C 62 69 61 78 66 86 C 67 93 31 93 33 86 Z" fill="#EB8196" />
+<path id="board-0-branch-highlights" d="M 48 57 C 46 43 44 35 42 26 M 38 58 C 32 49 26 44 20 40 M 60 57 C 66 46 71 41 78 39" fill="none" stroke="#FFB4BD" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+<circle id="board-0-polyp-0" cx="48" cy="21" r="1.8" fill="#FFB4BD" />
+<circle id="board-0-polyp-1" cx="32" cy="32" r="1.6" fill="#FFB4BD" />
+<circle id="board-0-polyp-2" cx="66" cy="30" r="1.7" fill="#FFB4BD" />
+<circle id="board-0-polyp-3" cx="17" cy="45" r="1.5" fill="#FFB4BD" />
+<circle id="board-0-polyp-4" cx="83" cy="46" r="1.5" fill="#FFB4BD" />
+</g></g></g>
+<g id="board-1" transform="translate(480,748) scale(0.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="#345F5D"/><g transform="translate(12.5,12) scale(0.75)"><g xmlns="http://www.w3.org/2000/svg" id="board-1-honeyCups-awake">
+<ellipse id="board-1-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="board-1-left-sway-from-base" d="M 21 83 C 12 82 8 72 13 65 C 4 56 9 43 20 43 C 20 31 35 28 42 38 C 51 33 61 41 58 51 C 67 61 58 78 48 82 Z" fill="#77978E" />
+<path id="board-1-right-sway-from-base" d="M 49 83 C 39 76 43 63 50 57 C 43 46 52 35 63 38 C 70 28 85 34 85 45 C 96 48 96 61 89 66 C 96 77 83 88 72 85 Z" fill="#77978E" />
+<path id="board-1-body-sway-from-base" d="M 29 89 C 17 87 15 75 23 68 C 21 58 31 51 40 57 C 47 48 60 52 63 60 C 74 54 86 63 81 74 C 88 83 76 93 66 90 C 56 96 40 94 29 89 Z" fill="#77978E" />
+</g></g></g>
+<g id="board-2" transform="translate(562,748) scale(0.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="url(#lit-water)"/><path d="M 17 21 L 19 27 L 25 29 L 19 31 L 17 37 L 15 31 L 9 29 L 15 27 Z" fill="#FFF3CE"/><g transform="translate(14.0,19) scale(0.72)"><g xmlns="http://www.w3.org/2000/svg" id="board-2-peachSprig-awake">
+<ellipse id="board-2-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="board-2-left-sway-from-base" d="M 48 81 C 32 80 17 67 17 53 L 16 38 C 15 28 28 27 30 37 L 32 48 C 33 52 36 55 40 56 L 39 40 C 38 32 48 31 50 40 L 54 67 Z" fill="#F49B87" />
+<path id="board-2-right-sway-from-base" d="M 53 80 C 70 77 84 65 85 50 L 85 37 C 84 28 72 28 71 38 L 70 47 C 67 53 61 55 55 55 L 57 44 C 59 36 48 34 46 43 L 43 68 Z" fill="#F49B87" />
+<path id="board-2-body-sway-from-base" d="M 31 85 C 34 77 41 70 41 55 L 38 25 C 36 15 42 10 49 11 C 57 11 62 17 59 27 L 58 48 C 58 64 61 75 68 84 C 70 91 34 93 31 85 Z" fill="#F49B87" />
+<path id="board-2-branch-highlights" d="M 46 26 C 45 42 49 49 48 56 M 23 39 L 25 51 M 78 39 L 77 48" fill="none" stroke="#FFD0AF" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+<circle id="board-2-polyp-0" cx="44" cy="18" r="2" fill="#FFD0AF" />
+<circle id="board-2-polyp-1" cx="24" cy="32" r="1.6" fill="#FFD0AF" />
+<circle id="board-2-polyp-2" cx="78" cy="32" r="1.6" fill="#FFD0AF" />
+<circle id="board-2-polyp-3" cx="37" cy="80" r="1.6" fill="#FFD0AF" />
+<circle id="board-2-polyp-4" cx="61" cy="81" r="1.5" fill="#FFD0AF" />
+</g></g><g id="board-2-movable-cover" stroke-linecap="round" stroke-linejoin="round">
+  <path id="board-2-glass-dome" d="M 13 80 C 13 49 22 22 44 20 Q 50 18 56 20 C 78 22 87 49 87 80 Q 50 91 13 80 Z" fill="#B8E6D6" fill-opacity=".17" stroke="#285957" stroke-width="2.5" />
+  <path id="board-2-glass-left-reflection" d="M 20 65 C 20 46 27 32 39 27" fill="none" stroke="#FFF9E4" stroke-width="3.7" opacity=".9" />
+  <path id="board-2-glass-short-reflection" d="M 20 73 L 20 70" fill="none" stroke="#FFF9E4" stroke-width="3" opacity=".9" />
+  <path id="board-2-glass-right-reflection" d="M 79 62 Q 80 70 79 74" fill="none" stroke="#73AE9F" stroke-width="2.2" opacity=".6" />
+  <path id="board-2-shell-handle" d="M 43 20 C 41 16 35 12 38 8 Q 40 5 44 8 C 43 1 49 1 51 5 C 54 1 60 4 58 9 Q 64 6 64 11 C 64 15 58 17 56 20 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.2" />
+  <path id="board-2-shell-handle-ridges" d="M 43 10 L 48 17 M 50 7 L 51 17 M 58 11 L 54 17" fill="none" stroke="#FFF1C9" stroke-width="1.6" />
+  <path id="board-2-shell-handle-foot" d="M 43 20 Q 50 22 57 20" fill="none" stroke="#285957" stroke-width="2.2" />
+  <path id="board-2-gold-rim" d="M 11 80 Q 50 91 89 80 L 89 87 Q 50 100 11 87 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.6" />
+  <path id="board-2-rim-cream-highlight" d="M 17 84 Q 49 93 82 84" fill="none" stroke="#FFF1C9" stroke-width="2.4" />
+</g></g>
+<g id="board-3" transform="translate(644,748) scale(0.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="#345F5D"/><g transform="translate(12.5,12) scale(0.75)"><g xmlns="http://www.w3.org/2000/svg" id="board-3-rosyFan-awake">
+<ellipse id="board-3-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="board-3-left-sway-from-base" d="M 45 81 C 24 72 11 59 10 42 C 10 34 17 31 23 35 C 18 25 23 17 31 20 C 34 21 36 25 38 29 L 54 63 Z" fill="#77978E" />
+<path id="board-3-right-sway-from-base" d="M 55 81 C 76 72 89 59 90 43 C 91 35 83 31 77 35 C 82 25 76 17 69 20 C 65 21 63 26 62 30 L 46 63 Z" fill="#77978E" />
+<path id="board-3-body-sway-from-base" d="M 30 79 C 22 66 23 51 29 43 C 21 34 27 23 36 28 C 33 15 41 10 48 17 C 52 7 64 12 63 24 C 72 16 81 25 75 35 C 84 40 78 53 70 61 C 62 69 61 78 66 86 C 67 93 31 93 33 86 Z" fill="#77978E" />
+</g></g></g>
+<g id="board-4" transform="translate(726,748) scale(0.76)"><path d="M 97.137 50.000 C 96.920 57.583 92.956 66.044 88.755 72.375 C 84.555 78.707 78.391 84.008 71.932 87.987 C 65.472 91.966 57.583 95.777 50.000 96.249 C 42.417 96.722 32.891 94.801 26.432 90.822 C 19.972 86.843 14.627 79.179 11.245 72.375 C 7.862 65.572 6.353 57.583 6.137 50.000 C 5.920 42.417 6.565 33.679 9.947 26.875 C 13.330 20.072 19.756 12.783 26.432 9.178 C 33.107 5.574 42.417 4.777 50.000 5.249 C 57.583 5.722 65.256 8.409 71.932 12.013 C 78.607 15.618 85.852 20.544 90.053 26.875 C 94.254 33.207 97.353 42.417 97.137 50.000 Z" fill="url(#lit-water)"/><path d="M 17 21 L 19 27 L 25 29 L 19 31 L 17 37 L 15 31 L 9 29 L 15 27 Z" fill="#FFF3CE"/><g transform="translate(6.0,5) scale(0.88)"><g xmlns="http://www.w3.org/2000/svg" id="board-4-honeyCups-awake">
+<ellipse id="board-4-seabed" cx="50" cy="89" rx="28" ry="5" fill="#06242B" opacity=".16" />
+<path id="board-4-left-sway-from-base" d="M 21 83 C 12 82 8 72 13 65 C 4 56 9 43 20 43 C 20 31 35 28 42 38 C 51 33 61 41 58 51 C 67 61 58 78 48 82 Z" fill="#F2BA76" />
+<path id="board-4-right-sway-from-base" d="M 49 83 C 39 76 43 63 50 57 C 43 46 52 35 63 38 C 70 28 85 34 85 45 C 96 48 96 61 89 66 C 96 77 83 88 72 85 Z" fill="#F2BA76" />
+<path id="board-4-body-sway-from-base" d="M 29 89 C 17 87 15 75 23 68 C 21 58 31 51 40 57 C 47 48 60 52 63 60 C 74 54 86 63 81 74 C 88 83 76 93 66 90 C 56 96 40 94 29 89 Z" fill="#F2BA76" />
+<path id="board-4-branch-highlights" d="M 17 53 C 20 46 28 44 34 48 M 29 39 C 33 36 38 39 39 43 M 65 46 C 71 40 79 45 80 51 M 77 62 C 83 59 88 64 86 68 M 28 73 C 29 65 38 63 42 68 M 48 63 C 54 60 60 65 60 70 M 58 82 C 64 76 71 79 73 84" fill="none" stroke="#FFE0A4" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+<circle id="board-4-polyp-0" cx="21" cy="60" r="1.6" fill="#FFE0A4" />
+<circle id="board-4-polyp-1" cx="40" cy="48" r="1.4" fill="#FFE0A4" />
+<circle id="board-4-polyp-2" cx="61" cy="53" r="1.7" fill="#FFE0A4" />
+<circle id="board-4-polyp-3" cx="80" cy="54" r="1.5" fill="#FFE0A4" />
+<circle id="board-4-polyp-4" cx="36" cy="80" r="1.6" fill="#FFE0A4" />
+<circle id="board-4-polyp-5" cx="52" cy="76" r="1.5" fill="#FFE0A4" />
+</g></g></g>
+</g></svg>

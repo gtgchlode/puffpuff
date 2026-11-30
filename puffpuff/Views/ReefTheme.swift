@@ -54,6 +54,18 @@ enum ReefTheme {
     static let sleepyTip = Color.adaptive(light: 0x779A99, dark: 0x6C9390)
 }
 
+enum ReefWorldPalette {
+    static func coveWater(worldID: Int, colorScheme: ColorScheme) -> [Color] {
+        guard worldID == 2 else { return [ReefTheme.deep, ReefTheme.glass, ReefTheme.deep] }
+        if colorScheme == .dark {
+            return [Color(hex: 0x12243C), Color(hex: 0x1A4960), Color(hex: 0x092638)]
+        }
+        return [Color(hex: 0xC4DCE8), Color(hex: 0x83B8CD), Color(hex: 0x6797B4)]
+    }
+
+    static let clueBubble = Color.adaptive(light: 0x377F94, dark: 0xB9EAF2)
+}
+
 enum ReefControlKind { case action, quiet, orb, coral, navigation }
 
 struct ReefPauseButton: View {
@@ -231,6 +243,11 @@ struct ReefSettingsView: View {
     @Binding var appearance: ReefAppearance
     @AppStorage("puffpuff.celebrationAnimations") private var celebrationAnimations = true
     @AppStorage("puffpuff.confirmHintUse") private var confirmHintUse = true
+    #if os(iOS)
+    @AppStorage(ReefNotificationSettings.fullLivesEnabledKey) private var fullLifeNotificationsEnabled = true
+    #endif
+    @AppStorage("puffpuff.debug.glowButtonStyle") private var glowButtonStyle = "header"
+    @AppStorage("puffpuff.debug.trailStartWorld") private var trailStartWorld = 1
     @Environment(\.dismiss) private var dismiss
     @Environment(ReefStore.self) private var store
     var body: some View {
@@ -255,8 +272,30 @@ struct ReefSettingsView: View {
                     }
                     .toggleStyle(.switch).tint(ReefTheme.cyan)
                     .padding(.horizontal, 9).frame(minHeight: 44)
+                    #if os(iOS)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Toggle(isOn: $fullLifeNotificationsEnabled) {
+                            Text("Full lives notifications").reefFont(size: 15, weight: .semibold)
+                        }
+                        .toggleStyle(.switch).tint(ReefTheme.cyan)
+                        .padding(.horizontal, 9).frame(minHeight: 44)
+                        Text("Remind you when all five Glow lives refill. iOS notification permission is also required.")
+                            .reefFont(size: 12).foregroundStyle(ReefTheme.muted)
+                            .padding(.horizontal, 12)
+                    }
+                    #endif
                     if store.testingToolsEnabled {
+                    VStack(alignment:.leading,spacing:7) {
+                        Text("Play Glow button preview").reefFont(size:14,weight:.semibold)
+                        Picker("Play Glow button preview",selection:$glowButtonStyle) {
+                            Text("Header pill").tag("header")
+                            Text("Floating pearl").tag("floating")
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityLabel("Choose the Play Glow button style")
+                    }.padding(.horizontal,9).padding(.bottom,6)
                     ReefDebugRefills().padding(.bottom, 6)
+                    ReefDebugWorldStart(selection:$trailStartWorld) { dismiss() }
                     ReefBloomStartOptions { dismiss() }
                     Button("Restart everything") {showReset=true}
                         .buttonStyle(ReefButtonStyle(kind:.quiet)).disabled(store.isSaveBlocked)
@@ -268,7 +307,8 @@ struct ReefSettingsView: View {
             Button("Cancel",role:.cancel) {}
             Button("Restart everything",role:.destructive) {
                 if store.restartEverything() {
-                    for key in ["verticalCoral", "diagonalCoral", "lineCoral", "burstCoral", "linkedGroup"] {
+                    UserDefaults.standard.removeObject(forKey: "puffpuff.strategy.finished")
+                    for key in ["pebbles", "gaps", "horizontalCoral", "undoTap", "miniUndoTap", "verticalCoral", "diagonalCoral", "lineCoral", "burstCoral", "linkedGroup", "linkedCoral", "cagedCoral", "miniBoard", "miniPattern", "budCoral", "budUndoTap", "cover"] {
                         UserDefaults.standard.removeObject(forKey:"puffpuff.tutorial." + key)
                     }
                     dismiss()
@@ -284,6 +324,33 @@ struct ReefSettingsView: View {
         #if os(macOS)
         .frame(minWidth: 420, idealWidth: 460, minHeight: 680)
         #endif
+    }
+}
+
+private struct ReefDebugWorldStart:View {
+    @Environment(ReefStore.self) private var store
+    @Binding var selection:Int
+    let onStart:()->Void
+
+    var body:some View {
+        VStack(spacing:8) {
+            VStack(alignment:.leading,spacing:4) {
+                Text("Start Trail at a world").reefFont(size:14,weight:.semibold)
+                Text("Resets Trail progress only. Glow levels and supplies stay saved.")
+                    .reefFont(size:12).foregroundStyle(ReefTheme.muted)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+            Picker("Trail starting world",selection:$selection) {
+                ForEach(ReefWorldPlan.worlds.filter(\.built)) { world in
+                    Text("World \(world.id)").tag(world.id)
+                }
+            }.pickerStyle(.segmented)
+                .accessibilityLabel("Choose Trail starting world")
+            Button("Start at World \(selection)") {
+                if store.startDebugWorld(selection) { onStart() }
+            }
+            .buttonStyle(ReefButtonStyle(filled:true,kind:.action))
+            .disabled(store.isSaveBlocked)
+        }.padding(.horizontal,9).padding(.bottom,6)
     }
 }
 

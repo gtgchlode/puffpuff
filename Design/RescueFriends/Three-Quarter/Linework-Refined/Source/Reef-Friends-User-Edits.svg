@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1440 480" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
+    <rect x="0" y="0" width="1440" height="480" style="fill:rgb(227,244,231);"/>
+    <g transform="matrix(1,0,0,1,48,50)">
+        <text x="0px" y="0px" style="font-family:'ChalkboardSE-Light', 'Chalkboard SE', cursive;font-size:26px;fill:rgb(22,76,80);">Thr<tspan x="39.761px 53.436px " y="0px 0px ">ee</tspan>-qua<tspan x="120.203px 131.609px 142.21px 156.46px 167.836px " y="0px 0px 0px 0px 0px ">rter </tspan>sw<tspan x="208.747px 215.24px " y="0px 0px ">im</tspan> p<tspan x="258.391px 271.319px 282.524px 296.802px " y="0px 0px 0px 0px ">oses</tspan></text>
+    </g>
+    <g id="Bailey" transform="matrix(1,0,0,1,45,95)">
+        <g id="Bailey-three-quarter--Bailey">
+            <g id="Bailey-three-quarter--tail-joint">
+                <path id="Bailey-three-quarter--tail" d="M89,145C66,145 48,121 30,127C22,139 24,167 31,181C48,188 68,165 90,167L89,145Z" style="fill:url(#_Linear1);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Bailey-three-quarter--tail-white-band" d="M35,127C31,144.333 31.667,162.333 37,181L48,176C44,160.667 44,146.333 48,133L35,127Z" style="fill:rgb(255,244,215);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:2.6px;"/>
+                <path id="Bailey-three-quarter--tail-rays" d="M53,143L78,155M52,165L78,157" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,160);stroke-width:2.8px;"/>
+            </g>
+            <g id="Bailey-three-quarter--dorsal-joint">
+                <path id="Bailey-three-quarter--dorsal-fin" d="M113,122C112,98 129,88 145,96C151.667,97.333 157.333,100 162,104C180,91 202,95 217,119L113,122Z" style="fill:url(#_Linear2);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Bailey-three-quarter--dorsal-glint" d="M127,107C135,101 142.667,101.333 150,108M173,107C182.333,104.333 191,105.667 199,111" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,160);stroke-width:3px;"/>
+            </g>
+            <g id="Bailey-three-quarter--lower-joint">
+                <path id="Bailey-three-quarter--lower-fin" d="M148,197C146,217 177,234 199,205L148,197Z" style="fill:url(#_Linear3);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Bailey-three-quarter--lower-glint" d="M159,208C167,214.667 174.333,217.333 181,216" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,160);stroke-width:3px;"/>
+            </g>
+            <g id="Bailey-three-quarter--far-fin-joint">
+                <path id="Bailey-three-quarter--far-fin" d="M247,142C270,133 283,144 278,157C273,169 256,174 246,161L247,142Z" style="fill:url(#_Linear4);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Bailey-three-quarter--far-fin-glint" d="M266,145C271.333,149 271,153.667 265,159" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,160);stroke-width:3px;"/>
+            </g>
+            <path id="Bailey-three-quarter--body" d="M78,153C92,121 128,103 173,104C216,104 250,118 266,146C285,179 254,202 213,209C160,220 105,197 78,153Z" style="fill:url(#_Linear5);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Bailey-three-quarter--belly-color" d="M88,169C139,187 206,196 272,159C275,185 248,204 213,209C163,218 113,199 88,169Z" style="fill:rgb(255,198,107);fill-rule:nonzero;"/>
+            <path id="Bailey-three-quarter--rear-white-band" d="M108,119C119,138 116,165 105,183L122,195C139,164 136,132 129,110L108,119Z" style="fill:rgb(255,244,215);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3px;"/>
+            <path id="Bailey-three-quarter--front-white-band" d="M178,104C165,127 170,175 191,212L207,210C188,171 183,132 196,107L178,104Z" style="fill:rgb(255,244,215);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3px;"/>
+            <path id="Bailey-three-quarter--body-outline" d="M78,153C92,121 128,103 173,104C216,104 250,118 266,146C285,179 254,202 213,209C160,220 105,197 78,153Z" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <g id="Bailey-three-quarter--near-fin-joint">
+                <path id="Bailey-three-quarter--near-fin" d="M164,160C148,150 129,162 133,176C138,191 159,183 176,172L164,160Z" style="fill:url(#_Linear6);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.2px;"/>
+                <path id="Bailey-three-quarter--near-fin-rays" d="M141,166L164,168M142,176L163,171" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,160);stroke-width:2.6px;"/>
+            </g>
+            <g id="Bailey-three-quarter--face-joint">
+                <g id="Bailey-three-quarter--left-eye" transform="matrix(1,0,0,1,5.4,-1.1)">
+                    <ellipse id="Bailey-three-quarter--warm-white" cx="198" cy="143" rx="20.2" ry="22.4" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.7px;"/>
+                    <ellipse id="Bailey-three-quarter--colored-iris" cx="198.315" cy="143.896" rx="13.13" ry="15.008" style="fill:rgb(185,132,83);stroke:rgb(17,21,16);stroke-width:1.44px;"/>
+                    <ellipse id="Bailey-three-quarter--dark-pupil" cx="198.921" cy="144.21" rx="8.686" ry="9.856" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Bailey-three-quarter--large-glint" cx="202.476" cy="138.766" rx="2.969" ry="3.45" style="fill:white;"/>
+                    <ellipse id="Bailey-three-quarter--small-glint" cx="194.76" cy="149.653" rx="1.071" ry="1.098" style="fill:rgb(255,245,222);"/>
+                </g>
+                <g id="Bailey-three-quarter--right-eye">
+                    <ellipse id="Bailey-three-quarter--warm-white1" affinity:id="Bailey-three-quarter--warm-white" cx="240" cy="139" rx="16.4" ry="19.5" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.27px;"/>
+                    <ellipse id="Bailey-three-quarter--colored-iris1" affinity:id="Bailey-three-quarter--colored-iris" cx="240.03" cy="139.78" rx="10.66" ry="13.065" style="fill:rgb(185,132,83);stroke:rgb(17,21,16);stroke-width:1.21px;"/>
+                    <ellipse id="Bailey-three-quarter--dark-pupil1" affinity:id="Bailey-three-quarter--dark-pupil" cx="240.522" cy="140.053" rx="7.052" ry="8.58" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Bailey-three-quarter--large-glint1" affinity:id="Bailey-three-quarter--large-glint" cx="243.408" cy="135.315" rx="2.411" ry="3.003" style="fill:white;"/>
+                    <ellipse id="Bailey-three-quarter--small-glint1" affinity:id="Bailey-three-quarter--small-glint" cx="237.144" cy="144.792" rx="0.869" ry="0.956" style="fill:rgb(255,245,222);"/>
+                </g>
+                <ellipse id="Bailey-three-quarter--left-cheek" cx="190" cy="173" rx="8.5" ry="5" style="fill:rgb(246,171,151);"/>
+                <ellipse id="Bailey-three-quarter--right-cheek" cx="254" cy="166" rx="6.5" ry="4.3" style="fill:rgb(246,171,151);"/>
+                <path id="Bailey-three-quarter--smile" d="M208,178C216,190 237,189 245,175" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.3px;"/>
+                <path id="Bailey-three-quarter--smile-corner" d="M205,179C205,176.333 206.333,174.667 209,174" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:2.3px;"/>
+                <path id="Bailey-three-quarter--forehead-glint" d="M204,117C214.667,116.333 223.667,117.667 231,121" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,179);stroke-width:3.3px;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,195,438)">
+        <text x="-27.706px" y="0px" style="font-family:'ChalkboardSE-Light', 'Chalkboard SE', cursive;font-size:21px;fill:rgb(22,76,80);">Bail<tspan x="5.917px 16.452px " y="0px 0px ">ey</tspan></text>
+    </g>
+    <g id="Baby-Turtle" transform="matrix(1,0,0,1,395,95)">
+        <g id="Baby-turtle-three-quarter--Baby-turtle">
+            <g id="Baby-turtle-three-quarter--tail-joint">
+                <path id="Baby-turtle-three-quarter--tail" d="M78,179C56,172 43,181 49,190C56.333,195.333 67.333,196.333 82,193L78,179Z" style="fill:url(#_Linear7);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            </g>
+            <g id="Baby-turtle-three-quarter--far-flipper-joint">
+                <path id="Baby-turtle-three-quarter--far-flipper" d="M194,174C218,174 235,199 224,210C213,219 197,202 188,187L194,174Z" style="fill:url(#_Linear8);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            </g>
+            <path id="Baby-turtle-three-quarter--belly" d="M69,169C110.333,165 152.667,167 196,175L198,204C167,222 100,216 73,198L69,169Z" style="fill:rgb(231,237,191);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Baby-turtle-three-quarter--belly-ridges" d="M91,198C119,208.667 149,210 181,202" style="fill:none;fill-rule:nonzero;stroke:rgb(164,188,138);stroke-width:2.8px;"/>
+            <path id="Baby-turtle-three-quarter--shell" d="M64,175C65,135 86,104 123,96C158,89 188,110 201,146C209,164.667 207.333,179.333 196,190C158,209 97,197 64,175Z" style="fill:url(#_Linear9);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Baby-turtle-three-quarter--shell-plates" d="M72,147L99,135L117,100M99,135L132,153L165,137L162,104M132,153L127,193M165,137L193,153M165,137L184,181" style="fill:none;fill-rule:nonzero;stroke:rgb(255,232,175);stroke-width:3.6px;"/>
+            <path id="Baby-turtle-three-quarter--shell-rim" d="M67,177C108.333,195 150.667,197.333 194,184" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3px;"/>
+            <path id="Baby-turtle-three-quarter--shell-shine" d="M89,119C97.667,111.667 106,107.333 114,106" style="fill:none;fill-rule:nonzero;stroke:rgb(255,240,199);stroke-width:3.5px;"/>
+            <g id="Baby-turtle-three-quarter--back-flipper-joint">
+                <path id="Baby-turtle-three-quarter--back-flipper" d="M88,184C67,183 45,207 52,218C62,229 93,209 103,196L88,184Z" style="fill:url(#_Linear10);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Baby-turtle-three-quarter--back-flipper-glint" d="M77,198L62,211" style="fill:none;fill-rule:nonzero;stroke:rgb(228,239,188);stroke-width:3px;"/>
+            </g>
+            <g id="Baby-turtle-three-quarter--near-flipper-joint">
+                <path id="Baby-turtle-three-quarter--near-flipper" d="M179,178C160,177 143,199 136,216C126,239 145,240 165,223C179,211 190,199 191,189L179,178Z" style="fill:url(#_Linear11);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Baby-turtle-three-quarter--near-flipper-glint" d="M171,194C165.667,207.333 157,217.333 145,224" style="fill:none;fill-rule:nonzero;stroke:rgb(228,239,188);stroke-width:3px;"/>
+            </g>
+            <g id="Baby-turtle-three-quarter--head-joint">
+                <path id="Baby-turtle-three-quarter--head" d="M152,145C151,117 175,101 204,103C230,102 252,116 259,140C268,166 248,191 222,197C192,205 160,185 152,164C149.333,156.667 149.333,150.333 152,145Z" style="fill:url(#_Linear12);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:4px;"/>
+                <g id="Baby-turtle-three-quarter--left-eye" transform="matrix(0.802269,0,0,0.802269,51.534867,23.927727)">
+                    <ellipse id="Baby-turtle-three-quarter--warm-white" cx="185" cy="142" rx="20" ry="22" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.66px;"/>
+                    <ellipse id="Baby-turtle-three-quarter--colored-iris" cx="185.3" cy="142.88" rx="13" ry="14.74" style="fill:rgb(85,172,157);stroke:rgb(17,21,16);stroke-width:1.42px;"/>
+                    <ellipse id="Baby-turtle-three-quarter--dark-pupil" cx="185.9" cy="143.188" rx="8.6" ry="9.68" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Baby-turtle-three-quarter--large-glint" cx="189.42" cy="137.842" rx="2.94" ry="3.388" style="fill:white;"/>
+                    <ellipse id="Baby-turtle-three-quarter--small-glint" cx="181.78" cy="148.534" rx="1.06" ry="1.078" style="fill:rgb(255,245,222);"/>
+                </g>
+                <g id="Baby-turtle-three-quarter--right-eye" transform="matrix(0.879125,0,0,0.879125,30.328889,15.40835)">
+                    <ellipse id="Baby-turtle-three-quarter--warm-white1" affinity:id="Baby-turtle-three-quarter--warm-white" cx="228" cy="139" rx="16.8" ry="19.8" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.32px;"/>
+                    <ellipse id="Baby-turtle-three-quarter--colored-iris1" affinity:id="Baby-turtle-three-quarter--colored-iris" cx="228.06" cy="139.792" rx="10.92" ry="13.266" style="fill:rgb(85,172,157);stroke:rgb(17,21,16);stroke-width:1.24px;"/>
+                    <ellipse id="Baby-turtle-three-quarter--dark-pupil1" affinity:id="Baby-turtle-three-quarter--dark-pupil" cx="228.564" cy="140.069" rx="7.224" ry="8.712" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Baby-turtle-three-quarter--large-glint1" affinity:id="Baby-turtle-three-quarter--large-glint" cx="231.521" cy="135.258" rx="2.47" ry="3.049" style="fill:white;"/>
+                    <ellipse id="Baby-turtle-three-quarter--small-glint1" affinity:id="Baby-turtle-three-quarter--small-glint" cx="225.103" cy="144.881" rx="0.89" ry="0.97" style="fill:rgb(255,245,222);"/>
+                </g>
+                <ellipse id="Baby-turtle-three-quarter--left-cheek" cx="176" cy="170" rx="8" ry="5" style="fill:rgb(237,176,154);"/>
+                <ellipse id="Baby-turtle-three-quarter--right-cheek" cx="243" cy="165" rx="6.8" ry="4.5" style="fill:rgb(237,176,154);"/>
+                <path id="Baby-turtle-three-quarter--smile" d="M197,179C218.62,195.014 225.902,190.865 235,175" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.2px;"/>
+                <path id="Baby-turtle-three-quarter--head-glint" d="M182,114C192.667,110 202.333,109.333 211,112" style="fill:none;fill-rule:nonzero;stroke:rgb(233,241,199);stroke-width:3.5px;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,545,438)">
+        <text x="-54.136px" y="0px" style="font-family:'ChalkboardSE-Light', 'Chalkboard SE', cursive;font-size:21px;fill:rgb(22,76,80);">Bab<tspan x="-19.793px -8.539px -2.274px 7.704px 19.12px 28.333px 37.939px 43.091px " y="0px 0px 0px 0px 0px 0px 0px 0px ">y Turtle</tspan></text>
+    </g>
+    <g id="Mama-Turtle" transform="matrix(1,0,0,1,745,95)">
+        <g id="Mama-turtle-three-quarter--Mama-turtle">
+            <g id="Mama-turtle-three-quarter--tail-joint">
+                <path id="Mama-turtle-three-quarter--tail" d="M67,164C44,153 30,161 35,173C40.333,179.667 50.667,182.667 66,182L67,164Z" style="fill:url(#_Linear13);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            </g>
+            <g id="Mama-turtle-three-quarter--far-flipper-joint">
+                <path id="Mama-turtle-three-quarter--far-flipper" d="M201,164C229,168 248,197 238,213C227,229 204,204 194,181L201,164Z" style="fill:url(#_Linear14);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            </g>
+            <g id="Mama-turtle-three-quarter--back-flipper-joint">
+                <path id="Mama-turtle-three-quarter--back-flipper" d="M83,173C61,169 35,201 32,220C32,236 64,223 88,198L99,185L83,173Z" style="fill:url(#_Linear15);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Mama-turtle-three-quarter--back-flipper-glint" d="M74,188C64.667,203.333 54.667,213.333 44,218" style="fill:none;fill-rule:nonzero;stroke:rgb(187,221,183);stroke-width:3px;"/>
+            </g>
+            <path id="Mama-turtle-three-quarter--belly" d="M60,163C104.667,157.667 151.333,159.667 200,169L197,200C155,220 91,202 62,184L60,163Z" style="fill:rgb(221,234,184);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Mama-turtle-three-quarter--belly-ridges" d="M79,182C115,196.667 150,199 184,189" style="fill:none;fill-rule:nonzero;stroke:rgb(151,191,145);stroke-width:3px;"/>
+            <path id="Mama-turtle-three-quarter--neck" d="M184,114L224,116C221,144 219,168 198,191L175,184C187.667,164.667 190.667,141.333 184,114Z" style="fill:url(#_Linear16);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Mama-turtle-three-quarter--neck-highlight" d="M209,130C209,146 205.333,159.333 198,170" style="fill:none;fill-rule:nonzero;stroke:rgb(203,225,182);stroke-width:4px;"/>
+            <path id="Mama-turtle-three-quarter--shell" d="M53,162C59,132 89,104 127,104C164,103 194,122 207,153C189,178 148,193 110,186C88.667,184.667 69.667,176.667 53,162Z" style="fill:url(#_Linear17);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Mama-turtle-three-quarter--shell-plates" d="M70,133L96,142L91,179M96,142L135,119L169,140L157,182M135,119L130,108M169,140L198,144M169,140L195,161" style="fill:none;fill-rule:nonzero;stroke:rgb(147,201,173);stroke-width:3px;"/>
+            <path id="Mama-turtle-three-quarter--shell-rim" d="M59,164C99,190 163,192 201,156" style="fill:none;fill-rule:nonzero;stroke:rgb(180,217,178);stroke-width:3.5px;"/>
+            <path id="Mama-turtle-three-quarter--shell-shine" d="M83,124C95.667,116.667 107.667,113.333 119,114" style="fill:none;fill-rule:nonzero;stroke:rgb(138,203,176);stroke-width:3.5px;"/>
+            <g id="Mama-turtle-three-quarter--near-flipper-joint">
+                <path id="Mama-turtle-three-quarter--near-flipper" d="M170,172C150,178 133,203 121,230C108,258 123,262 145,244C164,230 181,206 185,190C186.333,181.333 181.333,175.333 170,172Z" style="fill:url(#_Linear18);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Mama-turtle-three-quarter--near-flipper-glint" d="M168,190C160.667,208 149,224.333 133,239" style="fill:none;fill-rule:nonzero;stroke:rgb(187,221,183);stroke-width:3.2px;"/>
+            </g>
+            <g id="Mama-turtle-three-quarter--head-joint">
+                <path id="Mama-turtle-three-quarter--head" d="M171,91C171,66 192,53 218,54C244,55 263,71 265,93C268,117 250,137 226,142C201,147 176,131 171,111C168.333,105 168.333,98.333 171,91Z" style="fill:url(#_Linear19);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:4px;"/>
+                <g id="Mama-turtle-three-quarter--left-eye" transform="matrix(1,0,0,1,3,-1)">
+                    <ellipse id="Mama-turtle-three-quarter--warm-white" cx="201" cy="91" rx="17.7" ry="19.8" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.38px;"/>
+                    <ellipse id="Mama-turtle-three-quarter--colored-iris" cx="201.127" cy="91.792" rx="11.505" ry="13.266" style="fill:rgb(85,172,157);stroke:rgb(17,21,16);stroke-width:1.27px;"/>
+                    <ellipse id="Mama-turtle-three-quarter--dark-pupil" cx="201.659" cy="92.069" rx="7.611" ry="8.712" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Mama-turtle-three-quarter--large-glint" cx="204.774" cy="87.258" rx="2.602" ry="3.049" style="fill:white;"/>
+                    <ellipse id="Mama-turtle-three-quarter--small-glint" cx="198.012" cy="96.881" rx="0.938" ry="0.97" style="fill:rgb(255,245,222);"/>
+                </g>
+                <g id="Mama-turtle-three-quarter--right-eye" transform="matrix(1.057143,0,0,1.057143,-13.868571,-5.385714)">
+                    <ellipse id="Mama-turtle-three-quarter--warm-white1" affinity:id="Mama-turtle-three-quarter--warm-white" cx="240" cy="89" rx="14.8" ry="17.5" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.04px;"/>
+                    <ellipse id="Mama-turtle-three-quarter--colored-iris1" affinity:id="Mama-turtle-three-quarter--colored-iris" cx="239.91" cy="89.7" rx="9.62" ry="11.725" style="fill:rgb(85,172,157);stroke:rgb(17,21,16);stroke-width:1.09px;"/>
+                    <ellipse id="Mama-turtle-three-quarter--dark-pupil1" affinity:id="Mama-turtle-three-quarter--dark-pupil" cx="240.354" cy="89.945" rx="6.364" ry="7.7" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Mama-turtle-three-quarter--large-glint1" affinity:id="Mama-turtle-three-quarter--large-glint" cx="242.959" cy="85.692" rx="2.176" ry="2.695" style="fill:white;"/>
+                    <ellipse id="Mama-turtle-three-quarter--small-glint1" affinity:id="Mama-turtle-three-quarter--small-glint" cx="237.305" cy="94.198" rx="0.784" ry="0.858" style="fill:rgb(255,245,222);"/>
+                </g>
+                <ellipse id="Mama-turtle-three-quarter--left-cheek" cx="191" cy="117" rx="7" ry="4.6" style="fill:rgb(231,172,151);"/>
+                <ellipse id="Mama-turtle-three-quarter--right-cheek" cx="252" cy="111" rx="6" ry="4" style="fill:rgb(231,172,151);"/>
+                <path id="Mama-turtle-three-quarter--smile" d="M211,121C223,131.667 234.333,130.333 245,117" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3px;"/>
+                <path id="Mama-turtle-three-quarter--head-glint" d="M197,66C207.667,62.667 217,62.667 225,66" style="fill:none;fill-rule:nonzero;stroke:rgb(198,225,191);stroke-width:3.5px;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,895,438)">
+        <text x="-59.02px" y="0px" style="font-family:'ChalkboardSE-Light', 'Chalkboard SE', cursive;font-size:21px;fill:rgb(22,76,80);">Mama <tspan x="2.61px 12.588px 24.005px 33.217px 42.824px 47.975px " y="0px 0px 0px 0px 0px 0px ">Turtle</tspan></text>
+    </g>
+    <g id="Seabiscuit" transform="matrix(1,0,0,1,1095,95)">
+        <g id="Seabiscuit-three-quarter--Seabiscuit">
+            <g id="Seabiscuit-three-quarter--far-fin-joint">
+                <path id="Seabiscuit-three-quarter--far-fin" d="M127,144C107,129 88,136 98,152C80,160 89,175 102,178C88,188 101,202 124,189L139,171L127,144Z" style="fill:rgb(155,205,175);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Seabiscuit-three-quarter--far-fin-rays" d="M103,148L125,159M98,166L126,169M106,184L127,179" style="fill:none;fill-rule:nonzero;stroke:rgb(221,233,174);stroke-width:2.7px;"/>
+            </g>
+            <path id="Seabiscuit-three-quarter--body-and-curled-tail" d="M140,118C130,137 119,146 119,165C118,187 132,205 141,224C150,245 132,245 128,259C123,278 143,286 159,275C172,267 177,255 166,249C156,243 146,252 150,260C153,264 158,262 158,257C161,263 154,272 146,271C135,269 139,260 148,252C169,236 187,214 187,192C188,169 174,148 180,127L140,118Z" style="fill:url(#_Linear20);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+            <path id="Seabiscuit-three-quarter--belly" d="M158,140C137,148 132,164 137,181C142,199 153,215 151,233C166,220 178,205 178,188C179,167 167,151 170,139L158,140Z" style="fill:rgb(255,228,160);fill-rule:nonzero;"/>
+            <path id="Seabiscuit-three-quarter--belly-ridges" d="M143,155C150.333,158.333 160,158.667 172,156M136,170C148,174.667 161.333,175 176,171M139,186C151,191.333 164,191.333 178,186M146,203C156,207 164.667,206.333 172,201M151,219L161,216" style="fill:none;fill-rule:nonzero;stroke:rgb(220,174,102);stroke-width:2.5px;"/>
+            <g id="Seabiscuit-three-quarter--near-fin-joint">
+                <path id="Seabiscuit-three-quarter--near-fin" d="M142,160C128,151 113,159 116,172C119,186 137,182 151,172L142,160Z" style="fill:rgb(155,205,175);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.2px;"/>
+                <path id="Seabiscuit-three-quarter--near-fin-rays" d="M124,166L142,168M126,175L143,171" style="fill:none;fill-rule:nonzero;stroke:rgb(221,233,174);stroke-width:2.5px;"/>
+            </g>
+            <g id="Seabiscuit-three-quarter--head-joint">
+                <path id="Seabiscuit-three-quarter--head" d="M123,86C125,63 142,51 166,52C194,53 212,73 209,97C218,102 231,108 236,116C244,129 230,138 219,134L192,125C180,141 158,144 142,131C126,122 119,103 123,86Z" style="fill:url(#_Linear21);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Seabiscuit-three-quarter--crown" d="M133,58L125,33L142,42L151,23L163,43L182,32L184,60L133,58Z" style="fill:rgb(255,209,106);fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:3.8px;"/>
+                <path id="Seabiscuit-three-quarter--crown-glint" d="M141,49L172,51" style="fill:none;fill-rule:nonzero;stroke:rgb(255,231,164);stroke-width:3px;"/>
+                <g id="Seabiscuit-three-quarter--left-eye" transform="matrix(0.825,0,0,0.825,29.31,15.275)">
+                    <ellipse id="Seabiscuit-three-quarter--warm-white" cx="151" cy="89" rx="17.8" ry="20" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:2.39px;"/>
+                    <ellipse id="Seabiscuit-three-quarter--colored-iris" cx="151.135" cy="89.8" rx="11.57" ry="13.4" style="fill:rgb(181,139,188);stroke:rgb(17,21,16);stroke-width:1.28px;"/>
+                    <ellipse id="Seabiscuit-three-quarter--dark-pupil" cx="151.669" cy="90.08" rx="7.654" ry="8.8" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Seabiscuit-three-quarter--large-glint" cx="154.802" cy="85.22" rx="2.617" ry="3.08" style="fill:white;"/>
+                    <ellipse id="Seabiscuit-three-quarter--small-glint" cx="148.002" cy="94.94" rx="0.943" ry="0.98" style="fill:rgb(255,245,222);"/>
+                </g>
+                <g id="Seabiscuit-three-quarter--right-eye" transform="matrix(0.84033,0,0,0.84033,25.606946,15.591291)">
+                    <ellipse id="Seabiscuit-three-quarter--warm-white1" affinity:id="Seabiscuit-three-quarter--warm-white" cx="187" cy="87" rx="14.1" ry="16.8" style="fill:rgb(255,254,246);stroke:rgb(17,21,16);stroke-width:1.95px;"/>
+                    <ellipse id="Seabiscuit-three-quarter--colored-iris1" affinity:id="Seabiscuit-three-quarter--colored-iris" cx="186.857" cy="87.672" rx="9.165" ry="11.256" style="fill:rgb(181,139,188);stroke:rgb(17,21,16);stroke-width:1.04px;"/>
+                    <ellipse id="Seabiscuit-three-quarter--dark-pupil1" affinity:id="Seabiscuit-three-quarter--dark-pupil" cx="187.28" cy="87.907" rx="6.063" ry="7.392" style="fill:rgb(23,35,38);"/>
+                    <ellipse id="Seabiscuit-three-quarter--large-glint1" affinity:id="Seabiscuit-three-quarter--large-glint" cx="189.762" cy="83.825" rx="2.073" ry="2.587" style="fill:white;"/>
+                    <ellipse id="Seabiscuit-three-quarter--small-glint1" affinity:id="Seabiscuit-three-quarter--small-glint" cx="184.376" cy="91.99" rx="0.747" ry="0.823" style="fill:rgb(255,245,222);"/>
+                </g>
+                <g id="Seabiscuit-three-quarter--smile" transform="matrix(0.94465,-0.328079,0.328079,0.94465,-22.295859,80.161959)">
+                    <path d="M207,120C213.667,126.667 220.667,127.667 228,123" style="fill:none;fill-rule:nonzero;stroke:rgb(17,21,16);stroke-width:2.6px;"/>
+                </g>
+                <path id="Seabiscuit-three-quarter--head-glint" d="M145,64C152.333,60.667 159.667,60.667 167,64" style="fill:none;fill-rule:nonzero;stroke:rgb(255,228,160);stroke-width:3px;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,1245,438)">
+        <text x="-47.627px" y="0px" style="font-family:'ChalkboardSE-Light', 'Chalkboard SE', cursive;font-size:21px;fill:rgb(22,76,80);">Seabis<tspan x="12.867px 23.216px 34.308px 38.02px " y="0px 0px 0px 0px ">cuit</tspan></text>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,56.29335,-56.29335,0,24.81936,126.037037)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,28.712273,-28.712273,0,112.957917,93.287727)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,23.49387,-23.49387,0,147.907887,197)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,29.95318,-29.95318,0,246,138.717993)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear5" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,107.766435,-107.766435,0,78,103.960435)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear6" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,27.932259,-27.932259,0,132.459765,156.309735)"><stop offset="0" style="stop-color:rgb(255,178,62);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(249,154,47);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear7" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,18.423077,-18.423077,0,47.536904,176.5)"><stop offset="0" style="stop-color:rgb(198,229,163);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(172,209,143);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear8" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,38.506873,-38.506873,0,188,174)"><stop offset="0" style="stop-color:rgb(198,229,163);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(172,209,143);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear9" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,104.797455,-104.797455,0,64,94.660935)"><stop offset="0" style="stop-color:rgb(246,207,124);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(234,183,104);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear10" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,37.214773,-37.214773,0,50.674357,183.969689)"><stop offset="0" style="stop-color:rgb(198,229,163);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(172,209,143);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear11" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,56.683406,-56.683406,0,133.248645,177.967098)"><stop offset="0" style="stop-color:rgb(198,229,163);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(172,209,143);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear12" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,95.970186,-95.970186,0,150,102.83229)"><stop offset="0" style="stop-color:rgb(198,229,163);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(172,209,143);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear13" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,23.313131,-23.313131,0,33.989105,158.777778)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear14" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,54.064704,-54.064704,0,194,164)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear15" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,54.371782,-54.371782,0,32,172.657749)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear16" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,77,-77,0,175,114)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear17" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,83.759848,-83.759848,0,53,103.962374)"><stop offset="0" style="stop-color:rgb(70,157,136);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(40,125,112);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear18" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,82.912211,-82.912211,0,116.168649,172)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear19" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,88.977501,-88.977501,0,169,53.946337)"><stop offset="0" style="stop-color:rgb(157,206,170);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(130,183,151);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear20" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,161.990634,-161.990634,0,118.949233,118)"><stop offset="0" style="stop-color:rgb(255,208,107);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(248,186,73);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear21" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,87.193276,-87.193276,0,121.896762,51.942193)"><stop offset="0" style="stop-color:rgb(255,208,107);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(248,186,73);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>

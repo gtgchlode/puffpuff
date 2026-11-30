@@ -13,9 +13,15 @@ struct BloomView: View {
     @State private var inspectedReward: BloomBubbleReward?
     @State private var showRules = false
     @State private var showCoralLesson = false
+    @State private var showUndoLesson = false
+    @State private var showMiniUndoLesson = false
     @State private var lessonKind: CoralPracticeKind = .vertical
+    @State private var lastTappedCoral:Int?
+    @State private var sameCoralTapStreak=0
+    @State private var shownRepeatUndoLesson=false
     @State private var showHintSupply = false
     @State private var lighting = false
+    @State private var movingCover = false
     @State private var showLifePeek = false
     @State private var showReplay = false
     @State private var showMoves = false
@@ -31,6 +37,11 @@ struct BloomView: View {
     @State private var bubbleBurstID = 0
     @AppStorage("puffpuff.confirmHintUse") private var confirmHintUse = true
     @AppStorage("puffpuff.celebrationAnimations") private var celebrationAnimations = true
+    @AppStorage("puffpuff.tutorial.pebbles") private var learnedPebbles = false
+    @AppStorage("puffpuff.tutorial.gaps") private var learnedGaps = false
+    @AppStorage("puffpuff.tutorial.horizontalCoral") private var learnedHorizontalCoral = false
+    @AppStorage("puffpuff.tutorial.undoTap") private var learnedUndoTap = false
+    @AppStorage("puffpuff.tutorial.miniUndoTap") private var learnedMiniUndoTap = false
     @AppStorage("puffpuff.tutorial.verticalCoral") private var learnedVerticalCoral = false
     @AppStorage("puffpuff.tutorial.diagonalCoral") private var learnedDiagonalCoral = false
     @AppStorage("puffpuff.tutorial.lineCoral") private var learnedLineCoral = false
@@ -39,6 +50,10 @@ struct BloomView: View {
     @AppStorage("puffpuff.tutorial.linkedGroup") private var learnedLinkedGroup = false
     @AppStorage("puffpuff.tutorial.cagedCoral") private var learnedCagedCoral = false
     @AppStorage("puffpuff.tutorial.miniBoard") private var learnedMiniBoard = false
+    @AppStorage("puffpuff.tutorial.miniPattern") private var learnedMiniPattern = false
+    @AppStorage("puffpuff.tutorial.budCoral") private var learnedBudCoral = false
+    @AppStorage("puffpuff.tutorial.budUndoTap") private var learnedBudUndoTap = false
+    @AppStorage("puffpuff.tutorial.cover") private var learnedCover = false
 
     private var victory: BloomVictoryStyle {
         .choose(level:store.puzzle.level,size:store.puzzle.size,
@@ -54,7 +69,7 @@ struct BloomView: View {
     }
 
     private var showingOverlay: Bool {
-        showRules || showCoralLesson || showLives || showRestart || showGlowPlayground || inspectingCompletion || showLifePeek || showReplay || showMoves || showFuture || pendingHintUse != nil
+        showRules || showCoralLesson || showUndoLesson || showMiniUndoLesson || showLives || showRestart || showGlowPlayground || inspectingCompletion || showLifePeek || showReplay || showMoves || showFuture || pendingHintUse != nil
     }
 
     private var inspectingCompletion: Bool { inspectedReward != nil || showTapSummary }
@@ -98,7 +113,7 @@ struct BloomView: View {
                             }
                             .buttonStyle(ReefButtonStyle(kind: .quiet))
                             .accessibilityLabel("Glow playground")
-                            .accessibilityHint("Try two mini-board color-order experiments without changing your game.")
+                            .accessibilityHint("Try bud coral puzzles without changing your game.")
                         }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                     Group {
@@ -155,7 +170,28 @@ struct BloomView: View {
                         }.padding(.vertical, 4)
                       }
                       if store.puzzle.hasMiniBoard { BloomMiniBoard(puzzle: store.puzzle) }
-                      CoralBoard(time:time,celebrationOrigin:celebrationOrigin,lighting:$lighting) { index in
+                      if store.puzzle.hasCover && !store.isComplete {
+                          BloomCoverControl(selecting: $movingCover, enabled: store.canPlayBloom && !store.isOutOfTaps)
+                      }
+                      CoralBoard(time:time,celebrationOrigin:celebrationOrigin,lighting:$lighting,movingCover:$movingCover,onTap:{ index, wasUndo, wasMiniUndoAttempt in
+                          guard store.puzzle.level > 5 else { return }
+                          sameCoralTapStreak = lastTappedCoral == index ? sameCoralTapStreak+1:1
+                          lastTappedCoral=index
+                          if wasMiniUndoAttempt && store.puzzle.hasBuds && !store.isComplete && !learnedBudUndoTap {
+                              learnedBudUndoTap = true
+                              showMiniUndoLesson = true
+                          } else if wasMiniUndoAttempt && store.puzzle.hasMiniBoard && !store.isComplete && !learnedMiniUndoTap {
+                              learnedMiniUndoTap=true
+                              showMiniUndoLesson=true
+                          } else if wasUndo && !learnedUndoTap {
+                              learnedUndoTap=true
+                              showUndoLesson=true
+                          }
+                          if !wasMiniUndoAttempt && sameCoralTapStreak >= 6 && !store.isComplete && !shownRepeatUndoLesson {
+                              shownRepeatUndoLesson=true
+                              showUndoLesson=true
+                          }
+                      }) { index in
                           var transaction = Transaction(animation:nil)
                           transaction.disablesAnimations = true
                           withTransaction(transaction) {
@@ -180,14 +216,14 @@ struct BloomView: View {
                     }
                     if !store.isComplete && store.canPlayBloom {
                         VStack(spacing: 4) {
-                            Button { lighting.toggle() } label: {
+                            Button { movingCover = false; lighting.toggle() } label: {
                                 ReefIconLabel(lighting ? "Cancel" : "\(store.progress.supplies.lighters)", .lighter)
                             }.buttonStyle(ReefButtonStyle(kind: .quiet))
                                 .disabled(store.progress.supplies.lighters == 0)
                                 .accessibilityLabel(lighting ? "Cancel lighter" : "Lighter, \(store.progress.supplies.lighters) available")
                                 .accessibilityHint("Choose a sleepy coral to keep it glowing for this attempt. Uses one lighter, no taps.")
                             if lighting {
-                                Text("Tap a sleepy coral. It stays glowing this attempt.")
+                                Text(store.puzzle.usesMiniPattern && !store.puzzle.miniMatched ? "OFF targets must stay free until the pattern matches. Choose another sleepy coral." : "Tap a sleepy coral. It stays glowing this attempt.")
                                     .reefFont(size: 12).multilineTextAlignment(.center).foregroundStyle(ReefTheme.gold)
                             }
                         }
@@ -351,7 +387,7 @@ struct BloomView: View {
                 showLifePeek = false
             } catch { /* Dismissal or leaving Bloom cancels this peek. */ }
         }
-        .onAppear { offerCoralLesson() }
+        .onAppear { movingCover = store.puzzle.revealedCover != nil; offerCoralLesson() }
         .onChange(of: store.progress.hints) { _, count in
             if count > 0 { showHintSupply = false }
         }
@@ -360,18 +396,30 @@ struct BloomView: View {
             showTapSummary = false
             showLifePeek = false
             lighting = false
+            movingCover = false
             showFuture = false
             pendingHintUse = nil
             showHintSupply = false
             celebrationOrigin = nil
+            showUndoLesson = false
+            showMiniUndoLesson = false
+            lastTappedCoral=nil
+            sameCoralTapStreak=0
+            shownRepeatUndoLesson=false
             playFishCelebration = false
             bubbleBurstID = 0
             if reinflatingLevel != level { reinflatingLevel = nil }
             offerCoralLesson()
         }
         .onChange(of: store.isComplete) { _, complete in
-            if complete { showHintSupply = false; lighting = false; showFuture = false; pendingHintUse = nil } else { celebrationOrigin = nil; inspectedReward = nil; showTapSummary = false }
+            if complete { showHintSupply = false; lighting = false; movingCover = false; showFuture = false; pendingHintUse = nil } else { celebrationOrigin = nil; inspectedReward = nil; showTapSummary = false }
         }
+        .onChange(of: movingCover) { _, moving in if moving { lighting = false } }
+        .onChange(of: store.puzzle.revealedCover) { _, target in if target != nil { movingCover = true; lighting = false } }
+        .onChange(of: store.puzzle.hasBuds) { _, _ in offerCoralLesson() }
+        .onChange(of: store.puzzle.stones) { _, _ in offerCoralLesson() }
+        .onChange(of: store.puzzle.gaps ?? []) { _, _ in offerCoralLesson() }
+        .onChange(of: store.puzzle.currents) { _, _ in offerCoralLesson() }
         .onChange(of: store.puzzle.verticals ?? []) { _, _ in offerCoralLesson() }
         .onChange(of: store.puzzle.stars) { _, _ in offerCoralLesson() }
         .onChange(of: store.puzzle.rowCorals ?? []) { _, _ in offerCoralLesson() }
@@ -398,7 +446,7 @@ struct BloomView: View {
                 .presentationDetents([.large]).presentationBackground(.clear)
         }
         .sheet(isPresented: $showGlowPlayground) {
-            GlowPlaygroundView()
+            BloomPatternPlayground()
                 .presentationDetents([.large]).presentationDragIndicator(.visible)
                 .presentationBackground(.clear)
         }
@@ -407,20 +455,27 @@ struct BloomView: View {
                 VStack(spacing: 22) {
                     Text("Are you sure?").reefFont(size: 28, weight: .semibold)
                     BloomLivesStatus()
+                    if store.puzzle.restartLockedUntilMove == true {
+                        Text("Make a move before restarting again.")
+                            .reefFont(size: 13).foregroundStyle(ReefTheme.muted)
+                            .multilineTextAlignment(.center)
+                    }
                     if store.restartCostsLife {
                         ReefIconLabel("−1", .life, size: 36)
                             .accessibilityLabel("Restarting uses one life")
                     }
                     if !store.canStartBloom {
                         Button {
-                            if store.restartPuzzle(usingAdLife: true) { lighting = false; showRestart = false }
+                            if store.restartPuzzle(usingAdLife: true) { lighting = false; movingCover = false; showRestart = false }
                         } label: {
                             VStack(spacing: 4) { Text("Watch an ad"); ReefIconLabel("+1", .life) }
                         }.buttonStyle(ReefButtonStyle(filled: true))
+                            .disabled(store.puzzle.restartLockedUntilMove == true)
                         Text("Free preview · no ad").reefFont(size: 11).foregroundStyle(ReefTheme.muted)
                     } else {
-                        Button("Restart") { if store.restartPuzzle() { lighting = false; showRestart = false } }
+                        Button("Restart") { if store.restartPuzzle() { lighting = false; movingCover = false; showRestart = false } }
                             .buttonStyle(ReefButtonStyle(filled: true))
+                            .disabled(store.puzzle.restartLockedUntilMove == true)
                     }
                     Button("Keep playing") { showRestart = false }
                         .buttonStyle(ReefButtonStyle(kind: .quiet))
@@ -431,8 +486,26 @@ struct BloomView: View {
             BloomLivesSheet().presentationDetents([.large]).presentationBackground(.clear)
         }
         .sheet(isPresented: $showCoralLesson, onDismiss: rememberCoralLesson) {
-            CoralPractice(kind: lessonKind) { showCoralLesson = false }.id(lessonKind)
+            Group {
+                if lessonKind == .buds {
+                    BloomStrategyLesson(lesson: .buds) { showCoralLesson = false }
+                } else if lessonKind == .miniBoard && store.puzzle.usesMiniPattern {
+                    BloomStrategyLesson(lesson: .pattern) { showCoralLesson = false }
+                }
+                else if lessonKind == .cover { BloomCoverLesson { showCoralLesson = false } }
+                else { CoralPractice(kind: lessonKind) { showCoralLesson = false }.id(lessonKind) }
+            }
                 .presentationDetents([.large]).presentationDragIndicator(.visible)
+                .presentationBackground(.clear)
+        }
+        .sheet(isPresented: $showUndoLesson) {
+            BloomUndoLesson { showUndoLesson = false }
+                .presentationDetents([.medium]).presentationDragIndicator(.visible)
+                .presentationBackground(.clear)
+        }
+        .sheet(isPresented: $showMiniUndoLesson) {
+            BloomMiniUndoLesson(pattern: store.puzzle.usesMiniPattern, buds: store.puzzle.hasBuds) { showMiniUndoLesson = false }
+                .presentationDetents([.medium]).presentationDragIndicator(.visible)
                 .presentationBackground(.clear)
         }
         .sheet(isPresented: $showRules) {
@@ -441,7 +514,7 @@ struct BloomView: View {
                 Image(systemName: "camera.macro").font(.system(size: 48)).foregroundStyle(ReefTheme.coral)
                 Text("How to play Glow").reefFont(.title2, weight: .heavy)
                 Text("Ordinary coral flips itself and its four side neighbors. Marked coral follows its arrows. Wake them all.").multilineTextAlignment(.center)
-                Text("Lose a life when you run out of taps or restart. One refills every 5 minutes.").multilineTextAlignment(.center)
+                Text("Lose a life when you run out of taps or restart. One refills every 10 minutes.").multilineTextAlignment(.center)
                 Text("A lighter keeps one chosen coral glowing for this attempt. It uses no taps.").multilineTextAlignment(.center)
                 Text("One hint reveals a useful coral to tap. Collect hints as you play, or get more when you run out.").multilineTextAlignment(.center)
                 Text(store.puzzle.lesson).multilineTextAlignment(.center).foregroundStyle(ReefTheme.muted)
@@ -487,10 +560,15 @@ struct BloomView: View {
 
     private func offerCoralLesson() {
         guard !showCoralLesson, !store.isComplete else { return }
-        if !learnedLinkedGroup && store.puzzle.hasExpandedLinkedGroup { lessonKind = .linkedGroup }
+        if !learnedPebbles && !store.puzzle.stones.isEmpty { lessonKind = .pebbles }
+        else if !learnedGaps && store.puzzle.hasGaps { lessonKind = .gaps }
+        else if !learnedHorizontalCoral && !store.puzzle.currents.isEmpty { lessonKind = .horizontal }
+        else if !learnedLinkedGroup && store.puzzle.hasExpandedLinkedGroup { lessonKind = .linkedGroup }
         else if !learnedLinkedCoral && !(store.puzzle.linkedPairs ?? []).isEmpty { lessonKind = .linked }
         else if !learnedCagedCoral && !(store.puzzle.cagedCorals ?? []).isEmpty { lessonKind = .caged }
-        else if !learnedMiniBoard && store.puzzle.hasMiniBoard { lessonKind = .miniBoard }
+        else if !learnedBudCoral && store.puzzle.hasBuds { lessonKind = .buds }
+        else if store.puzzle.hasMiniBoard && (store.puzzle.usesMiniPattern ? !learnedMiniPattern : !learnedMiniBoard) { lessonKind = .miniBoard }
+        else if !learnedCover && store.puzzle.hasCover { lessonKind = .cover }
         else if !learnedBurstCoral && !(store.puzzle.burstCorals ?? []).isEmpty { lessonKind = .burst }
         else if !learnedLineCoral && store.puzzle.hasLineCorals { lessonKind = .lines }
         else if !learnedDiagonalCoral && !store.puzzle.stars.isEmpty { lessonKind = .diagonal }
@@ -501,6 +579,9 @@ struct BloomView: View {
 
     private func rememberCoralLesson() {
         switch lessonKind {
+        case .pebbles: learnedPebbles = true
+        case .gaps: learnedGaps = true
+        case .horizontal: learnedHorizontalCoral = true
         case .vertical: learnedVerticalCoral = true
         case .diagonal: learnedDiagonalCoral = true
         case .lines: learnedLineCoral = true
@@ -508,7 +589,10 @@ struct BloomView: View {
         case .linked: learnedLinkedCoral = true
         case .linkedGroup: learnedLinkedGroup = true
         case .caged: learnedCagedCoral = true
-        case .miniBoard: learnedMiniBoard = true
+        case .miniBoard:
+            if store.puzzle.usesMiniPattern { learnedMiniPattern = true } else { learnedMiniBoard = true }
+        case .buds: learnedBudCoral = true
+        case .cover: learnedCover = true
         }
     }
 
@@ -541,10 +625,12 @@ struct BloomView: View {
         switch kind {
         case .hint:
             if !store.showHint() { showHintSupply = true }
-            else if store.puzzle.isTutorial || store.puzzle.revealedHint != nil { lighting = false }
+            else if store.puzzle.isTutorial || store.puzzle.revealedHint != nil {
+                lighting = false; movingCover = store.puzzle.revealedCover != nil
+            }
         case .futureTeller:
             if store.showFutureTeller() {
-                lighting = false; showHintSupply = false
+                lighting = false; movingCover = false; showHintSupply = false
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showFuture = true }
             }
         }
@@ -647,6 +733,8 @@ private struct CoralBoard: View {
     let time: Double
     let celebrationOrigin: Int?
     @Binding var lighting: Bool
+    @Binding var movingCover: Bool
+    let onTap: (Int,Bool,Bool) -> Void
     let onWin: (Int) -> Void
     @Environment(ReefStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -667,12 +755,20 @@ private struct CoralBoard: View {
                               seed: Double(index),
                               species: CoralSpecies(rawValue: (index + index / store.puzzle.size) % 3) ?? .peachSprig,
                               linkedGroupID: store.puzzle.linkedGroupID(at:index),
+                              covered: store.puzzle.isCovered(index),
                               bloom: phase.color, swell: phase.swell) {
+                        let previousMoves=store.puzzle.moves
+                        let wasUndo=store.puzzle.canUndoTap(index)
+                        let wasMiniUndoAttempt=(store.puzzle.hasMiniBoard || store.puzzle.hasBuds) && store.puzzle.undoTap == index
+                            && (store.puzzle.undoTapRefundable == false || store.puzzle.canOpenBud(at: index))
                         withAnimation(reduceMotion ? nil : ReefMotion.response) {
-                            if lighting {
+                            if movingCover {
+                                if store.moveCover(to: index) { movingCover = false }
+                            } else if lighting {
                                 if store.lightCoral(index) { lighting = false }
                             } else { store.tapCoral(index) }
                         }
+                        if !lighting && store.puzzle.moves > previousMoves { onTap(index,wasUndo,wasMiniUndoAttempt) }
                         if store.isComplete { onWin(index) }
                     }
                     .overlay(alignment: .bottomTrailing) {
@@ -684,10 +780,12 @@ private struct CoralBoard: View {
                         }
                     }
                     .overlay {
-                        CoralSpecialMarks(caged: store.puzzle.isCaged(index), miniColor: store.puzzle.miniColorID(at: index))
+                        CoralSpecialMarks(caged: store.puzzle.isCaged(index), miniColor: store.puzzle.miniColorID(at: index), bud: store.puzzle.isBud(index), open: store.puzzle.isBudOpen(index))
+                        if store.puzzle.revealedCover == index { BloomCoverTarget() }
                     }
                     .disabled(store.isComplete || !store.canPlayBloom || store.puzzle.stones.contains(index)
-                              || (lighting ? (store.puzzle.cells[index] || store.puzzle.isCaged(index)) : !store.puzzle.canTap(index)))
+                              || (movingCover ? !store.puzzle.canMoveCover(to: index) : lighting ?
+                                  !store.puzzle.canLight(index) : !store.puzzle.canTap(index)))
                     .accessibilityLabel("Row \(index / store.puzzle.size + 1), column \(index % store.puzzle.size + 1), \(cellDescription(index))")
                   }
                 }
@@ -729,11 +827,12 @@ private struct CoralBoard: View {
             let group = store.puzzle.linkedGroup(at:index)
             kind = "\(BloomLinkedPalette.name(groupID)) coral; flips the other \(group.count-1) in its group when tapped"
         }
-        else if let color = store.puzzle.miniColorID(at: index) { kind = "\(BloomMiniColor.name(color)) mini-board coral" }
+        else if store.puzzle.isBud(index) { kind = store.puzzle.isBudOpen(index) ? "open bud coral" : "closed bud coral" }
+        else if let color = store.puzzle.miniColorID(at: index) { kind = "\(BloomMiniColor.name(color)) mini-board coral \(color + 1)" }
         else { kind = store.puzzle.isBurst(index) ? "burst coral" : store.puzzle.isRowCoral(index) ? "whole row coral" :
             store.puzzle.isColumnCoral(index) ? "whole column coral" : store.puzzle.isVertical(index) ? "up and down coral" :
             store.puzzle.currents.contains(index) ? "left and right coral" : store.puzzle.stars.contains(index) ? "diagonal coral" : "coral" }
-        return "\(store.isComplete ? "fully bloomed" : store.puzzle.cells[index] ? "glowing" : "sleepy") \(kind)\(store.hint == index ? ", suggested tap" : "")\((store.puzzle.lighterCorals ?? []).contains(index) ? ", stays lit by a lighter" : "")"
+        return "\(store.isComplete ? "fully bloomed" : store.puzzle.cells[index] ? "glowing" : "sleepy") \(kind)\(store.hint == index ? ", suggested tap" : "")\((store.puzzle.lighterCorals ?? []).contains(index) ? ", stays lit by a lighter" : "")\(store.puzzle.isCovered(index) ? ", protected by the movable cover" : "")\(store.puzzle.revealedCover == index ? ", move the cover here" : "")"
     }
 }
 
@@ -779,6 +878,7 @@ struct CoralCell: View {
     let seed: Double
     let species: CoralSpecies
     var linkedGroupID: Int? = nil
+    var covered = false
     let bloom: Double
     let swell: Double
     let action: () -> Void
@@ -806,7 +906,8 @@ struct CoralCell: View {
                     }
                     CoralArt(species: displayedSpecies, lit: lit, bloom: bloom, swell: swell, seed: seed,
                              linkedFill: linkedFill, linkedTip: linkedTip).padding(5)
-                        .scaleEffect(lit ? 1.04 : 0.87)
+                        .scaleEffect(covered ? (lit ? 0.82 : 0.72) : (lit ? 1.04 : 0.87))
+                        .offset(y: covered ? 5 : 0)
                         .shadow(color: lit ? tint.opacity(0.55 + bloom * 0.2) : .clear, radius: 5 + bloom * 3)
                     if let linkedGroupID, !stone {
                         Image(systemName:"link")
@@ -825,6 +926,7 @@ struct CoralCell: View {
                             .accessibilityHidden(true)
                     }
                 }
+                if covered { Image("MovableCover").resizable().scaledToFit().allowsHitTesting(false).accessibilityHidden(true) }
                 if hint && !stone { BloomHintHalo(seed: seed).padding(2) }
                 if !stone && (burst || star || wholeRow || wholeColumn) {
                     CoralRuleMark(kind: burst ? .burst : star ? .diagonal : wholeRow ? .row : .column)
@@ -866,9 +968,18 @@ enum BloomLinkedPalette {
 struct CoralSpecialMarks: View {
     var caged = false
     var miniColor: Int? = nil
+    var bud = false
+    var open = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
+            if bud {
+                BudCoralMark(open: open).fill(Color(hex: 0xFFF1C1))
+                    .frame(width: 23, height: 23).padding(4)
+                    .background(SeaGlassShape(seed: 7).fill(Color(hex: 0x244F50)))
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: open)
+            }
             if caged {
                 GeometryReader { proxy in
                     ZStack {
@@ -889,9 +1000,10 @@ struct CoralSpecialMarks: View {
         }
         .overlay(alignment: .bottomLeading) {
             if let miniColor {
-                Circle().fill(BloomMiniColor.tint(miniColor))
-                    .overlay(Circle().strokeBorder(.white.opacity(0.95), lineWidth: 2))
-                    .frame(width: 14, height: 14).padding(8)
+                Text("\(miniColor + 1)").reefFont(size: 11, weight: .bold)
+                    .foregroundStyle(Color(hex: 0x153D40)).frame(width: 21, height: 21)
+                    .background(Circle().fill(BloomMiniColor.tint(miniColor)))
+                    .overlay(Circle().strokeBorder(.white.opacity(0.95), lineWidth: 1.5)).padding(5)
             }
         }
         .allowsHitTesting(false)
@@ -899,49 +1011,50 @@ struct CoralSpecialMarks: View {
     }
 }
 
+/// Compact compatibility display for a saved pre-bud attempt only.
 struct BloomMiniBoard: View {
     let puzzle: CoralPuzzle
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 2)
-
     var body: some View {
-        if let lights = puzzle.miniCells {
-            VStack(spacing: 9) {
-                HStack {
-                    Text("Mini board").reefFont(size: 17, weight: .semibold)
-                    Spacer()
-                    Text("\(lights.filter { $0 }.count) of \(lights.count) · all on")
-                        .reefFont(size: 12).foregroundStyle(ReefTheme.muted)
-                }
-                LazyVGrid(columns: columns, spacing: 8) {
-                    ForEach(lights.indices, id: \.self) { index in
-                        Circle()
-                            .fill(lights[index] ? ReefTheme.hintGold : ReefTheme.sleepyCoral.opacity(0.4))
-                            .overlay(Circle().strokeBorder(lights[index] ? ReefTheme.hintCore : ReefTheme.muted, lineWidth: 2))
-                            .overlay {
-                                Text(lights[index] ? "ON" : "OFF").reefFont(size: 10, weight: .bold)
-                                    .foregroundStyle(lights[index] ? ReefTheme.abyss : ReefTheme.ink)
-                            }
-                            .frame(maxWidth: 54).aspectRatio(1, contentMode: .fit)
-                            .accessibilityLabel("Mini light \(index + 1), \(lights[index] ? "on" : "off")")
-                    }
-                }.frame(maxWidth: 140)
-                if let color = puzzle.nextMiniColor {
-                    HStack(spacing: 7) {
-                        Text("Next color")
-                        Circle().fill(BloomMiniColor.tint(color)).frame(width: 13, height: 13)
-                        Text(BloomMiniColor.name(color))
-                    }
-                    .reefFont(size: 13, weight: .semibold)
-                    .accessibilityElement(children: .combine)
-                } else {
-                    Text("Mini pattern complete").reefFont(size: 12, weight: .semibold)
-                        .foregroundStyle(ReefTheme.muted)
-                }
+        HStack(spacing: 8) {
+            Text(puzzle.usesMiniPattern ? (puzzle.miniMatched ? "Matched" : "Match") : "Mini")
+                .reefFont(size: 12, weight: .semibold)
+            ForEach(Array((puzzle.miniCells ?? []).enumerated()), id: \.offset) { i, lit in
+                Text("\(i + 1)").reefFont(size: 11, weight: .bold)
+                    .foregroundStyle(lit ? ReefTheme.abyss : ReefTheme.ink)
+                    .frame(width: 24, height: 24)
+                    .background(Circle().fill(lit ? ReefTheme.hintCore : ReefTheme.sleepyCoral.opacity(0.3)))
+                    .overlay(Circle().strokeBorder(BloomMiniColor.tint(i), lineWidth: 2))
+                    .accessibilityLabel("\(BloomMiniColor.name(i)) target \(lit ? "on" : "off")")
             }
-            .padding(12)
-            .frame(maxWidth: .infinity)
-            .background(ReefTheme.glass.opacity(0.72), in: RoundedRectangle(cornerRadius: 20))
+            if !puzzle.usesMiniPattern, let color = puzzle.nextMiniColor {
+                Text("Next \(color + 1)").reefFont(size: 12)
+            }
+        }.padding(8).background(ReefTheme.glass.opacity(0.72), in: Capsule())
+    }
+}
+
+/// A closed shoot and an open three-petal bloom share the same small center badge.
+struct BudCoralMark: Shape {
+    var open: Bool
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 11, y: 22)); p.addLine(to: CGPoint(x: 13, y: 22))
+        p.addLine(to: CGPoint(x: 13, y: 17)); p.addLine(to: CGPoint(x: 11, y: 17)); p.closeSubpath()
+        if open {
+            p.move(to: CGPoint(x: 12, y: 18))
+            p.addCurve(to: CGPoint(x: 2, y: 6), control1: CGPoint(x: 3, y: 18), control2: CGPoint(x: 1, y: 12))
+            p.addQuadCurve(to: CGPoint(x: 8, y: 9), control: CGPoint(x: 6, y: 6))
+            p.addQuadCurve(to: CGPoint(x: 12, y: 1), control: CGPoint(x: 8, y: 4))
+            p.addQuadCurve(to: CGPoint(x: 16, y: 9), control: CGPoint(x: 16, y: 4))
+            p.addQuadCurve(to: CGPoint(x: 22, y: 6), control: CGPoint(x: 18, y: 6))
+            p.addCurve(to: CGPoint(x: 12, y: 18), control1: CGPoint(x: 23, y: 12), control2: CGPoint(x: 21, y: 18))
+        } else {
+            p.move(to: CGPoint(x: 12, y: 1))
+            p.addCurve(to: CGPoint(x: 12, y: 18), control1: CGPoint(x: 24, y: 13), control2: CGPoint(x: 17, y: 18))
+            p.addCurve(to: CGPoint(x: 12, y: 1), control1: CGPoint(x: 7, y: 18), control2: CGPoint(x: 0, y: 13))
         }
+        p.closeSubpath()
+        return p.applying(CGAffineTransform(scaleX: rect.width / 24, y: rect.height / 24)).offsetBy(dx: rect.minX, dy: rect.minY)
     }
 }
 
@@ -985,9 +1098,12 @@ struct CoralRuleMark: Shape {
 }
 
 enum CoralPracticeKind: Hashable {
-    case vertical, diagonal, lines, burst, linked, linkedGroup, caged, miniBoard
+    case pebbles, gaps, horizontal, vertical, diagonal, lines, burst, linked, linkedGroup, caged, miniBoard, cover, buds
     var title: String {
         switch self {
+        case .pebbles: "Pebbles"
+        case .gaps: "Open water"
+        case .horizontal: "Left & right"
         case .vertical: "Up & down"
         case .diagonal: "Diagonals"
         case .lines: "Whole lines"
@@ -995,10 +1111,15 @@ enum CoralPracticeKind: Hashable {
         case .linked: "Linked coral"
         case .linkedGroup: "Linked coral groups"
         case .caged: "Caged coral"
+        case .buds: "Bud coral"
         case .miniBoard: "Mini board"
+        case .cover: "Movable cover"
         }
     }
     var instruction: String { switch self {
+        case .pebbles: "Pebbles stay still and cannot be tapped. Ripples skip them; they are different from open-water gaps."
+        case .gaps: "Open water has no tile to tap. A ripple affects only the coral directly beside it; it never jumps across a gap."
+        case .horizontal: "It flips itself and the coral immediately to its left and right."
         case .vertical: "It flips itself, above and below."
         case .diagonal: "It flips itself and its diagonal neighbors."
         case .lines: "One flips its whole row. The other flips its whole column."
@@ -1006,10 +1127,14 @@ enum CoralPracticeKind: Hashable {
         case .linked: "Tap either linked coral. Its mate flips once, without starting a second ripple."
         case .linkedGroup: "Tap the linked coral. Every coral in its color group flips once; none of them start a second ripple."
         case .caged: "You cannot tap caged coral directly, but ripples can flip it. Light it to win."
+        case .buds: "Light the bud’s side neighbors, then tap it to open it. Open every bud and light the whole reef."
         case .miniBoard: "Glow taps still affect the main reef. Tap the colored coral in order to light both boards."
+        case .cover: "Move the cover for free. Its coral keeps its current state until the cover moves."
     } }
     var targets: [Int] {
         switch self {
+        case .pebbles: [1]
+        case .gaps: [7]
         case .lines: [11,8]
         case .linked: [0]
         case .linkedGroup: [0]
@@ -1026,9 +1151,12 @@ enum CoralPracticeKind: Hashable {
         return true
     }
     func puzzle() -> CoralPuzzle {
-        let size = self == .lines ? 5 : 3
+        let size = self == .lines || self == .gaps ? 5 : 3
         var p = CoralPuzzle(level: 1, size: size, cells: Array(repeating:true,count:size*size))
         switch self {
+        case .pebbles: p.stones=[4]
+        case .gaps: p.gaps=[0,4,12,20,24]
+        case .horizontal: p.currents=[4]
         case .vertical: p.verticals=[4]; p.gaps=[0,2,6,8]
         case .diagonal: p.stars=[4]
         case .lines: p.rowCorals=[11]; p.columnCorals=[8]
@@ -1042,9 +1170,44 @@ enum CoralPracticeKind: Hashable {
             p.miniPatterns=[[0,3],[1,2],[1],[3]]
             p.miniOrder=[3,1,0,2]
             p.miniStep=0
+        case .buds: return BloomStrategy.buds.puzzle(challenge: false)
+        case .cover: return CoralPuzzle.make(level: 201).freePractice()
         }
         for target in targets { p.pulse(at:target) }
         return p
+    }
+}
+
+private struct BloomUndoLesson: View {
+    var onDismiss: () -> Void
+    var body: some View {
+        OceanScene {
+            VStack(spacing:18) {
+                Image(systemName:"arrow.uturn.backward.circle.fill")
+                    .font(.system(size:54,weight:.medium)).foregroundStyle(ReefTheme.gold)
+                Text("Undo a coral tap").reefFont(size:26,weight:.semibold,display:true)
+                Text("Tap the same coral again right away to undo your last move. The second tap refunds that turn, so the pair does not use two turns.")
+                    .reefFont(size:16).multilineTextAlignment(.center)
+                Button("Got it",action:onDismiss).buttonStyle(ReefButtonStyle(filled:true))
+            }.padding(28).frame(maxWidth:380).foregroundStyle(ReefTheme.ink)
+        }.frame(minWidth:330,minHeight:380)
+    }
+}
+
+private struct BloomMiniUndoLesson: View {
+    let pattern: Bool
+    var buds = false
+    var onDismiss: () -> Void
+    var body: some View {
+        OceanScene {
+            VStack(spacing:18) {
+                ReefIcon(.glow,size:54).shadow(color:ReefTheme.hintGold.opacity(0.75),radius:16)
+                Text(buds ? "An open bud stays open" : pattern ? "A matched pattern stays matched" : "Mini-board steps cannot be undone").reefFont(size:24,weight:.semibold,display:true)
+                Text(buds ? "Opening a bud saves that goal. Tapping it again still sends a ripple, but does not close it or refund its opening tap." : pattern ? "Matching the mini pattern saves that goal. Tapping the same coral again still sends a ripple, but does not undo the match or refund that tap." : "A tap that advances this mini-board sequence cannot be reversed.")
+                    .reefFont(size:16).multilineTextAlignment(.center)
+                Button("Got it",action:onDismiss).buttonStyle(ReefButtonStyle(filled:true))
+            }.padding(28).frame(maxWidth:380).foregroundStyle(ReefTheme.ink)
+        }.frame(minWidth:330,minHeight:380)
     }
 }
 
@@ -1070,15 +1233,15 @@ struct CoralPractice: View {
                         if demo.isGap(i) { Color.clear.aspectRatio(1,contentMode:.fit).accessibilityHidden(true) }
                         else {
                             let canTap = kind.canTap(i, alreadyTapped: tapped)
-                            CoralCell(lit:demo.cells[i],stone:false,current:false,vertical:demo.isVertical(i),
+                            CoralCell(lit:demo.cells[i],stone:demo.stones.contains(i),current:demo.currents.contains(i),vertical:demo.isVertical(i),
                                       star:demo.stars.contains(i),wholeRow:demo.isRowCoral(i),wholeColumn:demo.isColumnCoral(i),burst:demo.isBurst(i),
                                       hint:canTap,seed:Double(i),species:.peachSprig,
                                       linkedGroupID:demo.linkedGroupID(at:i),bloom:0,swell:0) {
                                 withAnimation(reduceMotion ? nil : ReefMotion.response) { _ = demo.playTap(at:i); tapped.insert(i) }
                             }.allowsHitTesting(canTap).disabled(!canTap)
-                                .accessibilityHidden(!kind.targets.contains(i))
+                                .accessibilityHidden(!kind.targets.contains(i) && !demo.stones.contains(i))
                                 .overlay { CoralSpecialMarks(caged: demo.isCaged(i), miniColor: demo.miniColorID(at:i)) }
-                                .accessibilityLabel(demo.isRowCoral(i) ? "Flip the whole row" : demo.isColumnCoral(i) ? "Flip the whole column" : kind.instruction)
+                                .accessibilityLabel(demo.stones.contains(i) ? "Pebble. It stays still and cannot be tapped." : demo.isRowCoral(i) ? "Flip the whole row" : demo.isColumnCoral(i) ? "Flip the whole column" : kind.instruction)
                         }
                     }
                 }.padding(12).frame(maxWidth:310)
@@ -1204,7 +1367,7 @@ struct BloomLivesSheet: View {
                             .buttonStyle(ReefButtonStyle(filled: true))
                         Text("Free preview · no ad").reefFont(size: 11).foregroundStyle(ReefTheme.muted)
                     }
-                    Text("One life every 5 minutes.")
+                    Text("One life every 10 minutes.")
                         .reefFont(size: 14).multilineTextAlignment(.center)
                     Text("Win and keep your lives. Fail or restart to lose one.")
                         .reefFont(size: 13).multilineTextAlignment(.center).foregroundStyle(ReefTheme.muted)

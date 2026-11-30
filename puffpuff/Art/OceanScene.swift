@@ -12,11 +12,12 @@ extension EnvironmentValues {
 // Characters retain their own Rossark choreography. No per-particle timers.
 struct OceanScene<Content: View>: View {
     var paused = false
+    var causticStrength = 1.0
     @ViewBuilder var content: Content
     var body: some View {
         ReefClock(period: 48000, paused: paused, frameInterval: 1.0 / 30) { time in
             ZStack {
-                OceanBackdrop(time: time).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+                OceanBackdrop(time: time, causticStrength: causticStrength).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
                 content.environment(\.oceanTime, time)
             }
         }
@@ -106,6 +107,7 @@ enum WaterDrawing {
 
 struct OceanBackdrop: View {
     let time: Double
+    var causticStrength = 1.0
     @Environment(\.colorScheme) private var colorScheme
     private var isDeepSea: Bool { colorScheme == .dark }
     var body: some View {
@@ -129,7 +131,7 @@ struct OceanBackdrop: View {
                 }
             }
             var surface = context
-            surface.opacity = isDeepSea ? 0.09 : 0.55
+            surface.opacity = (isDeepSea ? 0.09 : 0.55) * causticStrength
             WaterDrawing.caustics(in: surface, size: size, time: time)
             for i in 0..<28 {
                 let phase = (time / 48000 + WaterDrawing.seed(i)).truncatingRemainder(dividingBy: 1)

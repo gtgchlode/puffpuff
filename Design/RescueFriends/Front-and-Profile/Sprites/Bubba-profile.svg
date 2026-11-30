@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Bubba · profile</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Bubba-profile--Bubba-profile" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Bubba-profile--tail" d="M 102 144 C 77 143 57 128 39 134 Q 49 160 39 186 C 63 191 82 177 106 178 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-profile--tail-white-band" d="M 44 135 Q 58 159 45 186 L 60 184 Q 72 161 60 138 Z" fill="#FFF5D4" stroke="#111510" stroke-width="2.5" />
+    <path id="Bubba-profile--dorsal-fin" d="M 126 103 C 124 78 159 72 181 99 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-profile--lower-fin" d="M 147 216 Q 156 243 178 228 L 189 213 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-profile--body" d="M 92 163 C 101 124 124 101 166 97 C 210 89 255 111 269 145 C 287 183 258 219 214 226 C 155 237 106 206 92 163 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-profile--cream-belly" d="M 100 175 C 144 194 221 204 275 161 C 279 197 248 222 210 224 C 161 229 119 205 100 175 Z" fill="#FFCA68" stroke="none" />
+    <path id="Bubba-profile--rear-white-band" d="M 120 119 Q 137 158 112 195 L 130 208 C 154 165 147 128 141 105 Z" fill="#FFF7DE" stroke="#111510" stroke-width="3" />
+    <path id="Bubba-profile--front-white-band" d="M 184 96 C 171 136 180 197 201 228 L 217 225 C 199 185 195 130 208 101 Z" fill="#FFF7DE" stroke="#111510" stroke-width="3" />
+    <path id="Bubba-profile--body-outline" d="M 92 163 C 101 124 124 101 166 97 C 210 89 255 111 269 145 C 287 183 258 219 214 226 C 155 237 106 206 92 163 Z" fill="none" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-profile--side-fin" d="M 143 183 C 122 173 114 187 123 201 C 136 207 151 199 154 192 Z" fill="url(#gold)" stroke="#111510" stroke-width="3" />
+    <path id="Bubba-profile--fin-glint" d="M 128 186 L 143 191" fill="#FFF0B7" stroke="#FFE5A0" stroke-width="2.5" />
+    <g id="Bubba-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Bubba-profile--white" cx="241" cy="146" rx="23" ry="30" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Bubba-profile--pupil" cx="247.21" cy="147" rx="15.41" ry="22.8" fill="#151B1C" stroke="none" />
+      <ellipse id="Bubba-profile--large-glint" cx="250.66" cy="134.9" rx="6.210000000000001" ry="8.4" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Bubba-profile--small-glint" cx="236.86" cy="160.1" rx="2.53" ry="3.0" fill="#FFFFFF" stroke="none" />
+    </g>
+    <ellipse id="Bubba-profile--cheek" cx="258" cy="181" rx="8" ry="5" fill="#F5AA99" stroke="none" />
+    <path id="Bubba-profile--smile" d="M 258 193 Q 266 196 271 191" fill="none" stroke="#111510" stroke-width="2.4" />
+    <path id="Bubba-profile--head-glint" d="M 161 106 Q 170 102 178 103" fill="none" stroke="#FFE8B3" stroke-width="4" />
+  </g>
+</svg>

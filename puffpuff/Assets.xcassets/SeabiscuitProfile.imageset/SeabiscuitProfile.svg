@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="552" viewBox="52 16 190 276">
+  <title>Seabiscuit · profile</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Seabiscuit-profile--Seabiscuit-profile" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Seabiscuit-profile--back-fin" d="M 107 141 C 87 128 68 135 79 151 C 60 157 70 174 87 178 C 67 184 80 199 108 191 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-profile--back-fin-rays" d="M 86 147 L 104 155 M 82 164 L 103 170 M 86 184 L 109 180" fill="none" stroke="#DDE9AE" stroke-width="3" />
+    <path id="Seabiscuit-profile--body" d="M 111 59 C 92 70 98 92 101 108 C 104 125 89 140 87 160 C 84 184 100 200 126 205 C 132 222 117 236 111 249 C 103 268 119 283 138 279 C 157 277 170 258 159 249 C 152 242 141 248 142 256 C 144 263 151 261 151 255 C 155 261 147 272 137 271 C 122 270 118 257 131 246 C 145 232 159 225 167 208 C 180 183 167 154 168 129 C 190 136 213 137 232 128 L 228 109 C 210 114 192 108 178 100 C 181 78 167 59 145 55 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-profile--belly" d="M 143 135 C 132 147 118 154 119 172 C 119 188 135 198 138 212 C 139 222 131 236 125 245 C 143 233 159 222 166 205 C 176 185 162 155 166 137 Z" fill="#FFE5A1" stroke="none" />
+    <path id="Seabiscuit-profile--belly-ridges" d="M 132 151 L 165 151 M 123 164 L 165 164 M 122 178 L 167 179 M 129 192 L 166 193 M 138 207 L 159 207 M 136 220 L 150 220" fill="none" stroke="#DAAB64" stroke-width="2.5" />
+    <path id="Seabiscuit-profile--body-outline" d="M 111 59 C 92 70 98 92 101 108 C 104 125 89 140 87 160 C 84 184 100 200 126 205 C 132 222 117 236 111 249 C 103 268 119 283 138 279 C 157 277 170 258 159 249 C 152 242 141 248 142 256 C 144 263 151 261 151 255 C 155 261 147 272 137 271 C 122 270 118 257 131 246 C 145 232 159 225 167 208 C 180 183 167 154 168 129 C 190 136 213 137 232 128 L 228 109 C 210 114 192 108 178 100 C 181 78 167 59 145 55 Z" fill="none" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-profile--crown" d="M 113 59 L 107 32 L 123 43 L 133 24 L 143 43 L 161 32 L 155 60 Z" fill="#FFD26B" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-profile--crown-shine" d="M 119 49 L 148 51" fill="none" stroke="#FFE7A4" stroke-width="3" />
+    <path id="Seabiscuit-profile--small-side-fin" d="M 111 160 C 97 150 90 161 98 173 C 106 179 117 169 122 164 Z" fill="#EEB995" stroke="#111510" stroke-width="3" />
+    <g id="Seabiscuit-profile--eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Seabiscuit-profile--warm-white" cx="148" cy="88" rx="18.700000000000003" ry="20.35" fill="#FFFEF6" stroke="#111510" stroke-width="2.475" />
+      <ellipse id="Seabiscuit-profile--colored-iris" cx="150.244" cy="88.814" rx="12.155000000000003" ry="13.634500000000001" fill="#B58BBC" stroke="#111510" stroke-width="1.32" />
+      <ellipse id="Seabiscuit-profile--dark-pupil" cx="150.805" cy="89.09889999999999" rx="8.041" ry="8.954" fill="#172326" stroke="none" />
+      <ellipse id="Seabiscuit-profile--large-glint" cx="154.0962" cy="84.15384999999999" rx="2.7489000000000003" ry="3.1339" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Seabiscuit-profile--small-glint" cx="146.9528" cy="94.04394999999998" rx="0.9911000000000001" ry="0.9971500000000001" fill="#FFF5DE" stroke="none" />
+    </g>
+    <ellipse id="Seabiscuit-profile--cheek" cx="126" cy="113" rx="7" ry="4.5" fill="#EFAB99" stroke="none" />
+    <path id="Seabiscuit-profile--snout-smile" d="M 211 121 Q 221 125 230 119" fill="none" stroke="#111510" stroke-width="2.5" />
+    <path id="Seabiscuit-profile--head-glint" d="M 108 81 Q 111 69 122 67" fill="none" stroke="#FFE4A0" stroke-width="3" />
+  </g>
+</svg>

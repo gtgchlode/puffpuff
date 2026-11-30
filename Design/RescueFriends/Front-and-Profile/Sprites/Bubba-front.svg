@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Bubba · front</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Bubba-front--Bubba-front" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Bubba-front--top-fin" d="M 134 89 C 129 47 166 42 167 89 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-front--lower-fin" d="M 133 224 C 134 254 165 260 172 225 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-front--left-fin" d="M 95 155 C 65 141 57 156 66 177 Q 74 190 96 180 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bubba-front--right-fin" d="M 95 155 C 65 141 57 156 66 177 Q 74 190 96 180 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+    <path id="Bubba-front--left-fin-glint" d="M 73 157 Q 69 166 79 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+    <path id="Bubba-front--right-fin-glint" d="M 227 157 Q 231 166 221 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+    <ellipse id="Bubba-front--white-body-band" cx="150" cy="153" rx="74" ry="74" fill="#FFF4D7" stroke="#111510" stroke-width="4" />
+    <ellipse id="Bubba-front--orange-face" cx="150" cy="157" rx="65" ry="63" fill="url(#orange)" stroke="#111510" stroke-width="3" />
+    <path id="Bubba-front--lower-face-warmth" d="M 95 184 Q 150 207 205 184 C 196 209 175 220 150 220 C 125 220 104 209 95 184 Z" fill="#FFC466" stroke="none" />
+    <g id="Bubba-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Bubba-front--white" cx="122" cy="149" rx="20" ry="25" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Bubba-front--pupil" cx="127.4" cy="150" rx="13.4" ry="19.0" fill="#151B1C" stroke="none" />
+      <ellipse id="Bubba-front--large-glint" cx="130.4" cy="139.75" rx="5.4" ry="7.000000000000001" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Bubba-front--small-glint" cx="118.4" cy="160.75" rx="2.2" ry="2.5" fill="#FFFFFF" stroke="none" />
+    </g>
+    <g id="Bubba-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Bubba-front--white" cx="178" cy="149" rx="20" ry="25" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Bubba-front--pupil" cx="172.6" cy="150" rx="13.4" ry="19.0" fill="#151B1C" stroke="none" />
+      <ellipse id="Bubba-front--large-glint" cx="169.6" cy="139.75" rx="5.4" ry="7.000000000000001" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Bubba-front--small-glint" cx="181.6" cy="160.75" rx="2.2" ry="2.5" fill="#FFFFFF" stroke="none" />
+    </g>
+    <ellipse id="Bubba-front--left-cheek" cx="111" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+    <ellipse id="Bubba-front--right-cheek" cx="189" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+    <path id="Bubba-front--smile" d="M 135 187 Q 150 204 165 187" fill="none" stroke="#111510" stroke-width="3.6" />
+    <path id="Bubba-front--forehead-glint" d="M 127 106 Q 145 98 159 102" fill="none" stroke="#FFE7B3" stroke-width="4" />
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 100 100"><g id="movable-cover" stroke-linecap="round" stroke-linejoin="round">
+  <path id="glass-dome" d="M 13 80 C 13 49 22 22 44 20 Q 50 18 56 20 C 78 22 87 49 87 80 Q 50 91 13 80 Z" fill="#B8E6D6" fill-opacity=".17" stroke="#285957" stroke-width="2.5"/>
+  <path id="glass-left-reflection" d="M 20 65 C 20 46 27 32 39 27" fill="none" stroke="#FFF9E4" stroke-width="3.7" opacity=".9"/>
+  <path id="glass-short-reflection" d="M 20 73 L 20 70" fill="none" stroke="#FFF9E4" stroke-width="3" opacity=".9"/>
+  <path id="glass-right-reflection" d="M 79 62 Q 80 70 79 74" fill="none" stroke="#73AE9F" stroke-width="2.2" opacity=".6"/>
+  <path id="shell-handle" d="M 43 20 C 41 16 35 12 38 8 Q 40 5 44 8 C 43 1 49 1 51 5 C 54 1 60 4 58 9 Q 64 6 64 11 C 64 15 58 17 56 20 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.2"/>
+  <path id="shell-handle-ridges" d="M 43 10 L 48 17 M 50 7 L 51 17 M 58 11 L 54 17" fill="none" stroke="#FFF1C9" stroke-width="1.6"/>
+  <path id="shell-handle-foot" d="M 43 20 Q 50 22 57 20" fill="none" stroke="#285957" stroke-width="2.2"/>
+  <path id="gold-rim" d="M 11 80 Q 50 91 89 80 L 89 87 Q 50 100 11 87 Z" fill="#F4C66B" stroke="#285957" stroke-width="2.6"/>
+  <path id="rim-cream-highlight" d="M 17 84 Q 49 93 82 84" fill="none" stroke="#FFF1C9" stroke-width="2.4"/>
+</g></svg>

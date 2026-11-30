@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="324" viewBox="130 75 36 54">
+  <g id="Heart-chandelier">
+    <path id="hanging-shell" d="M 149 78 L 149 109" fill="none" stroke="#7EA58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="shell" d="M 148 125 C 132 112 140 103 148 112 C 157 102 166 113 148 125 Z" fill="#F2AF9B" stroke="#B48676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

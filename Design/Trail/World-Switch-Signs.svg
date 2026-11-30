@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="600" viewBox="0 0 1540 600">
+  <title>World-switch signs — standard and roomy</title>
+  <desc>Two blank vector options at the same scale, posts aligned. Standard on the left, roomy on the right. No text is included in the artwork.</desc>
+  <g id="Standard-sign" transform="translate(30 100)">
+    <g id="signpost-standard" stroke-linecap="round" stroke-linejoin="round">
+      <g id="wooden-post-standard">
+        <path id="post-standard" d="M 300 250 Q 317 244 339 252 L 344 424 Q 343 438 326 441 L 310 440 Q 298 437 299 424 Z" fill="#CDA575" stroke="#47796F" stroke-width="5" />
+        <path id="post-light-standard" d="M 307 297 Q 309 346 306 410" fill="none" stroke="#F2D6A8" stroke-width="5" />
+        <path id="post-grain-standard" d="M 330 307 Q 324 330 330 350 Q 335 371 330 396 M 317 366 Q 314 393 319 419" fill="none" stroke="#AB895F" stroke-width="3" />
+      </g>
+      <g id="two-line-sign-board-standard">
+        <path id="lower-wood-edge-standard" d="M 65 94 Q 91 81 144 87 L 512 86 Q 567 84 581 105 L 587 264 Q 588 288 564 296 Q 438 304 320 300 Q 188 305 76 298 Q 52 296 50 274 L 48 119 Q 47 101 65 94 Z" fill="#CBA16E" stroke="#47796F" stroke-width="5" />
+        <path id="wooden-sign-face-standard" d="M 64 78 Q 85 68 126 74 Q 226 68 320 74 Q 421 68 521 73 Q 571 69 580 94 Q 586 133 580 175 Q 587 216 581 254 Q 581 277 558 282 Q 448 289 320 283 Q 184 290 78 282 Q 52 283 49 259 Q 44 215 50 175 Q 44 131 48 101 Q 50 85 64 78 Z" fill="#EAC996" stroke="#47796F" stroke-width="5" />
+        <path id="warm-face-wash-standard" d="M 91 98 Q 202 91 320 97 Q 437 91 548 98 Q 556 174 548 256 Q 430 261 320 255 Q 203 263 91 257 Q 82 177 91 98 Z" fill="#F3DEB7" />
+        <path id="top-wood-glint-standard" d="M 72 91 Q 113 84 163 88 M 437 86 Q 503 82 550 88" fill="none" stroke="#FFF0CE" stroke-width="5" />
+        <path id="bottom-wood-grain-standard" d="M 84 269 Q 138 274 194 268 M 436 269 Q 499 274 551 267" fill="none" stroke="#C7A575" stroke-width="3" />
+        <path id="left-wood-grain-standard" d="M 64 126 Q 68 145 64 162 M 66 212 Q 62 229 67 248" fill="none" stroke="#C7A575" stroke-width="3" />
+        <path id="right-wood-grain-standard" d="M 566 124 Q 561 140 565 155 M 565 208 Q 570 227 563 247" fill="none" stroke="#C7A575" stroke-width="3" />
+        <circle id="left-wooden-peg-standard" cx="73" cy="184" r="6" fill="#AC9370" />
+        <path id="left-peg-glint-standard" d="M 70 182 L 74 181" fill="none" stroke="#F7E5BE" stroke-width="2" />
+        <circle id="right-wooden-peg-standard" cx="565" cy="184" r="6" fill="#AC9370" />
+        <path id="right-peg-glint-standard" d="M 562 182 L 566 181" fill="none" stroke="#F7E5BE" stroke-width="2" />
+      </g>
+    </g>
+  </g>
+  <g id="Roomy-sign" transform="translate(750 40)">
+    <g id="roomy-signpost-roomy" stroke-linecap="round" stroke-linejoin="round">
+      <g id="wooden-post-roomy" transform="translate(60 60)">
+        <path id="post-roomy" d="M 300 250 Q 317 244 339 252 L 344 424 Q 343 438 326 441 L 310 440 Q 298 437 299 424 Z" fill="#CDA575" stroke="#47796F" stroke-width="5" />
+        <path id="post-light-roomy" d="M 307 297 Q 309 346 306 410" fill="none" stroke="#F2D6A8" stroke-width="5" />
+        <path id="post-grain-roomy" d="M 330 307 Q 324 330 330 350 Q 335 371 330 396 M 317 366 Q 314 393 319 419" fill="none" stroke="#AB895F" stroke-width="3" />
+      </g>
+      <g id="two-line-sign-board-roomy" transform="matrix(1.18 0 0 1.25 2.4 -18)">
+        <path id="lower-wood-edge-roomy" d="M 65 94 Q 91 81 144 87 L 512 86 Q 567 84 581 105 L 587 264 Q 588 288 564 296 Q 438 304 320 300 Q 188 305 76 298 Q 52 296 50 274 L 48 119 Q 47 101 65 94 Z" fill="#CBA16E" stroke="#47796F" stroke-width="4.1152" />
+        <path id="wooden-sign-face-roomy" d="M 64 78 Q 85 68 126 74 Q 226 68 320 74 Q 421 68 521 73 Q 571 69 580 94 Q 586 133 580 175 Q 587 216 581 254 Q 581 277 558 282 Q 448 289 320 283 Q 184 290 78 282 Q 52 283 49 259 Q 44 215 50 175 Q 44 131 48 101 Q 50 85 64 78 Z" fill="#EAC996" stroke="#47796F" stroke-width="4.1152" />
+        <path id="warm-face-wash-roomy" d="M 91 98 Q 202 91 320 97 Q 437 91 548 98 Q 556 174 548 256 Q 430 261 320 255 Q 203 263 91 257 Q 82 177 91 98 Z" fill="#F3DEB7" />
+        <path id="top-wood-glint-roomy" d="M 72 91 Q 113 84 163 88 M 437 86 Q 503 82 550 88" fill="none" stroke="#FFF0CE" stroke-width="4.1152" />
+        <path id="bottom-wood-grain-roomy" d="M 84 269 Q 138 274 194 268 M 436 269 Q 499 274 551 267" fill="none" stroke="#C7A575" stroke-width="2.4691" />
+        <path id="left-wood-grain-roomy" d="M 64 126 Q 68 145 64 162 M 66 212 Q 62 229 67 248" fill="none" stroke="#C7A575" stroke-width="2.4691" />
+        <path id="right-wood-grain-roomy" d="M 566 124 Q 561 140 565 155 M 565 208 Q 570 227 563 247" fill="none" stroke="#C7A575" stroke-width="2.4691" />
+        <circle id="left-wooden-peg-roomy" cx="73" cy="184" r="6" fill="#AC9370" />
+        <path id="left-peg-glint-roomy" d="M 70 182 L 74 181" fill="none" stroke="#F7E5BE" stroke-width="1.6461" />
+        <circle id="right-wooden-peg-roomy" cx="565" cy="184" r="6" fill="#AC9370" />
+        <path id="right-peg-glint-roomy" d="M 562 182 L 566 181" fill="none" stroke="#F7E5BE" stroke-width="1.6461" />
+      </g>
+    </g>
+  </g>
+</svg>

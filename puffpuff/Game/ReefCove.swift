@@ -2,7 +2,22 @@ import Foundation
 
 /// Stable authored discoveries inside the existing saved quest areas.
 enum ReefCove {
-    enum Find { case passage,food,home,treasure,coral,hint,lives,lighter }
+    struct School: Equatable {
+        let world: Int
+        let area: String
+        let title: String
+        func isDiscovered(in progress: FirstReefProgress) -> Bool {
+            progress.discoveredSchools?.contains(world) == true && progress.visited?.contains(area) == true
+        }
+    }
+    // The shortest route to Coral crossing costs 46 Lumes: roughly 12–16 Glow wins.
+    static let schools = [School(world: 1, area: "lower", title: "Glow school"),
+                          School(world: 2, area: "w2-shell-shelf", title: "Shell library")]
+    static func school(in area: String) -> School? { schools.first { $0.area == area } }
+    static func school(forWorld world: Int) -> School? { schools.first { $0.world == world } }
+    static func schoolPoint(width: Double, height: Double) -> ReefPoint { .init(x: width / 2, y: height - 50) }
+
+    enum Find { case passage,food,home,treasure,coral,hint,lives,lighter,clue,bailey }
     struct Object:Identifiable {
         let area:String
         let slot:Int
@@ -10,16 +25,35 @@ enum ReefCove {
         let barrier:ReefBumper.Kind
         let baseCost:Int
         var legacyChallengeKind:ReefMiniKind? {
-            guard !isGift,find != .food else{return nil}
+            guard !SecondReef.contains(area),!isGift,find != .food,find != .clue,find != .bailey else{return nil}
             return barrier == .kelp ? .kelp:barrier == .enemy ? .enemy:nil
         }
         var cost:Int {baseCost}
         var id:String {"\(area):\(slot)"}
+        var isHomeClue:Bool {area == "kelp" && slot == 1 && find == .passage}
+        var isBaileyClue:Bool {SecondReef.clueObjectIDs.contains(id)}
+        var clueDestinationArea:String? {
+            switch id {
+            case "w2-entry:1": "w2-shell-shelf"
+            case "w2-shell-shelf:2": "w2-whisper-pool"
+            case "w2-whisper-pool:0": "w2-sea-glass-cove"
+            case "w2-sea-glass-cove:2": "w2-sound-shell"
+            case "w2-sound-shell:3": "w2-shimmer-ledge"
+            default:nil
+            }
+        }
+        var isStoryClue:Bool {isHomeClue || isBaileyClue}
+        var isHomeObject:Bool {area == "home" && find == .home}
+        var isBaileyObject:Bool {id == SecondReef.baileyObjectID && find == .bailey}
         var isGift:Bool {[Find.hint,.lives,.lighter].contains(find)}
         // A closed chest may hide a quest item as well as optional supplies.
         var isChest:Bool {isGift}
         var action:String {
             if isChest { return "Open" }
+            if isHomeObject { return "Sweep away the sand" }
+            if isHomeClue { return "Clear kelp" }
+            if isBaileyClue { return "Shell clue" }
+            if isBaileyObject { return "Look behind the coral" }
             if find == .food { return "Relight garden" }
             if find == .home { return "Relight home" }
             return switch barrier {
@@ -31,14 +65,18 @@ enum ReefCove {
         }
         // Authored surprises, recorded only on a newly paid clearance.
         var clearingReward:ReefDiscovery? {
-            guard !isChest,find == .coral || find == .passage,
+            guard !isChest,!isStoryClue,find == .coral || find == .passage,
                   barrier == .kelp || barrier == .sand,
                   let index=FirstReef.destinations.firstIndex(where:{$0.id == area}) else{return nil}
             let rewards:[ReefDiscovery]=[.hint,.hint,.life,.lighter,.life]
             return rewards[(index+slot)%rewards.count]
         }
         var result:String {
-            switch find {
+            if isHomeClue { return "A crushed shell-roof fragment points toward home." }
+            if isHomeObject { return "PuffPuff’s coral cottage! You found your home." }
+            if isBaileyClue { return "A clue to Bailey." }
+            if isBaileyObject { return "Bailey! You found him." }
+            return switch find {
             case .passage: "Passage found"
             case .food:"Garden glowing!"
             case .home:"Home is glowing!"
@@ -47,6 +85,20 @@ enum ReefCove {
             case .hint:"+1 hint"
             case .lives:"+2 lives"
             case .lighter:"+1 lighter"
+            case .clue:"A clue to Bailey."
+            case .bailey:"Bailey! You found him."
+            }
+        }
+        func thoughtBubble(in state:FirstReefProgress)->String? {
+            if isHomeClue {return state.hasLocatedHome ? nil:"Maybe it points toward my house."}
+            guard isBaileyClue,!state.hasFoundBailey else{return nil}
+            return switch id {
+            case "w2-entry:1": "These bubbles drift toward the shell shelf. Maybe Bailey went that way."
+            case "w2-shell-shelf:2": "A tiny orange-and-white scale. Bailey may have passed toward the quiet pool."
+            case "w2-whisper-pool:0": "A soft trail of bubbles leads deeper into the reef. I should keep looking."
+            case "w2-sea-glass-cove:2": "Someone squeezed through this narrow gap. Maybe Bailey is close."
+            case "w2-sound-shell:3": "I hear tiny splashes beyond the shimmer ledge. Could that be Bailey?"
+            default:nil
             }
         }
     }
@@ -56,7 +108,12 @@ enum ReefCove {
         "start":10,"south":16,"food-sand":20,"lower":22,"food-garden":22,
         "north":22,"food-middle":22,"home":16,"hint-shell":20,"shot-pearl":22,
         "coral-cache":16,"dead-end":12,"ribbon-cove":18,"shell-shelf":18,
-        "fin-lookout":18,"frond-cache":14,"lantern-cache":14,"pearl-cache":14
+        "fin-lookout":18,"frond-cache":14,"lantern-cache":14,"pearl-cache":14,
+        "w2-entry":16,"w2-shell-shelf":18,"w2-kelp-pocket":18,"w2-whisper-pool":18,
+        "w2-silt-basin":18,"w2-sea-glass-cove":20,"w2-sound-shell":18,
+        "w2-shimmer-ledge":20,"w2-singing-coral":20,"w2-bubble-cut":18,
+        "w2-deep-current":20,"w2-ripple-run":20,"w2-shell-tunnel":20,
+        "w2-anemone-arch":20,"w2-bailey-hollow":16
     ]
     private static let snackCosts:[String:Int] = ["food-sand":20,"food-garden":22,"food-middle":24]
     private static let deepCoves:Set<String> = [
@@ -70,7 +127,9 @@ enum ReefCove {
         let node=FirstReef.node(area),passage=(index*3+2)%4,prize=(passage+2)%4
         var objects = (0..<4).map {slot in
             let find:Find
-            if slot == passage {find = .passage}
+            if SecondReef.clueObjectIDs.contains("\(area):\(slot)") {find = .clue}
+            else if "\(area):\(slot)" == SecondReef.baileyObjectID {find = .bailey}
+            else if slot == passage {find = .passage}
             else if slot == prize {
                 if node.kind == .food {find = .food}
                 else if node.kind == .treasure {find = .treasure}
@@ -88,11 +147,23 @@ enum ReefCove {
             case .treasure: cost = node.glowCost
             case .food: cost = snackCosts[area] ?? 22
             case .home: cost = 20
+            case .bailey: cost = 20
+            case .clue: cost = 0
             case .coral: cost = deepCoves.contains(area) ? 10:8
             default: cost = supplyCost(in:area)
             }
-            return Object(area:area,slot:slot,find:find,
-                          barrier:(find == .treasure || find == .passage && node.kind == .clearance) ? node.barrierKind ?? .kelp:barrier[(index+slot)%3],baseCost:cost)
+            let barrierKind:ReefBumper.Kind
+            if find == .bailey {
+                barrierKind = .kelp
+            } else if find == .clue {
+                barrierKind = .kelp
+            } else if find == .home && area == "home" {
+                barrierKind = .sand
+            } else {
+                barrierKind = (find == .treasure || find == .passage && node.kind == .clearance)
+                    ? node.barrierKind ?? .kelp : barrier[(index+slot)%3]
+            }
+            return Object(area:area,slot:slot,find:find,barrier:barrierKind,baseCost:cost)
         }
         if supplyAreas.contains(area) {objects.append(.init(area:area,slot:4,find:.hint,barrier:.sand,baseCost:supplyCost(in:area)))}
         return objects
@@ -136,6 +207,10 @@ enum ReefCove {
         for x in stride(from:48.0,through:width-48,by:4) {perimeter.append(.init(x:x,y:height-44))}
         for y in stride(from:178.0,through:height-44,by:4) {perimeter.append(.init(x:48,y:y))}
         for y in stride(from:44.0,through:height-44,by:4) {perimeter.append(.init(x:width-48,y:y))}
+        if school(in: area) != nil {
+            let entrance = schoolPoint(width: width, height: height)
+            perimeter.removeAll { abs($0.x - entrance.x) < min(52, width * 0.125) + 66 && abs($0.y - entrance.y) < 82 }
+        }
         let localObjects=objects(in:area)
         let clearPerimeter=perimeter.filter {p in
             localObjects.allSatisfy {object in
@@ -147,7 +222,10 @@ enum ReefCove {
         }
         var choices:[Choice]=[]
         for destination in exits {
-            let delta=destination.point-FirstReef.node(area).point
+            var delta=destination.point-FirstReef.node(area).point
+            // Put the World 2 sign on the right side of PuffPuff's home cove,
+            // keeping its route clear of the cottage on the lower-left island.
+            if area == "home", destination.id == "w2-entry" {delta.y=0}
             let span=max(1,max(abs(delta.x),abs(delta.y)))
             let target=center+ReefPoint(x:delta.x/span*rx,y:delta.y/span*ry)
             func correctSide(_ p:ReefPoint)->Bool {
@@ -189,6 +267,13 @@ enum ReefCove {
     static func mapOffset(_ proposed:ReefPoint,size:ReefPoint,bottomInset:Double)->ReefPoint {
         .init(x:min(max(0,size.x-112),max(0,proposed.x)),
               y:min(max(0,size.y-bottomInset-136),max(0,proposed.y)))
+    }
+    static func mapCorner(_ proposed:ReefPoint,size:ReefPoint,bottomInset:Double)->ReefPoint {
+        let maxX=max(0,size.x-112),maxY=max(0,size.y-bottomInset-136)
+        let target=mapOffset(proposed,size:size,bottomInset:bottomInset)
+        let corners=[ReefPoint(x:0,y:0),ReefPoint(x:maxX,y:0),
+                     ReefPoint(x:0,y:maxY),ReefPoint(x:maxX,y:maxY)]
+        return corners.min {($0-target).length < ($1-target).length} ?? .init(x:0,y:0)
     }
     struct TravelFrame {
         let oldOffset:ReefPoint
@@ -245,6 +330,7 @@ enum ReefCove {
         case .treasure:next.treasures.insert(object.area);clearance=object.area
         case .passage:
             if FirstReef.node(object.area).kind == .clearance {next.cleared.insert(object.area);clearance=object.area}
+        case .clue,.bailey:break
         default:break
         }
         // Gardens and the restored home are the only requirements; chests and home furnishings are optional.

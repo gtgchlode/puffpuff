@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="328" viewBox="35 80 240 164">
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+    <clipPath id="Baby-turtle-three-quarter--shell-clip" clipPathUnits="userSpaceOnUse">
+      <path d="M 64 175 C 65 135 86 104 123 96 C 158 89 188 110 201 146 C 209 164.667 207.333 179.333 196 190 C 158 209 97 197 64 175 Z " />
+    </clipPath>
+  </defs>
+  <g id="Baby-turtle-three-quarter--Baby-turtle">
+    <g id="Baby-turtle-three-quarter--tail-joint" data-motion="tail" data-pivot="72 184">
+      <path id="Baby-turtle-three-quarter--tail" d="M 78 179 C 56 172 43 181 49 190 C 56.333 195.333 67.333 196.333 82 193 L 78 179 Z " fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+    </g>
+    <g id="Baby-turtle-three-quarter--far-flipper-joint" data-motion="far-fin" data-pivot="196 182">
+      <path id="Baby-turtle-three-quarter--far-flipper" d="M 194 174 C 218 174 235 199 224 210 C 213 219 197 202 188 187 L 194 174 Z " fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+    </g>
+    <g id="Baby-turtle-three-quarter--back-flipper-joint" data-motion="back-fin" data-pivot="91 191">
+      <path id="Baby-turtle-three-quarter--back-flipper" d="M 88 184 C 67 183 45 207 52 218 C 62 229 93 209 103 196 L 88 184 Z " fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-three-quarter--back-flipper-glint" d="M 70 205 L 62 211" fill="none" stroke="#E4EFBC" stroke-width="3" />
+    </g>
+    <path id="Baby-turtle-three-quarter--belly" d="M 69 169 C 110.333 165 152.667 167 196 175 L 198 204 C 167 222 100 216 73 198 L 69 169 Z " fill="#E7EDBF" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-three-quarter--belly-ridges" d="M 91 198 C 119 208.667 149 210 181 202" fill="none" stroke="#A4BC8A" stroke-width="2.8" />
+    <path id="Baby-turtle-three-quarter--shell" d="M 64 175 C 65 135 86 104 123 96 C 158 89 188 110 201 146 C 209 164.667 207.333 179.333 196 190 C 158 209 97 197 64 175 Z " fill="url(#honey)" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-three-quarter--shell-plates" d="M 63 151 L 99 135 L 119 93 M 99 135 L 132 153 L 165 137 L 161 98 M 132 153 L 127 190.65 M 165 137 L 199 156 M 165 137 L 184 184" fill="none" stroke="#FFE8AF" stroke-width="3.6" clip-path="url(#Baby-turtle-three-quarter--shell-clip)" />
+    <path id="Baby-turtle-three-quarter--shell-rim" d="M 67 177 C 108.333 195 150.667 197.333 194 184" fill="none" stroke="#111510" stroke-width="3" clip-path="url(#Baby-turtle-three-quarter--shell-clip)" />
+    <path id="Baby-turtle-three-quarter--shell-shine" d="M 89 119 Q 97 112 104 111" fill="none" stroke="#FFF0C7" stroke-width="3.5" clip-path="url(#Baby-turtle-three-quarter--shell-clip)" />
+    <path id="Baby-turtle-three-quarter--shell-outline" d="M 64 175 C 65 135 86 104 123 96 C 158 89 188 110 201 146 C 209 164.667 207.333 179.333 196 190 C 158 209 97 197 64 175 Z " fill="none" stroke="#111510" stroke-width="3.8" />
+    <g id="Baby-turtle-three-quarter--near-flipper-joint" data-motion="near-fin" data-pivot="182 187">
+      <path id="Baby-turtle-three-quarter--near-flipper" d="M 179 178 C 160 177 143 199 136 216 C 126 239 145 240 165 223 C 179 211 190 199 191 189 L 179 178 Z " fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+      <path id="Baby-turtle-three-quarter--near-flipper-glint" d="M 171 194 C 165.667 207.333 157 217.333 145 224" fill="none" stroke="#E4EFBC" stroke-width="3" />
+    </g>
+    <g id="Baby-turtle-three-quarter--head-joint" data-motion="head" data-pivot="206 150">
+      <path id="Baby-turtle-three-quarter--head" d="M 153 151 C 153 122 175 103 204 103 C 233 102 254 118 260 142 C 268 167 248 191 222 197 C 192 205 153 182 153 151 Z" fill="url(#mint)" stroke="#111510" stroke-width="4" />
+      <g id="Baby-turtle-three-quarter--left-eye">
+        <ellipse id="Baby-turtle-three-quarter-left-eye--warm-white" cx="192" cy="141" rx="19.3" ry="21.2" fill="#FFFEF6" stroke="#111510" stroke-width="2.56508636364" />
+        <ellipse id="Baby-turtle-three-quarter-left-eye--colored-iris" cx="192.2895" cy="141.848" rx="12.545" ry="14.204" fill="#55AC9D" stroke="#111510" stroke-width="1.36933181818" />
+        <ellipse id="Baby-turtle-three-quarter-left-eye--dark-pupil" cx="192.8685" cy="142.1448" rx="8.299" ry="9.328" fill="#172326" />
+        <ellipse id="Baby-turtle-three-quarter-left-eye--large-glint" cx="196.2653" cy="136.9932" rx="2.8371" ry="3.2648" fill="#FFFFFF" />
+        <ellipse id="Baby-turtle-three-quarter-left-eye--small-glint" cx="188.8927" cy="147.2964" rx="1.0229" ry="1.0388" fill="#FFF5DE" />
+      </g>
+      <g id="Baby-turtle-three-quarter--right-eye">
+        <ellipse id="Baby-turtle-three-quarter-right-eye--warm-white" cx="232" cy="139" rx="16.2" ry="18.9" fill="#FFFEF6" stroke="#111510" stroke-width="2.22584415584" />
+        <ellipse id="Baby-turtle-three-quarter-right-eye--colored-iris" cx="232.057857143" cy="139.756" rx="10.53" ry="12.663" fill="#55AC9D" stroke="#111510" stroke-width="1.18967532468" />
+        <ellipse id="Baby-turtle-three-quarter-right-eye--dark-pupil" cx="232.543857143" cy="140.020409091" rx="6.966" ry="8.316" fill="#172326" />
+        <ellipse id="Baby-turtle-three-quarter-right-eye--large-glint" cx="235.39525" cy="135.428090909" rx="2.38178571429" ry="2.91040909091" fill="#FFFFFF" />
+        <ellipse id="Baby-turtle-three-quarter-right-eye--small-glint" cx="229.206464286" cy="144.613681818" rx="0.858214285714" ry="0.925909090909" fill="#FFF5DE" />
+      </g>
+      <ellipse id="Baby-turtle-three-quarter--left-cheek" cx="181" cy="171" rx="8" ry="5" fill="#EDB09A" />
+      <ellipse id="Baby-turtle-three-quarter--right-cheek" cx="244" cy="167" rx="6.8" ry="4.5" fill="#EDB09A" />
+      <path id="Baby-turtle-three-quarter--smile" d="M 199 177 C 208 187 224 187 233 175" fill="none" stroke="#111510" stroke-width="3.2" />
+      <path id="Baby-turtle-three-quarter--head-glint" d="M 182 114 C 192.667 110 202.333 109.333 211 112" fill="none" stroke="#E9F1C7" stroke-width="3.5" />
+    </g>
+  </g>
+</svg>

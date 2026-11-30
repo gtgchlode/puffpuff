@@ -4,10 +4,14 @@ import Foundation
     @MainActor static func main() throws {
         for level in 1...ReefStore.levelLimit {
             var puzzle=CoralPuzzle.make(level:level)
-            guard let solution=puzzle.solution() else {fatalError("No solution at \(level)")}
-            precondition(!solution.isEmpty && solution.count<=puzzle.allowedTaps)
-            if let target=puzzle.pearlTarget {precondition(solution.count<=target)}
-            for tap in solution {precondition(puzzle.isCoral(tap));puzzle.pulse(at:tap)}
+            guard let solution=puzzle.solutionActions() else {fatalError("No solution at \(level)")}
+            let taps=solution.filter{$0.kind == .tap}.count
+            precondition(taps>0 && taps<=puzzle.allowedTaps)
+            if let target=puzzle.pearlTarget {precondition(taps<=target)}
+            for move in solution {
+                if move.kind == .cover {precondition(puzzle.moveCover(to:move.index))}
+                else {precondition(puzzle.playTap(at:move.index))}
+            }
             precondition(puzzle.isComplete)
             for gap in puzzle.gaps ?? [] {precondition(puzzle.affected(at:gap).isEmpty)}
             for coral in puzzle.coralIndices {precondition(puzzle.affected(at:coral).allSatisfy(puzzle.isCoral))}
@@ -19,7 +23,7 @@ import Foundation
         }
         precondition(CoralPuzzle.make(level:43).hasGaps)
         precondition(!CoralPuzzle.make(level:37).hasGaps && !CoralPuzzle.make(level:40).hasGaps)
-        print("All 100 boards and pearl targets solved using native tap rules; shapes, interior gaps and remaining squares verified")
+        print("All \(ReefStore.levelLimit) boards and pearl targets solved using native rules; shapes and water gaps verified")
 
         for level in [46,47,48,50,51] {
             let p=CoralPuzzle.make(level:level)
@@ -142,7 +146,7 @@ import Foundation
             let dir=root.appendingPathComponent("draft-\(started)")
             try ReefSaveFile(defaults:defaults,directory:dir).write(p)
             let reloaded=ReefStore(defaults:defaults,saveDirectory:dir)
-            precondition(!reloaded.isSaveBlocked && reloaded.progress.version==31 && reloaded.progress.glow==91 && reloaded.progress.shots==21)
+            precondition(!reloaded.isSaveBlocked && reloaded.progress.version==36 && reloaded.progress.glow==91 && reloaded.progress.shots==21)
             precondition(reloaded.puzzle.size==(started ? 5:4))
             precondition(reloaded.progress.bloomResumePuzzle?.size==(started ? 5:4))
             if started {precondition(reloaded.puzzle.cells==p.puzzle.cells)}
@@ -195,11 +199,10 @@ import Foundation
             for i in resumed.puzzle.solution()! {resumed.tapCoral(i)}
             precondition(resumed.isComplete && resumed.puzzle.rewarded && resumed.progress.completedBloomLevels.contains(level))
             precondition(resumed.puzzle.recordedFrames?.last?.cells==resumed.puzzle.cells)
-            resumed.nextPuzzle();precondition(resumed.puzzle.level==min(100,level+1))
-            if level==100 {precondition(resumed.isComplete && resumed.progress.bloomChapterComplete)}
+            resumed.nextPuzzle();precondition(resumed.puzzle.level==level+1)
         }
         // Invalid burst positions must never be silently accepted by a save.
-        for bad in [[-1],[25],[12,12],[0]] {
+        for bad in [[-1],[36],[12,12],[0]] {
             var invalid=ReefProgress();invalid.puzzle = .make(level:100);invalid.puzzle.burstCorals=bad
             do {try ReefSaveFile(defaults:defaults,directory:root.appendingPathComponent("invalid-burst")).write(invalid);fatalError("Accepted invalid burst")}
             catch ReefSaveError.invalidData {}
@@ -222,11 +225,11 @@ import Foundation
             for tap in again.puzzle.solution()! {again.tapCoral(tap)}
             precondition(again.progress.supplies.lighters==3)
         }
-        let (end,_)=try fixture("level-cap",level:100)
+        let (end,_)=try fixture("level-cap",level:ReefStore.levelLimit)
         for tap in end.puzzle.solution()! {end.tapCoral(tap)}
-        end.nextPuzzle();precondition(end.puzzle.level==100 && end.isComplete)
-        precondition(!end.startFromLevel(101))
-        print("Once-only lighter rewards, relaunch/checkpoints and level-100 cap verified")
+        end.nextPuzzle();precondition(end.puzzle.level==ReefStore.levelLimit && end.isComplete)
+        precondition(!end.startFromLevel(ReefStore.levelLimit+1))
+        print("Once-only lighter rewards, relaunch/checkpoints and current campaign cap verified")
         print("Saved attempts/checkpoints retained; untouched boards and Restart adopt new layouts without changing other resources")
     }
 }

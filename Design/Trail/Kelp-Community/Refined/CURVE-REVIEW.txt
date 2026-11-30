@@ -1,0 +1,16 @@
+Kelp curve and layer review — November 15, 2026
+
+113 leaf contours checked across all three full-size assets.
+All leaf outlines close with a cubic curve using continuous tangent handles.
+No sampled self-intersections or coordinates outside the 300-unit asset bounds.
+Stalks use a single exact cubic segment with rounded caps; outlines match the
+1.9-unit leaf border. Stalk ends sit beneath the terminal blades.
+All SVG identifiers are unique, including repeated small previews.
+No raster images embedded in the SVGs.
+
+Each frond has named Leaves and Stalks groups. A leaf keeps its outline, vein,
+and float in its own editable group. Full-size artwork and small previews are
+separate. Front growth, back growth, holdfasts, sand and pebbles stay separate.
+
+The earlier Refined/Kelp-Community-Variations.svg is an intermediate export;
+Kelp-Community-Refined.svg is the current refined source.

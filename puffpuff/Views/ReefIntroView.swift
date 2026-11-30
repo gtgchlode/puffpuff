@@ -79,7 +79,7 @@ struct ReefIntroView: View {
 
     private func slide(_ index: Int, height: CGFloat) -> some View {
         let scene = index
-        let title = ["The Faded Garden", "Play Glow for Lumes", "Make it your own"][scene]
+        let title = ["Find PuffPuff’s home", "Play Glow for Lumes", "Make it your own"][scene]
         return ScrollView {
             VStack(spacing: 20) {
                 ReefIntroArt(scene: scene)
@@ -93,7 +93,7 @@ struct ReefIntroView: View {
     @ViewBuilder private func explanation(scene: Int) -> some View {
         switch scene {
         case 0:
-            Text("A storm dimmed the reef. PuffPuff needs to find his way home.")
+            Text("A storm buried his shell-roof home beneath sand and trampled kelp. Search the reef, follow shell clues and relight three gardens along the way.")
             HStack(spacing: 26) {
                 VStack(spacing: 4) {
                     HStack(spacing: 0) {

@@ -1,5 +1,5 @@
-puffpuff — current Glow levels (November 9, 2026)
-185 playable levels.
+puffpuff — current Glow levels (November 23, 2026)
+250 playable levels.
 NEW marks the first appearance of a mechanic, board size or shaped footprint.
 Pearl targets are optional: finish within that many taps for +1 Glow.
 Pebbles cannot be tapped; gaps are empty water. All coral taps include the tapped coral.
@@ -161,8 +161,8 @@ Levels 1–100 and their saved attempts remain unchanged. Levels 101–149 allow
 
 Linked coral: tapping a member applies its normal Glow pulse and flips the other members of its same-color group once. Group members do not start a second ripple. Members share a hue, with a centered chain symbol on each linked coral and no connector line between them; separate groups use separate colors.
 Caged coral cannot be tapped directly. Any ripple that reaches it can flip it, and it counts toward the all-lit win condition.
-Coupled mini-board: the 3×3 or 5×5 main board keeps its normal Glow rule; the four colored coral also operate a separate 2×2 mini board. Only the shown next color flips its mini pattern; an out-of-order color still ripples on the main board. The mini-board starts with an alternating on/off pattern; the four ordered patterns leave every light on. Both boards must be all lit to win.
-The first linked pair, cage, mini-board and expanded linked group each have a skippable, unnumbered practice before their introduction.
+Bud coral: a direct tap opens the bud when all existing up/down/left/right coral neighbors are lit before its ripple. Open every bud and light the reef. The order is discovered through play. Existing mini attempts retain their rules until Restart.
+The first linked pair, cage, bud coral and expanded linked group each have a skippable, unnumbered practice before their introduction.
 
 101 | Small square, 4×4 | 1 up/down
 102 | Square reef, 5×5 | 1 left/right, 2 pebbles
@@ -213,17 +213,17 @@ The first linked pair, cage, mini-board and expanded linked group each have a sk
 147 | Square reef, 5×5 | 1 linked pair, 1 caged coral, 1 burst
 148 | Square reef, 5×5 | 1 linked pair, 1 up/down
 149 | Square reef, 5×5 | 1 linked pair, 1 caged coral, 1 whole-column
-150 | Main reef, 3×3, plus mini board, 2×2 | Coupled mini-board introduced; no other special tiles; unnumbered practice
-151 | Main reef, 3×3, plus mini board, 2×2 | Coupled mini-board only
-152 | Main reef, 3×3, plus mini board, 2×2 | Coupled mini-board only
-153 | Main reef, 3×3, plus mini board, 2×2 | Coupled mini-board only
-154 | Main reef, 3×3, plus mini board, 2×2 | Coupled mini-board only
-155 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 up/down
-156 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 left/right
-157 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 up/down
-158 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 left/right
-159 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 up/down
-160 | Main reef, 5×5, plus mini board, 2×2 | Coupled mini-board, 2 pebbles, 1 left/right
+150 | Main reef, 3×3 | 1 bud coral introduced; no other special tiles; unnumbered practice; shortest solution 5
+151 | Main reef, 3×3 | 1 bud coral only; shortest solution 5
+152 | Main reef, 3×3 | 2 bud coral only; shortest solution 6
+153 | Main reef, 3×3 | 2 bud coral only; shortest solution 6
+154 | Main reef, 3×3 | 2 bud coral only; shortest solution 7
+155 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 up/down; shortest solution 10
+156 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 left/right; shortest solution 8
+157 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 up/down; shortest solution 8
+158 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 left/right; shortest solution 8
+159 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 up/down; shortest solution 8
+160 | Main reef, 5×5 | 2 bud coral, 2 pebbles, 1 left/right; shortest solution 8
 
 Level 100 is the oversized Century Reef and is marked SPECIAL LEVEL. Its extra bonus rewards are intentionally pending the user’s selection.
 
@@ -264,3 +264,75 @@ All levels are 5×5 reefs with 42 taps. Linked groups contain at most three cora
 183 | 1 linked trio, 1 caged coral, 1 diagonal coral
 184 | 1 linked pair, 1 whole-column coral, 1 left/right coral
 185 | 1 linked trio, 1 separate linked pair, 1 whole-row coral
+
+
+APPROVED LEVELS 186–250 — November 12, 2026
+The November 23 revision replaces the 32 mini-board levels with bud coral, including 16 in 201–250. Other special-tile combinations, footprints and allowances remain unchanged. Cover begins at 201.
+Every listed shortest solution is verified without consumables. Free cover moves do not count as taps; their number describes one shortest-tap solution, not a separate movement minimum.
+The cover always stays on a coral and blocks its flips until moved. Moving it is free. Levels 201–205 teach it, then selected later boards combine it with existing rules.
+
+186 | Directions | 5×5 square reef | 1 up/down, 1 left/right | 42 taps; shortest solution 8
+187 | Directions | 5×5 shaped reef | 1 up/down, 2 pebble | 42 taps; shortest solution 8
+188 | Directions | 5×5 shaped reef | 1 left/right, 1 diagonal | 42 taps; shortest solution 7
+189 | Directions | 5×5 square reef | 1 linked pair, 1 up/down | 42 taps; shortest solution 8
+190 | Directions | 5×5 shaped reef | 2 up/down, 2 left/right | 42 taps; shortest solution 8
+191 | Bursts and cages | 5×5 shaped reef | 1 burst, 2 pebble | 42 taps; shortest solution 6
+192 | Bursts and cages | 5×5 square reef | 1 burst, 1 linked pair | 42 taps; shortest solution 8
+193 | Bursts and cages | 5×5 shaped reef | 1 caged coral, 1 diagonal | 42 taps; shortest solution 6
+194 | Bursts and cages | 4×4 shaped reef | 1 burst | 42 taps; shortest solution 5
+195 | Bursts and cages | 5×5 square reef | 1 burst, 1 caged coral | 42 taps; shortest solution 8
+196 | Bud coral returns | 3×3 square reef | 2 bud coral | 42 taps; shortest solution 6
+197 | Bud coral returns | 5×5 shaped reef | 2 bud coral, 2 pebble | 42 taps; shortest solution 10
+198 | Bud coral returns | 5×5 square reef | 2 bud coral, 1 up/down | 42 taps; shortest solution 10
+199 | Bud coral returns | 5×5 shaped reef | 2 bud coral, 1 left/right, 2 pebble | 42 taps; shortest solution 8
+200 | Bud coral returns | 6×6 square reef | 3 bud coral, 1 whole-row, 2 pebble | 40 taps; shortest solution 12; SPECIAL; extra bonuses TBD
+201 | Meet the cover | 3×3 shaped reef | 1 movable cover | 40 taps; shortest solution 3; 1 free cover moves in this solution
+202 | Meet the cover | 4×4 square reef | 1 movable cover | 40 taps; shortest solution 4; 1 free cover moves in this solution
+203 | Meet the cover | 4×4 square reef | 1 movable cover, 2 pebble | 40 taps; shortest solution 4; 2 free cover moves in this solution
+204 | Meet the cover | 4×4 square reef | 1 movable cover, 1 up/down | 40 taps; shortest solution 4; 3 free cover moves in this solution
+205 | Meet the cover | 4×4 square reef | 1 movable cover, 1 left/right | 40 taps; shortest solution 4; 3 free cover moves in this solution
+206 | Linked combinations | 5×5 shaped reef | 1 linked pair, 1 diagonal | 40 taps; shortest solution 6
+207 | Linked combinations | 5×5 square reef | 2 bud coral, 1 linked pair, 1 left/right | 40 taps; shortest solution 12
+208 | Linked combinations | 5×5 shaped reef | 1 linked trio, 2 pebble | 40 taps; shortest solution 6
+209 | Linked combinations | 4×4 shaped reef | 1 up/down, 1 left/right | 40 taps; shortest solution 5
+210 | Linked combinations | 5×5 square reef | 2 bud coral, 1 linked pair, 1 whole-column | 38 taps; shortest solution 8
+211 | Reach the cages | 5×5 shaped reef | 2 caged coral, 1 up/down | 38 taps; shortest solution 7
+212 | Reach the cages | 5×5 shaped reef | 1 caged coral, 1 diagonal | 38 taps; shortest solution 8
+213 | Reach the cages | 5×5 square reef | 2 bud coral, 1 caged coral, 2 pebble | 38 taps; shortest solution 8
+214 | Reach the cages | 5×5 shaped reef | 1 caged coral, 1 linked pair | 38 taps; shortest solution 7
+215 | Reach the cages | 5×5 shaped reef | 2 caged coral, 1 whole-row | 38 taps; shortest solution 6
+216 | Bud coral combinations | 5×5 square reef | 2 bud coral, 1 up/down, 2 pebble | 38 taps; shortest solution 8
+217 | Bud coral combinations | 5×5 shaped reef | 2 bud coral, 1 diagonal | 38 taps; shortest solution 8
+218 | Bud coral combinations | 5×5 shaped reef | 2 bud coral, 1 linked pair | 38 taps; shortest solution 10
+219 | Bud coral combinations | 4×4 shaped reef | 1 left/right, 2 pebble | 38 taps; shortest solution 4
+220 | Bud coral combinations | 5×5 shaped reef | 3 bud coral, 1 caged coral | 36 taps; shortest solution 10
+221 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 diagonal | 36 taps; shortest solution 5; 1 free cover moves in this solution
+222 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 whole-row | 36 taps; shortest solution 5; 2 free cover moves in this solution
+223 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 up/down, 1 left/right | 36 taps; shortest solution 5; 2 free cover moves in this solution
+224 | Cover practice | 4×4 shaped reef | ordinary coral only | 36 taps; shortest solution 5
+225 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 burst, 2 pebble | 36 taps; shortest solution 5; 1 free cover moves in this solution
+226 | Rows and columns | 5×5 shaped reef | 2 bud coral, 1 whole-row, 1 whole-column | 36 taps; shortest solution 7
+227 | Rows and columns | 5×5 shaped reef | 1 whole-row, 1 caged coral | 36 taps; shortest solution 9
+228 | Rows and columns | 5×5 square reef | 1 whole-column, 1 linked pair | 36 taps; shortest solution 9
+229 | Rows and columns | 5×5 shaped reef | 2 bud coral, 1 whole-row, 2 pebble | 36 taps; shortest solution 10
+230 | Rows and columns | 5×5 shaped reef | 1 whole-row, 1 whole-column, 1 burst | 34 taps; shortest solution 8
+231 | Links revisited | 5×5 square reef | 1 linked pair, 1 burst | 34 taps; shortest solution 10
+232 | Links revisited | 5×5 shaped reef | 2 bud coral, 1 linked trio, 1 left/right | 34 taps; shortest solution 8
+233 | Links revisited | 5×5 shaped reef | 2 linked pair, 1 diagonal | 34 taps; shortest solution 9
+234 | Links revisited | 4×4 shaped reef | 1 burst, 2 pebble | 34 taps; shortest solution 6
+235 | Links revisited | 5×5 shaped reef | 1 linked trio, 1 caged coral | 34 taps; shortest solution 9
+236 | Bud coral planning | 5×5 shaped reef | 2 bud coral, 1 whole-column | 34 taps; shortest solution 9
+237 | Bud coral planning | 5×5 square reef | 3 bud coral, 1 burst | 34 taps; shortest solution 8
+238 | Bud coral planning | 5×5 shaped reef | 2 bud coral, 1 diagonal, 2 pebble | 34 taps; shortest solution 8
+239 | Bud coral planning | 4×4 shaped reef | 1 up/down, 1 left/right | 34 taps; shortest solution 6
+240 | Bud coral planning | 5×5 square reef | 3 bud coral, 1 linked pair, 1 caged coral | 32 taps; shortest solution 10
+241 | Careful directions | 5×5 shaped reef | 1 movable cover, 1 up/down | 32 taps; shortest solution 5; 1 free cover moves in this solution
+242 | Careful directions | 5×5 shaped reef | 1 diagonal, 1 caged coral | 32 taps; shortest solution 9
+243 | Careful directions | 5×5 shaped reef | 1 movable cover, 1 left/right, 2 pebble | 32 taps; shortest solution 5; 2 free cover moves in this solution
+244 | Careful directions | 5×5 shaped reef | 2 bud coral, 1 linked pair, 1 whole-row | 32 taps; shortest solution 8
+245 | Careful directions | 5×5 shaped reef | 1 up/down, 1 left/right, 1 diagonal | 32 taps; shortest solution 8
+246 | Final combinations | 5×5 shaped reef | 1 movable cover, 1 burst | 32 taps; shortest solution 5; 2 free cover moves in this solution
+247 | Final combinations | 5×5 shaped reef | 3 bud coral, 1 diagonal | 32 taps; shortest solution 10
+248 | Final combinations | 5×5 shaped reef | 2 linked pair, 1 caged coral | 32 taps; shortest solution 10
+249 | Final combinations | 4×4 shaped reef | ordinary coral only | 32 taps; shortest solution 4
+250 | Final combinations | 6×6 square reef | 1 linked trio, 1 whole-row, 1 whole-column, 1 burst, 1 caged coral, 2 pebble | 30 taps; shortest solution 13; SPECIAL; extra bonuses TBD

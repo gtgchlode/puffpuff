@@ -38,11 +38,14 @@ import Foundation
         precondition(!ReefCove.isComplete("home",in:store.progress.firstReef))
         precondition(store.progress.firstReef.nextWorldUnlocked == true,"Optional chests must not gate Trail completion")
         print("Required route example: \(1000-store.progress.glow) Glow; Trail completion available with all six optional treasure finds unopened")
-        let all=FirstReef.destinations.flatMap{ReefCove.objects(in:$0.id)}
+        // This route audit covers World 1. World 2 now shares the destination
+        // catalogue and includes free shell clues, not paid World 1 clearances.
+        let firstWorld=FirstReef.destinations.filter{!SecondReef.contains($0.id)}
+        let all=firstWorld.flatMap{ReefCove.objects(in:$0.id)}
         let full=all.reduce(0){$0+$1.cost}
         print("Full clear: \(full) Glow = \(Int(ceil(Double(full)/4)))–\(Int(ceil(Double(full)/3))) Bloom wins")
         precondition(all.allSatisfy{(8...24).contains($0.baseCost) && $0.cost==$0.baseCost})
-        for node in FirstReef.destinations {
+        for node in firstWorld {
             let prices=ReefCove.objects(in:node.id).map(\.baseCost)
             precondition(prices.max()! <= prices.min()!*3,"Local price gap is too wide")
             var fullyOpen=FirstReefProgress();fullyOpen.cleared=Set(FirstReef.clearances.map(\.id))
@@ -80,7 +83,7 @@ import Foundation
         // Leaf excursions with no goal or quest gate cannot lower a required-route cost.
         let goals=Set(FirstReef.food.map(\.id)+["home"])
         let protected=goals.union(["start"]).union(FirstReef.lanes.compactMap(\.gate))
-        var relevant=Set(FirstReef.destinations.map(\.id))
+        var relevant=Set(firstWorld.map(\.id))
         while true {
             let leaves=relevant.filter { id in
                 !protected.contains(id) && FirstReef.lanes.filter {
@@ -209,7 +212,7 @@ import Foundation
                 }
             }
             let name="v28-stage-\(stage)",migrated=try fixture(old,name)
-            precondition(!migrated.isSaveBlocked && !migrated.lastSaveFailed && migrated.progress.version==31)
+            precondition(!migrated.isSaveBlocked && !migrated.lastSaveFailed && migrated.progress.version==36)
             precondition(migrated.progress.firstReef.nextWorldUnlocked == old.firstReef.completed)
             precondition(migrated.progress.firstReef.legacyGolfFinds?.contains("start:4")==true)
             precondition(migrated.progress.firstReef.food==old.firstReef.food && migrated.progress.firstReef.coveSearches==old.firstReef.coveSearches)
@@ -247,7 +250,7 @@ import Foundation
         var houseReady=fresh;houseReady.firstReef=store.progress.firstReef
         precondition(houseReady.firstReef.completed)
         let house=try fixture(houseReady,"house")
-        for item in ReefHomeItem.allCases {
+        for item in ReefHomeItem.shopItems {
             let balance=house.progress.glow,reef=house.progress.firstReef
             precondition(house.buyHomeItem(item))
             precondition(house.progress.glow == balance-item.cost)
@@ -269,11 +272,11 @@ import Foundation
         legacyHome.firstReef.homeDecorations=[ReefHomeItem.shellSeat.id]
         legacyHome.firstReef.homeRoom=nil
         let oldHome=try fixture(legacyHome,"v30-home")
-        precondition(oldHome.progress.version==31 && oldHome.progress.glow==legacyHome.glow)
+        precondition(oldHome.progress.version==36 && oldHome.progress.glow==legacyHome.glow)
         precondition(oldHome.progress.firstReef.furnishedRoom.placements["shellSeat"]?.position == ReefHomeItem.shellSeat.homePosition)
         precondition(!oldHome.isHomeShopUnlocked && oldHome.canVisitHome)
         precondition(oldHome.arrangeHomeItem(.shellSeat,placement:.init(position:.init(x:0.35,y:0.78))))
-        let moved=ReefHomePlacement(position:.init(x:0.36,y:0.82),flipped:true)
+        let moved=ReefHomePlacement(position:.init(x:0.36,y:0.78),flipped:true)
         let resources=house.progress
         precondition(house.arrangeHomeItem(.shellSeat,placement:moved))
         precondition(house.setHomeLantern(false))
@@ -306,7 +309,82 @@ import Foundation
         let brokenBefore=broken.progress
         precondition(!broken.arrangeHomeItem(.shellSeat,placement:nil) && equal(brokenBefore,broken.progress))
         precondition(!broken.setHomeLantern(true) && equal(brokenBefore,broken.progress))
-        print("House: v30 ownership retained, placement/flip/storage/light persisted, no extra costs, invalid/overlap rejected, failed writes rolled back")
+        // Older rooms keep the original built-ins; prior hidden items stay stored.
+        let oldRoom=try JSONDecoder().decode(ReefHomeRoom.self,from:Data("{\"placements\":{},\"lanternOn\":true}".utf8))
+        precondition(oldRoom.placement(for:.rug)?.position == ReefHomeItem.rug.homePosition)
+        precondition(oldRoom.placement(for:.heartChandelier)?.position == ReefHomeItem.heartChandelier.homePosition)
+        var hiddenRoom=oldRoom;hiddenRoom.hiddenDecorations=["rug"]
+        precondition(hiddenRoom.placement(for:.rug)==nil && hiddenRoom.placement(for:.heartChandelier) != nil)
+        hiddenRoom.setPlacement(.heartChandelier,.init(position:.init(x:0.6,y:0.38)))
+        precondition(hiddenRoom.placement(for:.rug)==nil,"Moving another item must not unstore an old hidden rug")
+        let decorBefore=house.progress
+        let rugMoved=ReefHomePlacement(position:.init(x:0.62,y:0.80),flipped:true)
+        let heartMoved=ReefHomePlacement(position:.init(x:0.58,y:0.36))
+        precondition(house.arrangeHomeItem(.rug,placement:rugMoved))
+        precondition(house.arrangeHomeItem(.heartChandelier,placement:heartMoved))
+        let decorReload=ReefStore(defaults:defaults,saveDirectory:root.appendingPathComponent("house"))
+        precondition(decorReload.progress.firstReef.furnishedRoom.placement(for:.rug)==rugMoved)
+        precondition(decorReload.progress.firstReef.furnishedRoom.placement(for:.heartChandelier)==heartMoved)
+        precondition(decorReload.arrangeHomeItem(.rug,placement:nil))
+        let storedDecor=ReefStore(defaults:defaults,saveDirectory:root.appendingPathComponent("house"))
+        precondition(storedDecor.progress.firstReef.furnishedRoom.placement(for:.rug)==nil)
+        precondition(storedDecor.progress.firstReef.furnishedRoom.placement(for:.heartChandelier)==heartMoved)
+        precondition(storedDecor.arrangeHomeItem(.rug,placement:rugMoved))
+        var expectedDecor=decorBefore
+        expectedDecor.firstReef.homeRoom=house.progress.firstReef.homeRoom
+        expectedDecor.savedAt=house.progress.savedAt
+        precondition(equal(expectedDecor,house.progress),"Moving built-ins changes room state only")
+        precondition(!broken.arrangeHomeItem(.rug,placement:rugMoved) && equal(brokenBefore,broken.progress))
+        precondition(!empty.arrangeHomeItem(.rug,placement:rugMoved))
+        precondition(!house.buyHomeItem(.rug) && !house.buyHomeItem(.heartChandelier))
+        let validDecor=storedDecor.progress
+        for bad in [ReefPoint(x:.nan,y:0.7),.init(x:0.5,y:0.2),.init(x:1,y:0.7)] {
+            precondition(!storedDecor.arrangeHomeItem(.rug,placement:.init(position:bad)))
+        }
+        precondition(!storedDecor.arrangeHomeItem(.heartChandelier,placement:.init(position:.init(x:0.5,y:0.8))))
+        precondition(equal(validDecor,storedDecor.progress))
+        var unknownDecor=oldRoom;unknownDecor.hiddenDecorations=["window"]
+        precondition(!unknownDecor.valid(owned:[]))
+        unknownDecor=oldRoom;unknownDecor.decorationPlacements=["window":rugMoved]
+        precondition(!unknownDecor.valid(owned:[]),"Windows cannot become movable furniture")
+        print("House: legacy built-ins, move/flip/store/replace/reload, placement bounds, no costs and failed-write rollback passed")
+
+        // Every floor footprint stays inside the curved floor, even after an extreme drag.
+        for item in ReefHomeItem.allCases where item != .heartChandelier {
+            precondition(ReefHomeRoom.validPosition(item.homePosition,for:item),"Default must be on the floor: \(item)")
+            precondition(!ReefHomeRoom.validPosition(.init(x:0.5,y:0.46),for:item),"Floor furniture cannot be put on the wall")
+            let footprint=ReefHomeGeometry.footprint(for:item)
+            for x in [-1.0,0.12,0.25,0.5,0.75,0.88,2.0] {for y in [-1.0,0.46,0.65,0.86,2.0] {
+                let safe=ReefHomeRoom.clamped(.init(x:x,y:y),for:item)
+                precondition(ReefHomeRoom.validPosition(safe,for:item))
+                for degree in 0..<360 {
+                    let angle=Double(degree)*Double.pi/180
+                    let contact=ReefPoint(x:safe.x+footprint.offset.x+cos(angle)*footprint.radius.x,
+                                          y:safe.y+footprint.offset.y+sin(angle)*footprint.radius.y)
+                    precondition(ReefHomeGeometry.floorRange(at:contact.x).contains(contact.y),"Footprint crossed floor edge: \(item)")
+                }
+            }}
+            precondition(ReefHomeRoom.clamped(.init(x:.nan,y:0.5),for:item)==item.homePosition)
+        }
+        precondition(!ReefHomeRoom.validPosition(.init(x:0.36,y:0.82),for:.shellSeat),"Bed base must not hang over the front edge")
+        var edgeRoom=houseReady
+        edgeRoom.firstReef.homeDecorations=["shellSeat"]
+        let legacyEdge=ReefHomePlacement(position:.init(x:0.12,y:0.46),flipped:true)
+        edgeRoom.firstReef.homeRoom=ReefHomeRoom(placements:["shellSeat":legacyEdge])
+        let retained=try fixture(edgeRoom,"legacy-room-floor-edge")
+        let retainedRoom=retained.progress.firstReef.furnishedRoom
+        precondition(retained.progress.glow==edgeRoom.glow && retained.progress.supplies==edgeRoom.supplies)
+        precondition(retainedRoom.placements["shellSeat"]==legacyEdge,"Loading must not rewrite a legacy arrangement")
+        let displayed=retainedRoom.placement(for:.shellSeat)!
+        precondition(displayed.flipped && ReefHomeRoom.validPosition(displayed.position,for:.shellSeat))
+        precondition(displayed.position != legacyEdge.position)
+        for x in [0.16,0.4,0.5,0.7,0.84] {
+            let ceiling=ReefHomeGeometry.ceilingY(at:x)
+            precondition(ceiling>0.08 && ceiling<0.30,"Ceiling mount stays above the pendant")
+            let heart=ReefHomeRoom.clamped(.init(x:x,y:0.1),for:.heartChandelier)
+            precondition(ReefHomeRoom.validPosition(heart,for:.heartChandelier))
+        }
+        print("House floor: full footprints, curved edges, wall rejection, nonfinite drags, legacy-save retention and ceiling anchors passed")
 
         // Failed spending saves roll back cost, reveal and reward as a single transaction.
         let fail=try fixture(fresh,"write-failure")

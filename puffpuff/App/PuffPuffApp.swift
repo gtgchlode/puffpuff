@@ -58,7 +58,21 @@ struct ReefRootView: View {
         .foregroundStyle(ReefTheme.ink)
         .reefFont(size: 15)
         .task {
-            if !openedTrail { openedTrail = true; store.navigate(to: .trail) }
+            if !openedTrail {
+                openedTrail = true
+                #if DEBUG
+                // Explicit local UI-review launch, using the existing safe debug
+                // picker. Normal launches and Release builds still open Trail.
+                let arguments = ProcessInfo.processInfo.arguments
+                if let flag = arguments.firstIndex(of: "--preview-glow"),
+                   arguments.indices.contains(flag + 1), let level = Int(arguments[flag + 1]),
+                   store.startDebugLevel(level) {
+                    // The debug picker preserves the user's main checkpoint.
+                } else { store.navigate(to: .trail) }
+                #else
+                store.navigate(to: .trail)
+                #endif
+            }
             await purchases.observe(store: store)
         }
         .task(id: scenePhase) {
@@ -100,6 +114,7 @@ struct ReefRootView: View {
         .environment(\.presentReefDiscovery, presentDiscovery)
         .environment(\.colorScheme, appearance.colorScheme)
         .preferredColorScheme(appearance.colorScheme)
+        .modifier(ReefLifeActivityLifecycle())
     }
 
     private func presentDiscovery(_ receiptID: UUID) {
@@ -141,7 +156,9 @@ struct ReefRootView: View {
             } else {
                 ReefTrailView(onHome: goHome, onBloom: { _ = store.startFromLevel(min(store.puzzle.level, ReefStore.levelLimit)) }, onPause: pauseGame, onOverlay: { overlayVisible = $0 }).id(homeVisit)
             }
-        }.frame(maxWidth: 560)
+        // Glow keeps its board's readable width; the explorable Trail uses the
+        // actual window, including regular-width iPhones and resizable iPads.
+        }.frame(maxWidth: store.progress.activeScreen == .bloom ? 560 : .infinity)
     }
 
     private func pauseGame() {

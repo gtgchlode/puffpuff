@@ -29,7 +29,7 @@ struct ReefSaveView: View {
                     HStack {
                         Label("\(store.puzzle.level)", systemImage: "camera.macro")
                         Spacer()
-                        Text("\(store.progress.completedBloomLevels.count) / 185 bloomed")
+                        Text("\(store.progress.completedBloomLevels.count) / \(ReefStore.levelLimit) bloomed")
                     }.reefFont(.subheadline)
                     HStack {
                         Label("Treasure trail", systemImage: "water.waves")

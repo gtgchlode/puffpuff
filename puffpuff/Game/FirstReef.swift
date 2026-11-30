@@ -184,9 +184,29 @@ struct FirstReefProgress: Codable {
     var bonus: ReefBonusProgress?
     var nextWorldUnlocked: Bool? = false
     var coveSearches: Set<String>? = []
+    // Free map discoveries, separate from paid clearances and campaign levels.
+    var discoveredSchools: Set<Int>? = nil
     var clearingRewards: [String:ReefDiscovery]? = nil
     var miniChallenges:[String:ReefMiniAttempt]? = nil
     var hasFoundHome: Bool { completed || visited?.contains("home") == true }
+    var hasLocatedHome: Bool { hasRestoredHome || coveSearches?.contains("home:2") == true }
+    var hasFoundBailey: Bool { coveSearches?.contains(SecondReef.baileyObjectID) == true }
+}
+
+enum SecondReef {
+    static let baileyHollowID = "w2-bailey-hollow"
+    static let destinationIDs:Set<String> = [
+        "w2-entry","w2-shell-shelf","w2-kelp-pocket","w2-whisper-pool","w2-silt-basin",
+        "w2-sea-glass-cove","w2-sound-shell","w2-shimmer-ledge","w2-singing-coral",
+        "w2-bubble-cut","w2-deep-current","w2-ripple-run","w2-coral-arch",
+        "w2-shell-tunnel","w2-anemone-arch","w2-bailey-hollow"
+    ]
+    static let clueObjectIDs:Set<String> = [
+        "w2-entry:1","w2-shell-shelf:2","w2-whisper-pool:0",
+        "w2-sea-glass-cove:2","w2-sound-shell:3"
+    ]
+    static let baileyObjectID = "\(baileyHollowID):2"
+    static func contains(_ area:String)->Bool {destinationIDs.contains(area)}
 }
 
 struct ReefPickup: Identifiable { let id: String; let point: ReefPoint }
@@ -230,7 +250,7 @@ struct ReefJourney: Identifiable {
 
 /// The paid exploration graph. Golf data below is retained only to read older saves.
 enum FirstReef {
-    static let width = 340.0, height = 780.0, radius = 11.0
+    static let width = 720.0, height = 780.0, radius = 11.0
     static let start = ReefPoint(x: 70, y: 710)
     static let home = ReefPoint(x: 260, y: 100)
     static let turnLimit = 6
@@ -249,6 +269,7 @@ enum FirstReef {
             case "kelp", "hint-shell", "ribbon-kelp", "frond-cache": .kelp
             case "sand", "coral-cache", "shell-sand", "lantern-cache": .sand
             case "enemy", "shot-pearl", "fin-school", "pearl-cache": .enemy
+            case "w2-coral-arch", "w2-anemone-arch": .kelp
             default: nil
             }
         }
@@ -256,6 +277,8 @@ enum FirstReef {
             if id == "frond-cache" { return "Search the kelp" }
             if id == "lantern-cache" { return "Uncover the sand" }
             if id == "pearl-cache" { return "Chase off guards" }
+            if id == "w2-coral-arch" { return "Open the coral arch" }
+            if id == "w2-anemone-arch" { return "Part the anemones" }
             return barrierAction
         }
         private var barrierAction: String {
@@ -310,6 +333,8 @@ enum FirstReef {
             case "ribbon-kelp": "Ribbon channel open!"
             case "shell-sand": "Sandy passage clear!"
             case "fin-school": "Home approach clear!"
+            case "w2-coral-arch": "The coral arch opens!"
+            case "w2-anemone-arch": "The anemones part!"
             case "kelp": "Kelp parted!"
             case "sand": "Sand swept away! Shortcut open."
             case "enemy": "Fish scared off!"
@@ -346,7 +371,23 @@ enum FirstReef {
         .init(id:"fin-school",point:.init(x:291,y:170),kind:.clearance,label:"Scare off fish",glowCost:22),
         .init(id:"frond-cache",point:.init(x:24,y:340),kind:.treasure,label:"Kelp find",glowCost:12),
         .init(id:"lantern-cache",point:.init(x:315,y:110),kind:.treasure,label:"Buried find",glowCost:14),
-        .init(id:"pearl-cache",point:.init(x:302,y:456),kind:.treasure,label:"Guarded find",glowCost:14)
+        .init(id:"pearl-cache",point:.init(x:302,y:456),kind:.treasure,label:"Guarded find",glowCost:14),
+        .init(id:"w2-entry",point:.init(x:390,y:140),kind:.path,label:"The Hidden Reef"),
+        .init(id:"w2-shell-shelf",point:.init(x:470,y:55),kind:.path,label:"Shell shelf"),
+        .init(id:"w2-kelp-pocket",point:.init(x:470,y:245),kind:.path,label:"Quiet kelp pocket"),
+        .init(id:"w2-whisper-pool",point:.init(x:565,y:145),kind:.path,label:"Whisper pool"),
+        .init(id:"w2-silt-basin",point:.init(x:565,y:330),kind:.path,label:"Silt basin"),
+        .init(id:"w2-sea-glass-cove",point:.init(x:475,y:405),kind:.path,label:"Sea-glass cove"),
+        .init(id:"w2-sound-shell",point:.init(x:625,y:280),kind:.path,label:"Sounding shell"),
+        .init(id:"w2-shimmer-ledge",point:.init(x:670,y:390),kind:.path,label:"Shimmer ledge"),
+        .init(id:"w2-singing-coral",point:.init(x:520,y:500),kind:.path,label:"Singing coral"),
+        .init(id:"w2-bubble-cut",point:.init(x:470,y:575),kind:.path,label:"Bubble cut"),
+        .init(id:"w2-deep-current",point:.init(x:625,y:535),kind:.path,label:"Deep current"),
+        .init(id:"w2-ripple-run",point:.init(x:535,y:650),kind:.path,label:"Ripple run"),
+        .init(id:"w2-coral-arch",point:.init(x:685,y:625),kind:.clearance,label:"Open coral arch",glowCost:20),
+        .init(id:"w2-shell-tunnel",point:.init(x:620,y:735),kind:.path,label:"Shell tunnel"),
+        .init(id:"w2-anemone-arch",point:.init(x:700,y:475),kind:.clearance,label:"Part the anemones",glowCost:20),
+        .init(id:"w2-bailey-hollow",point:.init(x:690,y:685),kind:.path,label:"Hidden hollow")
     ]
     static func node(_ id: String) -> Destination { destinations.first { $0.id == id }! }
     static let food = destinations.filter { $0.kind == .food }.map { ReefPickup(id:$0.id,point:$0.point) }
@@ -395,7 +436,24 @@ enum FirstReef {
         lane("food-garden","home",gate:"ribbon-kelp"),
         lane("ribbon-cove","frond-cache"),
         lane("shell-shelf","lantern-cache"),
-        lane("fin-lookout","pearl-cache")
+        lane("fin-lookout","pearl-cache"),
+        lane("home","w2-entry",gate:"world2-unlock"),
+        lane("w2-entry","w2-shell-shelf",[(435,85)]),
+        lane("w2-entry","w2-kelp-pocket",[(435,220)]),
+        lane("w2-shell-shelf","w2-whisper-pool",[(525,82)]),
+        lane("w2-kelp-pocket","w2-silt-basin",[(520,290)]),
+        lane("w2-silt-basin","w2-whisper-pool",[(620,225)]),
+        lane("w2-whisper-pool","w2-sea-glass-cove",[(500,290)]),
+        lane("w2-sea-glass-cove","w2-sound-shell",[(555,390)]),
+        lane("w2-sound-shell","w2-shimmer-ledge"),
+        lane("w2-shimmer-ledge","w2-singing-coral",[(590,470)]),
+        lane("w2-singing-coral","w2-bubble-cut",[(480,535)]),
+        lane("w2-bubble-cut","w2-deep-current",[(575,560)]),
+        lane("w2-deep-current","w2-ripple-run",[(590,620)]),
+        lane("w2-ripple-run","w2-coral-arch"),
+        lane("w2-coral-arch","w2-shell-tunnel",[(665,700)],gate:"w2-coral-arch"),
+        lane("w2-shell-tunnel","w2-anemone-arch",[(690,585)]),
+        lane("w2-anemone-arch","w2-bailey-hollow",[(705,570)],gate:"w2-anemone-arch")
     ]
     private static func curve(_ p: [ReefPoint]) -> [ReefPoint] {
         var result:[ReefPoint] = []
@@ -409,11 +467,15 @@ enum FirstReef {
         return result+[p.last!]
     }
     static func activeLanes(_ state: FirstReefProgress) -> [Lane] {
-        lanes.filter { $0.gate.map(state.cleared.contains) ?? true }
+        lanes.filter { lane in
+            guard let gate=lane.gate else{return true}
+            return gate == "world2-unlock" ? state.completed:state.cleared.contains(gate)
+        }
     }
     static func nearestWater(_ p: ReefPoint, cleared: Set<String> = []) -> (center: ReefPoint, radius: Double, clearance: Double) {
         var best = (center:start,radius:32.0,clearance:-Double.infinity)
-        for lane in lanes where lane.gate.map(cleared.contains) ?? true {
+        for lane in lanes where !SecondReef.destinationIDs.contains(lane.a) && !SecondReef.destinationIDs.contains(lane.b)
+            && (lane.gate.map(cleared.contains) ?? true) {
             for i in 1..<lane.points.count {
                 let a=lane.points[i-1],d=lane.points[i]-a
                 let t=min(1,max(0,(p-a).dot(d)/max(0.001,d.dot(d))))
@@ -435,7 +497,10 @@ enum FirstReef {
         activeLanes(state).compactMap { $0.a == id ? $0.b : $0.b == id ? $0.a : nil }
     }
     static func isBlocked(_ id:String,state:FirstReefProgress) -> Bool {
-        if state.coveSearches != nil {return !ReefCove.passageOpen(id,in:state)}
+        if state.coveSearches != nil {
+            if id == "home" && state.completed {return false}
+            return !ReefCove.passageOpen(id,in:state)
+        }
         let destination = node(id)
         return destination.kind == .clearance && !state.cleared.contains(id)
             || destination.kind == .treasure && !state.treasures.contains(id)
@@ -444,7 +509,7 @@ enum FirstReef {
     static func visibleIDs(_ state:FirstReefProgress) -> Set<String> {
         let visited=state.visited ?? ["start"]
         var result=visited
-        for id in visited where !isBlocked(id,state:state) {
+        for id in visited where !isBlocked(id,state:state) || id == "home" && state.completed {
             result.formUnion(neighbors(id,state:state))
         }
         return result
@@ -511,7 +576,8 @@ enum FirstReef {
         var next=state
         let y=(state.layoutRevision ?? 1) == 1 ? state.position.y/480*height : state.position.y
         let p=ReefPoint(x:state.position.x,y:y)
-        let nearest=destinations.min { ($0.point-p).length < ($1.point-p).length }!.id
+        let nearest=destinations.filter{!SecondReef.contains($0.id)}
+            .min { ($0.point-p).length < ($1.point-p).length }!.id
         next.location=state.completed ? "home" : state.food.isEmpty && state.shotsTaken == 0 ? "start" : nearest
         next.position=node(next.location!).point
         next.visited=["start"]
@@ -625,6 +691,12 @@ enum FirstReef {
                       attempt.result != .won || p.coveSearches?.contains(id)==true else{return false}
             }
         }
+        if let schools = p.discoveredSchools {
+            guard schools.isSubset(of: Set(ReefCove.schools.map(\.world))),
+                  schools.allSatisfy({ world in
+                      ReefCove.school(forWorld: world).map { p.visited?.contains($0.area) == true } ?? false
+                  }) else { return false }
+        }
         if revision < 3 { return true }
         guard let visited=p.visited,let location=p.location,let unlocked=p.nextWorldUnlocked,
               visited.isSubset(of:Set(destinations.map(\.id))),visited.contains(location),visited.contains("start"),
@@ -670,10 +742,13 @@ enum FirstReef {
         }
         if let revision=p.rescueRevision {
             guard revision == 1, p.bubbaRescued != nil,
-                  (p.homeDecorations ?? []).isSubset(of:Set(ReefHomeItem.allCases.map(\.rawValue))),
+                  (p.homeDecorations ?? []).isSubset(of:Set(ReefHomeItem.shopItems.map(\.rawValue))),
                   p.completed == (p.food.count == 3 && p.hasRestoredHome),
                   !p.hasRestoredHome || (visited.contains("home") && p.coveSearches?.contains("home:2") == true) else {return false}
         }
+        let enteredSecondReef = !visited.isDisjoint(with:SecondReef.destinationIDs)
+        guard !enteredSecondReef || (p.completed && p.hasRestoredHome && p.hasLocatedHome),
+              !p.hasFoundBailey || (enteredSecondReef && visited.contains(SecondReef.baileyHollowID)) else{return false}
         guard p.furnishedRoom.valid(owned:p.homeDecorations ?? []) else {return false}
         return true
     }
@@ -690,20 +765,34 @@ enum ReefWorldPlan {
         let built:Bool
     }
     static let worlds:[World] = [
-        .init(id:1,title:"The Faded Garden",story:"A storm dimmed the reef. Relight three coral gardens and find PuffPuff’s home.",glowWins:50...100,built:true),
-        .init(id:2,title:"The Hidden Reef",story:"Light the hidden coral paths and rescue Bailey, a little clownfish lost in the dark.",glowWins:75...125,built:false),
+        .init(id:1,title:"The Faded Garden",story:"A storm buried PuffPuff’s shell-roof home beneath sand and trampled kelp. Search the reef, follow shell clues and relight three coral gardens along the way.",glowWins:50...100,built:true),
+        .init(id:2,title:"The Hidden Reef",story:"Search the hidden reef for Bailey, a little clownfish lost in the dark. Clues along the way hint where PuffPuff should look.",glowWins:75...125,built:true),
         .init(id:3,title:"The Deep Blue",story:"Awaken the deep coral lights and guide a baby sea turtle back to its mom.",glowWins:100...150,built:false),
         .init(id:4,title:"The Kelp Maze",story:"Light a safe route through the kelp and rescue Seabiscuit the seahorse.",glowWins:100...150,built:false)
     ]
 }
 
 enum ReefHomeItem:String,CaseIterable,Identifiable {
-    case shellSeat,pearlLantern,coralPlanter
+    case shellSeat,pearlLantern,coralPlanter,rug,heartChandelier
     var id:String {rawValue}
-    var title:String {switch self {case .shellSeat:"Shell seat";case .pearlLantern:"Pearl lantern";case .coralPlanter:"Coral planter"}}
-    var cost:Int {switch self {case .shellSeat:12;case .pearlLantern:18;case .coralPlanter:15}}
+    var title:String {switch self {case .shellSeat:"Shell bed";case .pearlLantern:"Pearl lantern";case .coralPlanter:"Coral planter";case .rug:"Rug";case .heartChandelier:"Heart chandelier"}}
+    var cost:Int {switch self {case .shellSeat:12;case .pearlLantern:18;case .coralPlanter:15;case .rug,.heartChandelier:0}}
+    var isBuiltIn:Bool {self == .rug || self == .heartChandelier}
+    static var shopItems:[Self] {allCases.filter{!$0.isBuiltIn}}
+    static var builtInItems:[Self] {allCases.filter(\.isBuiltIn)}
+    // Floor coverings and ceiling fixtures can share floor space with furniture.
+    static var drawOrder:[Self] {[.rug,.heartChandelier,.shellSeat,.pearlLantern,.coralPlanter]}
+    var homePosition:ReefPoint {
+        switch self {
+        case .shellSeat:.init(x:0.23,y:0.69)
+        case .pearlLantern:.init(x:0.53,y:0.59)
+        case .coralPlanter:.init(x:0.78,y:0.73)
+        case .rug:.init(x:0.5,y:229.0/300)
+        case .heartChandelier:.init(x:148.0/300,y:102.0/300)
+        }
+    }
+    var useTitle:String {switch self {case .shellSeat:"Lie down";case .pearlLantern:"Light";case .coralPlanter:"Play";case .rug:"Swim onto rug";case .heartChandelier:"Play with heart"}}
 }
-
 
 /// Normalized room coordinates keep arrangements independent of screen size and zoom.
 struct ReefHomePlacement:Codable,Equatable {
@@ -713,45 +802,164 @@ struct ReefHomePlacement:Codable,Equatable {
 struct ReefHomeRoom:Codable,Equatable {
     var placements:[String:ReefHomePlacement]=[:]
     var lanternOn=true
+    // Legacy visibility settings remain readable; missing means originally visible.
+    var hiddenDecorations:Set<String>? = nil
+    // nil uses the original built-in positions; an empty dictionary means stored.
+    var decorationPlacements:[String:ReefHomePlacement]? = nil
+    func placement(for item:ReefHomeItem)->ReefHomePlacement? {
+        let stored:ReefHomePlacement?
+        if !item.isBuiltIn {stored=placements[item.id]}
+        else if let decorationPlacements {stored=decorationPlacements[item.id]}
+        else {stored=(hiddenDecorations ?? []).contains(item.id) ? nil:.init(position:item.homePosition)}
+        guard var displayed=stored else{return nil}
+        // Older saves may have furniture on the wall or beyond the floor edge.
+        // Display it safely without rewriting ownership, progress, or stored room data.
+        displayed.position=Self.clamped(displayed.position,for:item)
+        return displayed
+    }
+    mutating func setPlacement(_ item:ReefHomeItem,_ placement:ReefHomePlacement?) {
+        if item.isBuiltIn {
+            if decorationPlacements == nil {
+                decorationPlacements=Dictionary(uniqueKeysWithValues:ReefHomeItem.builtInItems.compactMap { item in
+                    self.placement(for:item).map{(item.id,$0)}
+                })
+            }
+            decorationPlacements?[item.id]=placement
+        } else {placements[item.id]=placement}
+    }
     static func defaults(owned:Set<String>)->Self {
         var room=Self()
-        for item in ReefHomeItem.allCases where owned.contains(item.id) {
+        for item in ReefHomeItem.shopItems where owned.contains(item.id) {
             room.placements[item.id] = .init(position:item.homePosition)
         }
         return room
     }
-    static func validPosition(_ p:ReefPoint)->Bool {
-        p.x.isFinite && p.y.isFinite && (0.12...0.88).contains(p.x) && (0.46...0.86).contains(p.y)
+    static func validPosition(_ p:ReefPoint,for item:ReefHomeItem = .shellSeat)->Bool {
+        guard p.x.isFinite,p.y.isFinite else{return false}
+        let safe=clamped(p,for:item)
+        return abs(p.x-safe.x)<0.00000001 && abs(p.y-safe.y)<0.00000001
     }
-    static func clamped(_ p:ReefPoint)->ReefPoint {
-        .init(x:min(0.88,max(0.12,p.x)),y:min(0.86,max(0.46,p.y)))
+    static func clamped(_ p:ReefPoint,for item:ReefHomeItem = .shellSeat)->ReefPoint {
+        guard p.x.isFinite,p.y.isFinite else{return item.homePosition}
+        if item == .heartChandelier {
+            return .init(x:min(0.84,max(0.16,p.x)),y:min(0.48,max(0.30,p.y)))
+        }
+        let bounds=ReefHomeGeometry.horizontalRange(for:item)
+        let x=min(bounds.upperBound,max(bounds.lowerBound,p.x))
+        let floor=ReefHomeGeometry.floorCenterRange(at:x,for:item)
+        return .init(x:x,y:min(floor.upperBound,max(floor.lowerBound,p.y)))
+    }
+    private static func validSavedPosition(_ p:ReefPoint,for item:ReefHomeItem)->Bool {
+        // Accept the historic ranges when decoding. Stricter floor constraints apply
+        // to all new moves and to presentation, without invalidating existing saves.
+        guard p.x.isFinite,p.y.isFinite else{return false}
+        switch item {
+        case .rug:return (0.25...0.75).contains(p.x) && (0.66...0.84).contains(p.y)
+        case .heartChandelier:return (0.16...0.84).contains(p.x) && (0.30...0.48).contains(p.y)
+        default:return (0.12...0.88).contains(p.x) && (0.46...0.86).contains(p.y)
+        }
     }
     func canPlace(_ item:ReefHomeItem,at p:ReefPoint)->Bool {
-        Self.validPosition(p) && placements.allSatisfy { key,value in
-            key == item.id || abs(value.position.x-p.x)>0.15 || abs(value.position.y-p.y)>0.13
-        }
+        Self.validPosition(p,for:item) && (item.isBuiltIn || placements.allSatisfy { key,_ in
+            guard key != item.id,let other=ReefHomeItem(rawValue:key),let displayed=placement(for:other) else{return true}
+            return Self.separated(p,displayed.position)
+        })
+    }
+    private static func separated(_ a:ReefPoint,_ b:ReefPoint)->Bool {
+        abs(a.x-b.x)>0.15 || abs(a.y-b.y)>0.13
     }
     func firstSpace(for item:ReefHomeItem)->ReefPoint? {
         if canPlace(item,at:item.homePosition) {return item.homePosition}
-        for y in [0.56,0.73,0.85] {for x in [0.18,0.38,0.60,0.82] {
-            let p=ReefPoint(x:x,y:y);if canPlace(item,at:p) {return p}
+        for y in [0.59,0.73,0.83] {for x in [0.18,0.38,0.60,0.82] {
+            let p=Self.clamped(.init(x:x,y:y),for:item);if canPlace(item,at:p) {return p}
         }}
         return nil
     }
     func valid(owned:Set<String>)->Bool {
-        placements.allSatisfy {key,value in
-            guard let item=ReefHomeItem(rawValue:key),owned.contains(key) else{return false}
-            return canPlace(item,at:value.position)
+        guard (hiddenDecorations ?? []).isSubset(of:Set(ReefHomeItem.builtInItems.map(\.id))),
+              (decorationPlacements ?? [:]).allSatisfy({key,value in
+                  guard let item=ReefHomeItem(rawValue:key),item.isBuiltIn else{return false}
+                  return Self.validSavedPosition(value.position,for:item)
+              }),placements.allSatisfy({key,value in
+                  guard let item=ReefHomeItem(rawValue:key),!item.isBuiltIn,owned.contains(key) else{return false}
+                  return Self.validSavedPosition(value.position,for:item)
+              }) else{return false}
+        let items=Array(placements.keys)
+        func separated(displayed:Bool)->Bool {
+            for (i,a) in items.enumerated() {for b in items.dropFirst(i+1) {
+                let pa=displayed ? placement(for:ReefHomeItem(rawValue:a)!)!.position:placements[a]!.position
+                let pb=displayed ? placement(for:ReefHomeItem(rawValue:b)!)!.position:placements[b]!.position
+                if !Self.separated(pa,pb) {return false}
+            }}
+            return true
         }
+        // Historic arrangements remain readable; new moves compare visible positions.
+        return separated(displayed:false) || separated(displayed:true)
     }
 }
-extension ReefHomeItem {
-    var homePosition:ReefPoint {
-        switch self {
-        case .shellSeat:.init(x:0.23,y:0.69)
-        case .pearlLantern:.init(x:0.53,y:0.59)
-        case .coralPlanter:.init(x:0.78,y:0.73)
+
+/// Geometry matches the 300-unit Affinity room, normalized for every screen and zoom.
+enum ReefHomeGeometry {
+    struct Footprint {
+        let offset:ReefPoint
+        let radius:ReefPoint
+    }
+    static func footprint(for item:ReefHomeItem)->Footprint {
+        // Include outline thickness and a small clearance around each floor contact.
+        switch item {
+        case .rug:return .init(offset:.init(x:0,y:0),radius:.init(x:60.0/300,y:24.0/300))
+        case .shellSeat:return .init(offset:.init(x:-0.001,y:0.076),radius:.init(x:0.073,y:0.024))
+        case .pearlLantern:return .init(offset:.init(x:-0.0035,y:0.09),radius:.init(x:0.038,y:0.020))
+        case .coralPlanter:return .init(offset:.init(x:0,y:0),radius:.init(x:0.046,y:0.018))
+        case .heartChandelier:return .init(offset:.init(x:0,y:0),radius:.init(x:0,y:0))
         }
     }
-    var useTitle:String {switch self {case .shellSeat:"Rest";case .pearlLantern:"Light";case .coralPlanter:"Play"}}
+    static func horizontalRange(for item:ReefHomeItem)->ClosedRange<Double> {
+        switch item {
+        case .rug:0.30...0.70
+        case .shellSeat:0.18...0.82
+        default:0.15...0.85
+        }
+    }
+    static func floorCenterRange(at x:Double,for item:ReefHomeItem)->ClosedRange<Double> {
+        let foot=footprint(for:item)
+        var lower=item == .rug ? 0.66:0.46,upper=item == .rug ? 0.84:0.86
+        // Test the entire contact ellipse, not the object's visual center.
+        // Half a source unit of clearance covers interpolation between samples.
+        for i in 0..<48 {
+            let angle=Double(i)*2*Double.pi/48
+            let dx=foot.offset.x+cos(angle)*foot.radius.x
+            let dy=foot.offset.y+sin(angle)*foot.radius.y
+            let floor=floorRange(at:x+dx)
+            lower=max(lower,floor.lowerBound-dy+0.5/300)
+            upper=min(upper,floor.upperBound-dy-0.5/300)
+        }
+        return lower...max(lower,upper)
+    }
+    static func floorRange(at normalizedX:Double)->ClosedRange<Double> {
+        let x=min(276,max(22,normalizedX*300))
+        let top:Double
+        if x<29 {top=253+(x-22)*(172-253)/7}
+        else if x>269 {top=172+(x-269)*(255-172)/7}
+        else {top=curveY(at:x,xs:(29,82,216,269),ys:(172,185,186,172))}
+        let bottom=curveY(at:x,xs:(22,70,225,276),ys:(253,284,283,255))
+        return (top/300)...(bottom/300)
+    }
+    static func ceilingY(at normalizedX:Double)->Double {
+        let x=min(252,max(48,normalizedX*300))
+        return (x<=119 ? curveY(at:x,xs:(23,18,68,119),ys:(91,44,29,39)):
+                    curveY(at:x,xs:(119,171,251,270),ys:(39,20,36,73)))/300
+    }
+    private static func curveY(at x:Double,xs:(Double,Double,Double,Double),ys:(Double,Double,Double,Double))->Double {
+        func cubic(_ values:(Double,Double,Double,Double),_ t:Double)->Double {
+            let u=1-t
+            return u*u*u*values.0+3*u*u*t*values.1+3*u*t*t*values.2+t*t*t*values.3
+        }
+        var low=0.0,high=1.0
+        for _ in 0..<32 {
+            let t=(low+high)/2
+            if cubic(xs,t)<x {low=t}else {high=t}
+        }
+        return cubic(ys,(low+high)/2)
+    }
 }

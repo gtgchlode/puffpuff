@@ -6,11 +6,22 @@ struct ReefExploredChart {
     let nodes: [FirstReef.Destination]
     let lanes: [FirstReef.Lane]
     let bounds: CGRect
+    let worldID: Int
 
-    init(progress: FirstReefProgress, position: ReefPoint) {
+    init(progress: FirstReefProgress, position: ReefPoint, includeHomeTarget: Bool = false) {
+        worldID = SecondReef.contains(progress.location ?? "start") ? 2:1
         let visited = progress.visited ?? ["start"]
-        nodes = FirstReef.destinations.filter { visited.contains($0.id) }
-        lanes = FirstReef.activeLanes(progress).filter { visited.contains($0.a) && visited.contains($0.b) }
+        let worldOneIDs=Set(FirstReef.destinations.map(\.id).filter{!SecondReef.contains($0)})
+        let worldIDs=worldID == 2 ? SecondReef.destinationIDs :
+            worldOneIDs.union(progress.completed ? ["w2-entry"]:[])
+        var reached=Set(visited).intersection(worldIDs)
+        if worldID == 1 && (progress.hasLocatedHome || includeHomeTarget) {reached.insert("home")}
+        if worldID == 2 {reached.insert("w2-entry")}
+        if worldID == 1 && progress.completed {reached.insert("w2-entry")}
+        nodes = FirstReef.destinations.filter { reached.contains($0.id) }
+        lanes = FirstReef.activeLanes(progress).filter {
+            worldIDs.contains($0.a) && worldIDs.contains($0.b) && reached.contains($0.a) && reached.contains($0.b)
+        }
         let points = nodes.map(\.point) + lanes.flatMap(\.points) + [position]
         let minX = points.map(\.x).min() ?? position.x
         let maxX = points.map(\.x).max() ?? position.x
@@ -34,11 +45,14 @@ struct ReefExploredMap: View {
     var position: ReefPoint? = nil
     var compact = false
     var selectedID: String? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        Canvas { context, size in
-            let position = position ?? progress.position
-            let chart = ReefExploredChart(progress: progress, position: position)
+        GeometryReader { geometry in
+            let mapPosition = position ?? progress.position
+            let chart = ReefExploredChart(progress: progress, position: mapPosition, includeHomeTarget: !compact)
+            ZStack {
+            Canvas { context, size in
             for lane in chart.lanes {
                 let lit = ReefLight.isLit(lane.a, in: progress) && ReefLight.isLit(lane.b, in: progress)
                 var path = Path()
@@ -61,8 +75,12 @@ struct ReefExploredMap: View {
                 }
                 context.fill(island, with: .color(lit ? ReefTheme.glass : Color(hex: 0x102F38)))
                 if compact {
-                    let color = node.kind == .treasure ? ReefTheme.gold : node.kind == .food ? ReefTheme.coral : ReefTheme.cyan
-                    context.fill(circle(point, radius), with: .color(lit ? color : Color(hex: 0x4B6C73)))
+                    if node.id == "w2-entry" {
+                        worldSignMarker(in:context,at:point,worldID:chart.worldID,compact:true)
+                    } else {
+                        let color = node.kind == .treasure ? ReefTheme.gold : node.kind == .food ? ReefTheme.coral : ReefTheme.cyan
+                        context.fill(circle(point, radius), with: .color(lit ? color : Color(hex: 0x4B6C73)))
+                    }
                 } else {
                     var symbol = context; symbol.opacity = lit ? 1 : 0.38
                     landmark(node, at: point, in: symbol)
@@ -71,19 +89,38 @@ struct ReefExploredMap: View {
                     }
                 }
             }
-            let here = chart.point(position, in: size)
+            for node in chart.nodes where ReefCove.school(in: node.id)?.isDiscovered(in: progress) == true {
+                let point = chart.point(node.point, in: size)
+                let badge = CGPoint(x: point.x + (compact ? 8 : 19), y: point.y + (compact ? 7 : 17))
+                context.fill(circle(badge, compact ? 5 : 11), with: .color(ReefTheme.sand))
+                context.draw(Text(Image(systemName: "book.closed.fill"))
+                    .font(.system(size: compact ? 6 : 12, weight: .bold)).foregroundColor(ReefTheme.ink), at: badge)
+            }
+            let here = chart.point(mapPosition, in: size)
             let fishSize=compact ? 26.0:58.0
             context.fill(circle(here,compact ? 12:27),with:.radialGradient(Gradient(colors:[ReefTheme.honey.opacity(0.7),.clear]),center:here,startRadius:0,endRadius:compact ? 14:30))
             var fish=context;fish.translateBy(x:here.x-fishSize*173/320,y:here.y-fishSize*144/320)
             PipRenderer.drawPose(in:fish,size:.init(width:fishSize,height:fishSize*270/320),time:0,inflation:0,joy:1)
-            for node in chart.nodes where ReefCove.isComplete(node.id,in:progress) {
-                let p=chart.point(node.point,in:size)
-                let here=node.id == progress.location
-                ReefClearArt.checkbox(in:context,at:.init(x:p.x+(compact ? (here ? 12:5):20),
-                                                         y:p.y-(compact ? (here ? 10:5):19)),
-                                      size:compact ? 10:20)
+            if !compact {
+                for node in chart.nodes where ReefCove.isComplete(node.id,in:progress) {
+                    let p=chart.point(node.point,in:size)
+                    ReefClearArt.checkbox(in:context,at:.init(x:p.x+20,y:p.y-19),size:20)
+                }
             }
-        }.accessibilityHidden(true)
+            }
+            if !compact,progress.hasFoundBailey,
+               let bailey=chart.nodes.first(where:{$0.id == SecondReef.baileyHollowID}) {
+                TimelineView(.animation(minimumInterval:1.0/20,paused:reduceMotion)) { clock in
+                    ReefFriendSprite(character:.bailey,width:38,
+                                     time:clock.date.timeIntervalSinceReferenceDate
+                                        .truncatingRemainder(dividingBy:48)*1000,
+                                     moving:!reduceMotion,seed:0)
+                        .position(chart.point(bailey.point,in:geometry.size))
+                }
+            }
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private func circle(_ point: CGPoint, _ radius: Double) -> Path {
@@ -108,10 +145,47 @@ struct ReefExploredMap: View {
                 TrailArt.draw(asset, in: c, at: point, size: 44)
             }
         case .home:
-            ReefRestorationArt.homeMarker(in:c,at:point,size:30,restored:progress.hasRestoredHome)
+            if progress.hasLocatedHome {
+                CoralHomeArt.draw(in:c,at:.init(x:point.x,y:point.y+7),scale:0.15,open:true)
+            } else {
+                ReefRestorationArt.homeMarker(in:c,at:point,size:30,located:false,restored:false)
+            }
         case .path:
-            c.fill(circle(point, 4), with: .color(ReefTheme.cyan))
+            if node.id == "w2-entry" {
+                worldSignMarker(in:c,at:point,worldID:chartWorldID,compact:false)
+            } else if node.id == SecondReef.baileyHollowID {
+                if !progress.hasFoundBailey {
+                    c.draw(Text(Image(systemName:"fish.fill"))
+                        .font(.system(size:compact ? 10:24,weight:.semibold))
+                        .foregroundColor(ReefTheme.coral),at:point)
+                }
+                if progress.hasFoundBailey {
+                    c.draw(Text(Image(systemName:"checkmark.circle.fill"))
+                        .font(.system(size:compact ? 8:17,weight:.bold))
+                        .foregroundColor(ReefTheme.gold),at:.init(x:point.x+12,y:point.y-12))
+                } else if !compact {
+                    c.draw(Text("?").font(.custom("ChalkboardSE-Bold",size:17))
+                        .foregroundColor(ReefTheme.gold),at:.init(x:point.x+13,y:point.y-13))
+                }
+            } else {
+                c.fill(circle(point, 4), with: .color(ReefTheme.cyan))
+            }
         }
+    }
+
+    private var chartWorldID:Int {SecondReef.contains(progress.location ?? "start") ? 2:1}
+
+    private func worldSignMarker(in c:GraphicsContext,at point:CGPoint,worldID:Int,compact:Bool) {
+        let label=worldID == 1 ? "HIDDEN REEF":"FADED GARDEN"
+        let frame=compact
+            ? CGRect(x:point.x-10,y:point.y-9,width:20,height:15)
+            : CGRect(x:point.x-42,y:point.y-31,width:84,height:60)
+        let image=c.resolve(Image(compact ? "WorldSwitchSign":"WorldSwitchSignRoomy"))
+        c.draw(image,in:frame)
+        let labelY=frame.minY+frame.height*(compact ? 0.375:0.384)
+        c.draw(Text(compact ? (worldID == 1 ? "2":"1"):label)
+            .font(.system(size:compact ? 6:8,weight:.heavy,design:.rounded))
+            .foregroundColor(Color(hex:0x3D2B1D)),at:.init(x:point.x,y:labelY))
     }
 }
 
@@ -173,12 +247,32 @@ private struct FoldedReefMapPaper: View {
 
 struct ReefExploredMapSheet: View {
     let progress: FirstReefProgress
+    var onEnterHouse:()->Void = {}
+    var onUseWorld:(Int)->Void = {_ in}
+    var onEnterSchool: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
     @Environment(\.oceanTime) private var time
     @State private var selection: String?
 
-    private var selected: String { selection ?? progress.location ?? "start" }
+    private var selected: String {
+        if let selection {return selection}
+        guard let location=progress.location else{return progress.hasLocatedHome ? "home":"start"}
+        return SecondReef.contains(location) || !progress.hasLocatedHome ? location:"home"
+    }
+    private var currentWorldID:Int {SecondReef.contains(progress.location ?? "start") ? 2:1}
+    private func worldDestination(_ id:Int)->String? {
+        return switch id {case 1:"home";case 2:"w2-entry";default:nil}
+    }
+    private func canTravel(to id:Int)->Bool {
+        guard let destination=worldDestination(id) else{return false}
+        return ReefWorldPlan.worlds.contains(where:{$0.id==id && $0.built})
+            && FirstReef.route(to:destination,state:progress) != nil
+    }
+    private var mapTitle:String {ReefWorldPlan.worlds.first(where:{$0.id==currentWorldID})?.title ?? "Sunbeam Bay"}
     private var detail: String {
+        if selected == "w2-entry" {
+            return currentWorldID == 1 ? "Sign to The Hidden Reef" : "Sign to The Faded Garden"
+        }
         let node = FirstReef.node(selected)
         if ReefCove.isComplete(selected,in:progress) {
             return selected == progress.location ? "You are here · All clear":"All clear"
@@ -191,8 +285,10 @@ struct ReefExploredMapSheet: View {
         case .food: return progress.food.contains(selected) ? "Garden glowing" : "Faded garden"
         case .treasure: return progress.treasures.contains(selected) ? "Collected · \(node.treasureReward)" : "\(node.actionLabel) · \(node.glowCost) Lumes"
         case .clearance: return node.clearanceResult
-        case .home: return progress.hasRestoredHome ? "Home restored" : "Find your home"
-        case .path: return ReefLight.isLit(selected, in: progress) ? "Corals glowing" : "Still in shadow"
+        case .home: return progress.hasRestoredHome ? "PuffPuff’s home · Restored" : progress.hasLocatedHome ? "PuffPuff’s house" : "Find your home"
+        case .path:
+            if selected == SecondReef.baileyHollowID {return progress.hasFoundBailey ? "Bailey found" : "Search for Bailey"}
+            return ReefLight.isLit(selected, in: progress) ? "Corals glowing" : "Still in shadow"
         }
     }
 
@@ -201,31 +297,83 @@ struct ReefExploredMapSheet: View {
             OceanBackdrop(time: time).ignoresSafeArea().accessibilityHidden(true)
             VStack(spacing: 8) {
                 HStack {
-                    Text("Sunbeam Bay").reefFont(size: 24, weight: .semibold, display: true)
+                    Text(mapTitle).reefFont(size: 24, weight: .semibold, display: true)
                     Spacer()
                     Button { dismiss() } label: { Image(systemName: "xmark").frame(width: 44, height: 44) }
                         .buttonStyle(ReefButtonStyle(kind: .orb)).accessibilityLabel("Close reef map")
                 }.padding(.horizontal, 22).padding(.top, 14)
+                VStack(alignment:.leading,spacing:6) {
+                    Text("WORLD ROUTES").reefFont(size:11,weight:.bold).foregroundStyle(ReefTheme.muted)
+                        .padding(.horizontal,4)
+                    LazyVGrid(columns:[GridItem(.flexible(),spacing:8),GridItem(.flexible(),spacing:8)],spacing:8) {
+                        ForEach(ReefWorldPlan.worlds) { world in
+                            let current=world.id==currentWorldID
+                            let travelable=canTravel(to:world.id)
+                            Button { if travelable && !current {onUseWorld(world.id)} } label: {
+                                HStack(spacing:8) {
+                                    Image(systemName:world.id == 1 ? "house.fill" : current ? "mappin.and.ellipse" : travelable ? "arrowshape.turn.up.right.fill":"lock.fill")
+                                        .font(.system(size:14,weight:.bold)).frame(width:25,height:25)
+                                        .background(Circle().fill(current ? ReefTheme.gold.opacity(0.35):travelable ? ReefTheme.cyan.opacity(0.26):ReefTheme.ink.opacity(0.08)))
+                                    VStack(alignment:.leading,spacing:1) {
+                                        Text("World \(world.id)").reefFont(size:11,weight:.bold)
+                                        Text(world.title).reefFont(size:12,weight:.semibold).lineLimit(1).minimumScaleFactor(0.78)
+                                    }
+                                    Spacer(minLength:2)
+                                    Text(current ? "HERE" : travelable ? "GO":"SEALED")
+                                        .reefFont(size:9,weight:.bold).foregroundStyle(current ? ReefTheme.gold:travelable ? ReefTheme.cyan:ReefTheme.muted)
+                                }.padding(.horizontal,9).frame(maxWidth:.infinity,minHeight:46)
+                                    .background(MembraneShape().fill(current ? ReefTheme.gold.opacity(0.15):ReefTheme.glass.opacity(0.78)))
+                                    .overlay(MembraneShape().stroke(current ? ReefTheme.gold.opacity(0.7):ReefTheme.glint.opacity(0.35),lineWidth:1))
+                            }
+                            .buttonStyle(ReefButtonStyle(kind:.navigation))
+                            .disabled(!travelable || current)
+                            .accessibilityLabel("World \(world.id), \(world.title)")
+                            .accessibilityValue(current ? "Current world" : travelable ? "Route available":"Route sealed")
+                        }
+                    }
+                }.padding(.horizontal,22)
+                if let school = ReefCove.school(forWorld: currentWorldID),
+                   school.isDiscovered(in: progress) {
+                    Button(action: onEnterSchool) {
+                        Label(school.title, systemImage: "book.closed.fill")
+                            .reefFont(size: 16, weight: .semibold).frame(maxWidth: .infinity, minHeight: 36)
+                    }.buttonStyle(ReefButtonStyle(kind: .quiet)).padding(.horizontal, 22)
+                        .accessibilityHint("Visit the school for free Glow strategy lessons.")
+                }
                 GeometryReader { geometry in
                     let size = geometry.size
-                    let chart = ReefExploredChart(progress: progress, position: progress.position)
+                    let chart = ReefExploredChart(progress: progress, position: progress.position, includeHomeTarget: true)
                     ZStack {
                         ReefExploredMap(progress: progress, selectedID: selected)
                         ForEach(chart.nodes) { node in
-                            Button { selection = node.id } label: { Color.clear.frame(width: 44, height: 44).contentShape(Circle()) }
+                            Button { selection = node.id } label: {
+                                Color.clear.frame(width:node.id == "w2-entry" ? 84:44,
+                                                  height:node.id == "w2-entry" ? 56:44).contentShape(Circle())
+                            }
                                 .buttonStyle(ReefButtonStyle(kind: .navigation))
                                 .position(chart.point(node.point, in: size))
-                                .accessibilityLabel(ReefQuestView.areaName(node.id))
+                                .accessibilityLabel(ReefQuestView.areaName(node.id) + (ReefCove.school(in: node.id).map { $0.isDiscovered(in: progress) ? ", " + $0.title : "" } ?? ""))
                                 .accessibilityValue([node.id == progress.location ? "You are here":"Explored",
                                                      ReefCove.isComplete(node.id,in:progress) ? "All clear":nil].compactMap{$0}.joined(separator:", "))
                                 .accessibilityAddTraits(node.id == selected ? [.isSelected] : [])
                         }
                     }
                 }.padding(.horizontal, 24)
-                VStack(spacing: 3) {
-                    Text(ReefQuestView.areaName(selected)).reefFont(size: 19, weight: .semibold)
-                    Text(detail).reefFont(size: 12).foregroundStyle(ReefTheme.muted)
-                }.frame(minHeight: 52).padding(.bottom, 12)
+                VStack(spacing: 8) {
+                    VStack(spacing: 3) {
+                        Text(selected == "w2-entry" ? "World sign" : ReefQuestView.areaName(selected)).reefFont(size: 19, weight: .semibold)
+                        Text(detail).reefFont(size: 12).foregroundStyle(ReefTheme.muted)
+                    }.frame(minHeight: 44)
+                    if selected == "home" && progress.hasLocatedHome {
+                        Button(action:onEnterHouse) {
+                            Label("Go inside",systemImage:"house.fill")
+                                .frame(maxWidth:.infinity).frame(minHeight:48)
+                        }
+                        .buttonStyle(ReefButtonStyle(filled:true,kind:.action))
+                        .padding(.horizontal,24)
+                        .accessibilityHint("Enter PuffPuff’s house.")
+                    }
+                }.padding(.bottom, 12)
             }.frame(maxWidth: 480)
         }.foregroundStyle(ReefTheme.ink)
         #if os(macOS)

@@ -23,7 +23,7 @@ extension ReefDiscovery {
         case .snack:"Relight three coral gardens and your home to restore The Faded Garden."
         case .hint:"Reveal one useful coral to tap in Glow. Uses one hint, with no tap cost."
         case .futureTeller:"Glimpse one possible board just before the winning tap. Work toward that arrangement, then tap the marked coral. Reopen your glimpse freely this attempt."
-        case .life:"Lose one if a Glow attempt fails or you restart. One refills every five minutes, up to five. Winning costs nothing."
+        case .life:"Lose one if a Glow attempt fails or you restart. One refills every ten minutes, up to five. Winning costs nothing."
         case .lighter:"Light one coral and keep it glowing for that Glow attempt. Uses no taps."
         case .instantBoost:"Starts immediately: fifteen minutes of unlimited Glow lives, with your lives refilled."
         case .storedBoost:"Keep this gold boost until you need it. Activate it for fifteen minutes of unlimited Glow lives and a refill."

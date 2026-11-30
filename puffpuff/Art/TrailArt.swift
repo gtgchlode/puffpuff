@@ -50,7 +50,7 @@ enum TrailArt {
             if let stroke=p.stroke {layer.stroke(p.path,with:.color(Color(hex:stroke)),style:.init(lineWidth:p.width,lineCap:.round,lineJoin:.round))}
         }
     }
-    // Rig the official Affinity layers at their real attachments, like PipRenderer.
+    // Rig the editable Affinity paths at their real attachments, following PipRenderer.
     // Keep this wrapper above layers: the importer retains it on future art updates.
     private struct EnemyRig {
         let parts:[Layer]
@@ -76,10 +76,10 @@ enum TrailArt {
         }
     }
     private static let enemyRigs=(0..<3).map{EnemyRig(index:$0)}
-    private static let enemyBlink:[ReefMotion.Key]=[
-        .init(0,0),.init(2830,0),.init(2950,1),.init(2990,1),
-        .init(3180,0,arriving:true),.init(6780,0),.init(6900,1),
-        .init(6940,1),.init(7130,0,arriving:true),.init(8000,0)
+    private static let enemyBlink=PipChoreography.blink
+    private static let enemyLook:[ReefMotion.Key]=[
+        .init(0,1),.init(1900,1),.init(2700,-1),.init(3900,-1),
+        .init(4700,1),.init(8000,1)
     ]
     static func drawEnemy(in context:GraphicsContext,at point:CGPoint,size:Double,index:Int=0,
                           time:Double=0,moving:Bool=true,facing:Double=1,effort:Double=0) {
@@ -94,80 +94,52 @@ enum TrailArt {
         let tailAngle=(7+effort*4)*wave(1600,110)
         let finAngle=9*wave(1200,190)+2*wave(4000)
         let breath=1+0.008*wave(4000)
-        let lid=moving ? ReefMotion.track((time+Double(index)*1210).truncatingRemainder(dividingBy:8000),enemyBlink):0
+        let localTime=(time+Double(index)*1210).truncatingRemainder(dividingBy:PipChoreography.period)
+        let lid=moving ? ReefMotion.track(localTime,enemyBlink):0
+        let gaze=moving ? (ReefMotion.track(localTime,enemyLook)-ReefMotion.track(0,enemyLook))*0.6:0
         var fish=context;fish.translateBy(x:point.x,y:point.y)
         fish.rotate(by:.degrees(1.4*wave(4000)))
         fish.scaleBy(x:size/rig.bounds.width*facing/pow(breath,0.6),y:size/rig.bounds.width*breath)
+        fish.translateBy(x:0,y:1.1*wave(4000,260))
         fish.translateBy(x:-rig.bounds.midX,y:-rig.bounds.midY)
         func pivot(_ c:inout GraphicsContext,_ anchor:CGPoint,_ degrees:Double) {
             c.translateBy(x:anchor.x,y:anchor.y);c.rotate(by:.degrees(degrees));c.translateBy(x:-anchor.x,y:-anchor.y)
         }
         for part in rig.parts {
-            if part.name.hasSuffix("-cheeky-brow") { continue }
             var c=fish
             if part.name.hasSuffix("-tail") || part.name.hasSuffix("-tail-lines") {pivot(&c,rig.tail,tailAngle)}
             if part.name.hasSuffix("-side-fin") {pivot(&c,rig.fin,finAngle)}
             if part.name.hasSuffix("-dorsal-fin") {pivot(&c,rig.dorsal,2.5*wave(4000,140))}
             if part.name.contains("-eye-") {
                 c.translateBy(x:rig.eye.x,y:rig.eye.y);c.scaleBy(x:1,y:1-lid*0.94);c.translateBy(x:-rig.eye.x,y:-rig.eye.y)
-                if !part.name.hasSuffix("-eye-white") {c.translateBy(x:-0.6*wave(8000),y:0)}
+                if !part.name.hasSuffix("-eye-white") {c.translateBy(x:gaze,y:0)}
             }
             if part.name.hasSuffix("-gill") {c.translateBy(x:0.25*wave(4000),y:0)}
             c.concatenate(part.transform)
             if let f=part.fill {c.fill(part.path,with:.color(Color(hex:f)))}
             if let stroke=part.stroke {c.stroke(part.path,with:.color(Color(hex:stroke)),style:.init(lineWidth:part.width,lineCap:.round,lineJoin:.round))}
         }
-        // A heavy, downturned brow and small hooked beak turn the fish into
-        // patient scavengers without replacing the user's editable base art.
-        var scavenger=fish
-        let span=rig.bounds.width
-        var brow=Path()
-        brow.move(to:.init(x:rig.eye.x-span*0.075,y:rig.eye.y-span*0.085))
-        brow.addCurve(to:.init(x:rig.eye.x+span*0.075,y:rig.eye.y-span*0.055),
-                      control1:.init(x:rig.eye.x-span*0.015,y:rig.eye.y-span*0.10),
-                      control2:.init(x:rig.eye.x+span*0.035,y:rig.eye.y-span*0.035))
-        scavenger.stroke(brow,with:.color(Color(hex:0x365D57)),style:.init(lineWidth:3.2,lineCap:.round,lineJoin:.round))
-        var beak=Path()
-        let base=CGPoint(x:rig.eye.x+span*0.105,y:rig.eye.y+span*0.105)
-        beak.move(to:base)
-        beak.addCurve(to:.init(x:rig.eye.x+span*0.205,y:rig.eye.y+span*0.135),
-                      control1:.init(x:rig.eye.x+span*0.15,y:rig.eye.y+span*0.09),
-                      control2:.init(x:rig.eye.x+span*0.205,y:rig.eye.y+span*0.085))
-        beak.addCurve(to:.init(x:rig.eye.x+span*0.165,y:rig.eye.y+span*0.235),
-                      control1:.init(x:rig.eye.x+span*0.215,y:rig.eye.y+span*0.205),
-                      control2:.init(x:rig.eye.x+span*0.18,y:rig.eye.y+span*0.255))
-        beak.addCurve(to:.init(x:rig.eye.x+span*0.135,y:rig.eye.y+span*0.19),
-                      control1:.init(x:rig.eye.x+span*0.15,y:rig.eye.y+span*0.225),
-                      control2:.init(x:rig.eye.x+span*0.125,y:rig.eye.y+span*0.205))
-        beak.closeSubpath()
-        scavenger.fill(beak,with:.color(Color(hex:0xD6A264)))
-        scavenger.stroke(beak,with:.color(Color(hex:0x426F67)),style:.init(lineWidth:1.8,lineCap:.round,lineJoin:.round))
+
     }
-    /// Small, separate swimming arcs; fish keep their silhouette instead of
-    /// flattening to zero width on a circular orbit. The fins do the swimming.
+    /// A loose school holds its place over the kelp while each fish paddles in place.
+    /// A scare sends the group outward in one short, readable dart.
     static func drawPatrol(in context:GraphicsContext,at point:CGPoint,size:Double,time:Double,moving:Bool,flee:Double=0,direction:Double=1) {
-        // A loose, slow orbit reads as scavengers circling a find. They scatter
-        // along the player's direction when startled, then regroup on replay.
-        let orbitDirection=direction < 0 ? -1.0:1.0
-        for i in 0..<3 {
-            let phase = Double(i) * 2.0 * Double.pi / 3.0
-            let angle = phase + (moving ? time / 24000.0 * 2.0 * Double.pi * orbitDirection : 0)
-            let radiusX=0.27,radiusY=0.20
-            let dx=cos(angle)*radiusX
-            let dy=sin(angle)*radiusY
-            let p=CGPoint(x:point.x+(dx+direction*flee*3)*size,
-                          y:point.y+(dy-flee*0.8)*size)
+        let layout:[(x:Double,y:Double,scale:Double)]=[
+            (-0.21,0.025,0.52),(0.015,-0.155,0.46),(0.205,0.105,0.48)
+        ]
+        for (i,fishPose) in layout.enumerated() {
+            let phase=Double(i)*0.37
+            // Tiny independent current drifts add life without orbiting the kelp.
+            let driftX=moving ? (ReefMotion.wave(time,period:12000,phase:phase)-ReefMotion.wave(0,period:12000,phase:phase))*2.0:0
+            let driftY=moving ? (ReefMotion.wave(time,period:8000,phase:phase+0.29)-ReefMotion.wave(0,period:8000,phase:phase+0.29))*0.9:0
+            let scatter=direction*flee*(0.55+Double(i)*0.2)*size
+            let p=CGPoint(x:point.x+fishPose.x*size+driftX+scatter,
+                          y:point.y+fishPose.y*size+driftY+Double(i-1)*flee*size*0.16)
             var fish=context;fish.opacity *= 1-flee
-            fish.addFilter(.saturation(1.2));fish.addFilter(.brightness(0.035))
-            fish.translateBy(x:p.x,y:p.y)
-            let tangentX = -sin(angle)*orbitDirection*radiusX
-            let tangentY = cos(angle)*orbitDirection*radiusY
-            let orbitHeading=atan2(tangentY,tangentX)*180.0/Double.pi
-            fish.rotate(by:.degrees(orbitHeading+direction*flee*18))
-            drawEnemy(in:fish,at:.zero,size:size*0.54,index:i,time:time,moving:moving,facing:1,effort:flee)
+            drawEnemy(in:fish,at:p,size:size*fishPose.scale,index:i,time:time,moving:moving,
+                      facing:direction,effort:flee)
         }
     }
-
 
     private static let layers: [Asset:[Layer]] = [
         .kelpForest: [
@@ -298,83 +270,107 @@ enum TrailArt {
         ],
         .enemySchool: [
             // fish-0-tail
-            Layer(name:"fish-0-tail",path:Path { p in p.move(to:CGPoint(x:102.8,y:79.6)); p.addCurve(to:CGPoint(x:71.6,y:65.2),control1:CGPoint(x:88.4,y:65.2),control2:CGPoint(x:75.6,y:59.6)); p.addCurve(to:CGPoint(x:70.8,y:101.2),control1:CGPoint(x:78,y:78),control2:CGPoint(x:78,y:90)); p.addCurve(to:CGPoint(x:104.4,y:89.2),control1:CGPoint(x:81.2,y:106.8),control2:CGPoint(x:94,y:95.6)); p.addLine(to:CGPoint(x:102.8,y:79.6)); p.closeSubpath() },fill:0xE7A294,stroke:0x42776E,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-dorsal-fin
-            Layer(name:"fish-0-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:126.8,y:58.8)); p.addCurve(to:CGPoint(x:159.6,y:56.4),control1:CGPoint(x:140.4,y:42.8),control2:CGPoint(x:153.2,y:41.2)); p.addLine(to:CGPoint(x:177.2,y:62.8)); p.addLine(to:CGPoint(x:126.8,y:58.8)); p.closeSubpath() },fill:0xB9D8BA,stroke:0x42776E,width:1.6,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-body
-            Layer(name:"fish-0-body",path:Path { p in p.move(to:CGPoint(x:94,y:83.6)); p.addCurve(to:CGPoint(x:197.2,y:67.6),control1:CGPoint(x:114.8,y:56.4),control2:CGPoint(x:166,y:46)); p.addCurve(to:CGPoint(x:199.6,y:102),control1:CGPoint(x:217.2,y:76.4),control2:CGPoint(x:214.8,y:93.2)); p.addCurve(to:CGPoint(x:94,y:83.6),control1:CGPoint(x:159.6,y:122.8),control2:CGPoint(x:114.8,y:106.8)); p.closeSubpath() },fill:0x79AA9E,stroke:0x42776E,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-belly
-            Layer(name:"fish-0-belly",path:Path { p in p.move(to:CGPoint(x:106,y:87.6)); p.addCurve(to:CGPoint(x:206.8,y:82.8),control1:CGPoint(x:140.4,y:94.8),control2:CGPoint(x:179.6,y:96.4)); p.addCurve(to:CGPoint(x:149.2,y:106),control1:CGPoint(x:214.8,y:100.4),control2:CGPoint(x:175.6,y:110.8)); p.addCurve(to:CGPoint(x:106,y:87.6),control1:CGPoint(x:129.2,y:105.2),control2:CGPoint(x:115.6,y:96.4)); p.closeSubpath() },fill:0xC7DCC0,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-back-light
-            Layer(name:"fish-0-back-light",path:Path { p in p.move(to:CGPoint(x:116.4,y:74.8)); p.addCurve(to:CGPoint(x:178.8,y:64.4),control1:CGPoint(x:138.8,y:60.4),control2:CGPoint(x:161.2,y:58.8)) },fill:nil,stroke:0xDBE7C2,width:3.2,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-side-fin
-            Layer(name:"fish-0-side-fin",path:Path { p in p.move(to:CGPoint(x:149.2,y:85.2)); p.addCurve(to:CGPoint(x:133.2,y:100.4),control1:CGPoint(x:139.6,y:82.8),control2:CGPoint(x:131.6,y:90)); p.addCurve(to:CGPoint(x:149.2,y:85.2),control1:CGPoint(x:143.6,y:98),control2:CGPoint(x:151.6,y:93.2)); p.closeSubpath() },fill:0xEABB75,stroke:0x42776E,width:1.44,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-gill
-            Layer(name:"fish-0-gill",path:Path { p in p.move(to:CGPoint(x:169.2,y:78.8)); p.addCurve(to:CGPoint(x:171.6,y:92.4),control1:CGPoint(x:163.6,y:85.2),control2:CGPoint(x:166.8,y:90.8)) },fill:nil,stroke:0x42776E,width:1.6,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-eye-white
-            Layer(name:"fish-0-eye-white",path:Path { p in p.move(to:CGPoint(x:197.2,y:76.4)); p.addCurve(to:CGPoint(x:188.4,y:86),control1:CGPoint(x:197.2,y:81.702),control2:CGPoint(x:193.26,y:86)); p.addCurve(to:CGPoint(x:179.6,y:76.4),control1:CGPoint(x:183.54,y:86),control2:CGPoint(x:179.6,y:81.702)); p.addCurve(to:CGPoint(x:188.4,y:66.8),control1:CGPoint(x:179.6,y:71.098),control2:CGPoint(x:183.54,y:66.8)); p.addCurve(to:CGPoint(x:197.2,y:76.4),control1:CGPoint(x:193.26,y:66.8),control2:CGPoint(x:197.2,y:71.098)); p.closeSubpath() },fill:0xFFF7D8,stroke:0x42776E,width:1.6,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-eye-pupil
-            Layer(name:"fish-0-eye-pupil",path:Path { p in p.move(to:CGPoint(x:195.2,y:78.8)); p.addCurve(to:CGPoint(x:191.6,y:83.6),control1:CGPoint(x:195.2,y:81.451),control2:CGPoint(x:193.588,y:83.6)); p.addCurve(to:CGPoint(x:188,y:78.8),control1:CGPoint(x:189.612,y:83.6),control2:CGPoint(x:188,y:81.451)); p.addCurve(to:CGPoint(x:191.6,y:74),control1:CGPoint(x:188,y:76.149),control2:CGPoint(x:189.612,y:74)); p.addCurve(to:CGPoint(x:195.2,y:78.8),control1:CGPoint(x:193.588,y:74),control2:CGPoint(x:195.2,y:76.149)); p.closeSubpath() },fill:0x28524F,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-eye-shine
-            Layer(name:"fish-0-eye-shine",path:Path { p in p.move(to:CGPoint(x:193.76,y:75.6)); p.addCurve(to:CGPoint(x:192.4,y:77.2),control1:CGPoint(x:193.76,y:76.484),control2:CGPoint(x:193.151,y:77.2)); p.addCurve(to:CGPoint(x:191.04,y:75.6),control1:CGPoint(x:191.649,y:77.2),control2:CGPoint(x:191.04,y:76.484)); p.addCurve(to:CGPoint(x:192.4,y:74),control1:CGPoint(x:191.04,y:74.716),control2:CGPoint(x:191.649,y:74)); p.addCurve(to:CGPoint(x:193.76,y:75.6),control1:CGPoint(x:193.151,y:74),control2:CGPoint(x:193.76,y:74.716)); p.closeSubpath() },fill:0xFFFFFF,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-0-cheeky-brow
-            Layer(name:"fish-0-cheeky-brow",path:Path { p in p.move(to:CGPoint(x:178,y:66)); p.addLine(to:CGPoint(x:195.6,y:71.6)) },fill:nil,stroke:0x42776E,width:2.56,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:1.6,ty:-2)),
-            // fish-0-mouth
-            Layer(name:"fish-0-mouth",path:Path { p in p.move(to:CGPoint(x:203.6,y:88.4)); p.addCurve(to:CGPoint(x:214,y:89.2),control1:CGPoint(x:207.6,y:86),control2:CGPoint(x:211.6,y:87.6)) },fill:nil,stroke:0x42776E,width:1.6,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:-11.6,ty:2)),
+            Layer(name:"fish-0-tail",path:Path { p in p.move(to:CGPoint(x:39,y:53)); p.addCurve(to:CGPoint(x:5,y:36),control1:CGPoint(x:26,y:45),control2:CGPoint(x:14,y:34)); p.addCurve(to:CGPoint(x:18,y:51),control1:CGPoint(x:8,y:44),control2:CGPoint(x:14,y:49)); p.addCurve(to:CGPoint(x:3,y:64),control1:CGPoint(x:10,y:53),control2:CGPoint(x:4,y:58)); p.addCurve(to:CGPoint(x:41,y:57),control1:CGPoint(x:16,y:64),control2:CGPoint(x:29,y:58)); p.closeSubpath() },fill:0xA27C70,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
             // fish-0-tail-lines
-            Layer(name:"fish-0-tail-lines",path:Path { p in p.move(to:CGPoint(x:80.4,y:69.2)); p.addLine(to:CGPoint(x:98,y:80.4)); p.move(to:CGPoint(x:79.6,y:92.4)); p.addLine(to:CGPoint(x:97.2,y:86)) },fill:nil,stroke:0xFFE8B8,width:1.28,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
+            Layer(name:"fish-0-tail-lines",path:Path { p in p.move(to:CGPoint(x:10,y:40)); p.addCurve(to:CGPoint(x:39,y:53),control1:CGPoint(x:21,y:46),control2:CGPoint(x:28,y:50)); p.move(to:CGPoint(x:9,y:60)); p.addCurve(to:CGPoint(x:39,y:54),control1:CGPoint(x:20,y:59),control2:CGPoint(x:29,y:56)) },fill:nil,stroke:0xD0B99B,width:1.3,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-dorsal-fin
+            Layer(name:"fish-0-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:48,y:52)); p.addCurve(to:CGPoint(x:68,y:27),control1:CGPoint(x:55,y:45),control2:CGPoint(x:61,y:34)); p.addCurve(to:CGPoint(x:77,y:40),control1:CGPoint(x:73,y:29),control2:CGPoint(x:75,y:35)); p.addCurve(to:CGPoint(x:94,y:19),control1:CGPoint(x:82,y:32),control2:CGPoint(x:87,y:23)); p.addCurve(to:CGPoint(x:102,y:35),control1:CGPoint(x:99,y:22),control2:CGPoint(x:101,y:29)); p.addCurve(to:CGPoint(x:122,y:20),control1:CGPoint(x:108,y:28),control2:CGPoint(x:115,y:20)); p.addCurve(to:CGPoint(x:128,y:37),control1:CGPoint(x:127,y:24),control2:CGPoint(x:127,y:31)); p.addCurve(to:CGPoint(x:149,y:33),control1:CGPoint(x:135,y:32),control2:CGPoint(x:142,y:30)); p.addLine(to:CGPoint(x:142,y:45)); p.closeSubpath() },fill:0x4E625B,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-body
+            Layer(name:"fish-0-body",path:Path { p in p.move(to:CGPoint(x:33,y:57)); p.addCurve(to:CGPoint(x:83,y:27),control1:CGPoint(x:43,y:40),control2:CGPoint(x:61,y:30)); p.addCurve(to:CGPoint(x:155,y:33),control1:CGPoint(x:108,y:19),control2:CGPoint(x:138,y:23)); p.addCurve(to:CGPoint(x:190,y:42),control1:CGPoint(x:168,y:32),control2:CGPoint(x:181,y:36)); p.addCurve(to:CGPoint(x:191,y:57),control1:CGPoint(x:198,y:46),control2:CGPoint(x:197,y:52)); p.addCurve(to:CGPoint(x:163,y:66),control1:CGPoint(x:183,y:62),control2:CGPoint(x:171,y:61)); p.addCurve(to:CGPoint(x:81,y:71),control1:CGPoint(x:142,y:78),control2:CGPoint(x:108,y:78)); p.addCurve(to:CGPoint(x:33,y:57),control1:CGPoint(x:60,y:68),control2:CGPoint(x:43,y:63)); p.closeSubpath() },fill:0x637B73,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-belly
+            Layer(name:"fish-0-belly",path:Path { p in p.move(to:CGPoint(x:54,y:59)); p.addCurve(to:CGPoint(x:163,y:57),control1:CGPoint(x:83,y:68),control2:CGPoint(x:126,y:69)); p.addCurve(to:CGPoint(x:111,y:73),control1:CGPoint(x:158,y:68),control2:CGPoint(x:136,y:74)); p.addCurve(to:CGPoint(x:54,y:59),control1:CGPoint(x:85,y:72),control2:CGPoint(x:66,y:68)); p.closeSubpath() },fill:0xB7BBA5,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-back-light
+            Layer(name:"fish-0-back-light",path:Path { p in p.move(to:CGPoint(x:52,y:48)); p.addCurve(to:CGPoint(x:121,y:29),control1:CGPoint(x:72,y:34),control2:CGPoint(x:97,y:28)) },fill:nil,stroke:0xAEB5A0,width:2.1,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-side-fin
+            Layer(name:"fish-0-side-fin",path:Path { p in p.move(to:CGPoint(x:103,y:57)); p.addCurve(to:CGPoint(x:90,y:69),control1:CGPoint(x:95,y:55),control2:CGPoint(x:88,y:61)); p.addCurve(to:CGPoint(x:103,y:57),control1:CGPoint(x:100,y:67),control2:CGPoint(x:107,y:64)); p.closeSubpath() },fill:0xB28C61,stroke:0x395E59,width:1.8,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-hood
+            Layer(name:"fish-0-hood",path:Path { p in p.move(to:CGPoint(x:135,y:35)); p.addCurve(to:CGPoint(x:154,y:18),control1:CGPoint(x:140,y:26),control2:CGPoint(x:146,y:19)); p.addCurve(to:CGPoint(x:175,y:31),control1:CGPoint(x:163,y:17),control2:CGPoint(x:171,y:23)); p.addLine(to:CGPoint(x:181,y:39)); p.addCurve(to:CGPoint(x:159,y:43),control1:CGPoint(x:175,y:45),control2:CGPoint(x:167,y:47)); p.addCurve(to:CGPoint(x:135,y:35),control1:CGPoint(x:151,y:39),control2:CGPoint(x:143,y:39)); p.closeSubpath() },fill:0x9A7468,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-hood-crease
+            Layer(name:"fish-0-hood-crease",path:Path { p in p.move(to:CGPoint(x:145,y:27)); p.addCurve(to:CGPoint(x:157,y:23),control1:CGPoint(x:149,y:23),control2:CGPoint(x:153,y:22)); p.move(to:CGPoint(x:147,y:33)); p.addCurve(to:CGPoint(x:162,y:31),control1:CGPoint(x:152,y:29),control2:CGPoint(x:157,y:29)); p.move(to:CGPoint(x:155,y:37)); p.addCurve(to:CGPoint(x:169,y:38),control1:CGPoint(x:160,y:34),control2:CGPoint(x:165,y:35)) },fill:nil,stroke:0xC6A28C,width:1.35,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-eye-white
+            Layer(name:"fish-0-eye-white",path:Path { p in p.move(to:CGPoint(x:160,y:29)); p.addCurve(to:CGPoint(x:170,y:30),control1:CGPoint(x:163,y:26.5),control2:CGPoint(x:168,y:27.5)); p.addCurve(to:CGPoint(x:161,y:31),control1:CGPoint(x:168,y:32),control2:CGPoint(x:164,y:33)); p.closeSubpath() },fill:0xB9927D,stroke:0x395E59,width:1,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-eye-pupil
+            Layer(name:"fish-0-eye-pupil",path:Path { p in p.move(to:CGPoint(x:165,y:28)); p.addCurve(to:CGPoint(x:168,y:30),control1:CGPoint(x:166.8,y:28.1),control2:CGPoint(x:168,y:29.1)); p.addCurve(to:CGPoint(x:164.9,y:30.8),control1:CGPoint(x:167.4,y:31.3),control2:CGPoint(x:165.9,y:31.6)); p.addCurve(to:CGPoint(x:165,y:28),control1:CGPoint(x:164.5,y:29.8),control2:CGPoint(x:164.7,y:29)); p.closeSubpath() },fill:0x182E2D,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-eye-shine
+            Layer(name:"fish-0-eye-shine",path:Path { p in p.move(to:CGPoint(x:166,y:28.4)); p.addCurve(to:CGPoint(x:166.5,y:29.1),control1:CGPoint(x:166.5,y:28.4),control2:CGPoint(x:166.7,y:28.8)); p.addCurve(to:CGPoint(x:166,y:28.4),control1:CGPoint(x:166.1,y:29.2),control2:CGPoint(x:165.9,y:28.9)); p.closeSubpath() },fill:0xE4D5BB,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-brow
+            Layer(name:"fish-0-brow",path:Path { p in p.move(to:CGPoint(x:158,y:27)); p.addCurve(to:CGPoint(x:176,y:30),control1:CGPoint(x:163,y:23),control2:CGPoint(x:171,y:24)) },fill:nil,stroke:0x354D48,width:3.4,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-gill
+            Layer(name:"fish-0-gill",path:Path { p in p.move(to:CGPoint(x:126,y:43)); p.addCurve(to:CGPoint(x:126,y:59),control1:CGPoint(x:121,y:48),control2:CGPoint(x:121,y:55)); p.move(to:CGPoint(x:132,y:42)); p.addCurve(to:CGPoint(x:132,y:56),control1:CGPoint(x:128,y:47),control2:CGPoint(x:128,y:52)) },fill:nil,stroke:0x4D6A63,width:1.5,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-hooked-beak
+            Layer(name:"fish-0-hooked-beak",path:Path { p in p.move(to:CGPoint(x:174,y:37)); p.addCurve(to:CGPoint(x:199,y:42),control1:CGPoint(x:183,y:34),control2:CGPoint(x:193,y:37)); p.addCurve(to:CGPoint(x:197,y:52),control1:CGPoint(x:203,y:46),control2:CGPoint(x:201,y:50)); p.addCurve(to:CGPoint(x:188,y:63),control1:CGPoint(x:193,y:54),control2:CGPoint(x:191,y:58)); p.addCurve(to:CGPoint(x:183,y:60),control1:CGPoint(x:186,y:66),control2:CGPoint(x:183,y:63)); p.addCurve(to:CGPoint(x:189,y:49),control1:CGPoint(x:183,y:56),control2:CGPoint(x:186,y:52)); p.addCurve(to:CGPoint(x:174,y:42),control1:CGPoint(x:183,y:49),control2:CGPoint(x:178,y:46)); p.closeSubpath() },fill:0xB4834B,stroke:0x395E59,width:2.2,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-beak-hook
+            Layer(name:"fish-0-beak-hook",path:Path { p in p.move(to:CGPoint(x:198,y:50)); p.addCurve(to:CGPoint(x:189,y:60),control1:CGPoint(x:194,y:51),control2:CGPoint(x:191,y:55)); p.move(to:CGPoint(x:183,y:41)); p.addCurve(to:CGPoint(x:195,y:47),control1:CGPoint(x:188,y:42),control2:CGPoint(x:192,y:44)) },fill:nil,stroke:0x6D513C,width:1.4,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
+            // fish-0-ruff-lines
+            Layer(name:"fish-0-ruff-lines",path:Path { p in p.move(to:CGPoint(x:60,y:42)); p.addCurve(to:CGPoint(x:69,y:30),control1:CGPoint(x:65,y:36),control2:CGPoint(x:67,y:32)); p.move(to:CGPoint(x:79,y:38)); p.addCurve(to:CGPoint(x:93,y:23),control1:CGPoint(x:85,y:31),control2:CGPoint(x:89,y:25)); p.move(to:CGPoint(x:103,y:35)); p.addCurve(to:CGPoint(x:120,y:23),control1:CGPoint(x:110,y:28),control2:CGPoint(x:115,y:24)); p.move(to:CGPoint(x:126,y:39)); p.addCurve(to:CGPoint(x:144,y:34),control1:CGPoint(x:133,y:34),control2:CGPoint(x:139,y:33)) },fill:nil,stroke:0x9BA397,width:1.45,swayGroup:-1,transform:CGAffineTransform(a:0.84,b:0,c:0,d:0.84,tx:38,ty:10)),
             // fish-1-tail
-            Layer(name:"fish-1-tail",path:Path { p in p.move(to:CGPoint(x:45.76,y:147.02)); p.addCurve(to:CGPoint(x:20.02,y:135.14),control1:CGPoint(x:33.88,y:135.14),control2:CGPoint(x:23.32,y:130.52)); p.addCurve(to:CGPoint(x:19.36,y:164.84),control1:CGPoint(x:25.3,y:145.7),control2:CGPoint(x:25.3,y:155.6)); p.addCurve(to:CGPoint(x:47.08,y:154.94),control1:CGPoint(x:27.94,y:169.46),control2:CGPoint(x:38.5,y:160.22)); p.addLine(to:CGPoint(x:45.76,y:147.02)); p.closeSubpath() },fill:0xE7A294,stroke:0x42776E,width:1.98,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-dorsal-fin
-            Layer(name:"fish-1-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:65.56,y:129.86)); p.addCurve(to:CGPoint(x:92.62,y:127.88),control1:CGPoint(x:76.78,y:116.66),control2:CGPoint(x:87.34,y:115.34)); p.addLine(to:CGPoint(x:107.14,y:133.16)); p.addLine(to:CGPoint(x:65.56,y:129.86)); p.closeSubpath() },fill:0xB9D8BA,stroke:0x42776E,width:1.32,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-body
-            Layer(name:"fish-1-body",path:Path { p in p.move(to:CGPoint(x:38.5,y:150.32)); p.addCurve(to:CGPoint(x:123.64,y:137.12),control1:CGPoint(x:55.66,y:127.88),control2:CGPoint(x:97.9,y:119.3)); p.addCurve(to:CGPoint(x:125.62,y:165.5),control1:CGPoint(x:140.14,y:144.38),control2:CGPoint(x:138.16,y:158.24)); p.addCurve(to:CGPoint(x:38.5,y:150.32),control1:CGPoint(x:92.62,y:182.66),control2:CGPoint(x:55.66,y:169.46)); p.closeSubpath() },fill:0x79AA9E,stroke:0x42776E,width:1.98,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-belly
-            Layer(name:"fish-1-belly",path:Path { p in p.move(to:CGPoint(x:48.4,y:153.62)); p.addCurve(to:CGPoint(x:131.56,y:149.66),control1:CGPoint(x:76.78,y:159.56),control2:CGPoint(x:109.12,y:160.88)); p.addCurve(to:CGPoint(x:84.04,y:168.8),control1:CGPoint(x:138.16,y:164.18),control2:CGPoint(x:105.82,y:172.76)); p.addCurve(to:CGPoint(x:48.4,y:153.62),control1:CGPoint(x:67.54,y:168.14),control2:CGPoint(x:56.32,y:160.88)); p.closeSubpath() },fill:0xC7DCC0,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-back-light
-            Layer(name:"fish-1-back-light",path:Path { p in p.move(to:CGPoint(x:56.98,y:143.06)); p.addCurve(to:CGPoint(x:108.46,y:134.48),control1:CGPoint(x:75.46,y:131.18),control2:CGPoint(x:93.94,y:129.86)) },fill:nil,stroke:0xDBE7C2,width:2.64,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-side-fin
-            Layer(name:"fish-1-side-fin",path:Path { p in p.move(to:CGPoint(x:84.04,y:151.64)); p.addCurve(to:CGPoint(x:70.84,y:164.18),control1:CGPoint(x:76.12,y:149.66),control2:CGPoint(x:69.52,y:155.6)); p.addCurve(to:CGPoint(x:84.04,y:151.64),control1:CGPoint(x:79.42,y:162.2),control2:CGPoint(x:86.02,y:158.24)); p.closeSubpath() },fill:0xEABB75,stroke:0x42776E,width:1.19,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-gill
-            Layer(name:"fish-1-gill",path:Path { p in p.move(to:CGPoint(x:100.54,y:146.36)); p.addCurve(to:CGPoint(x:102.52,y:157.58),control1:CGPoint(x:95.92,y:151.64),control2:CGPoint(x:98.56,y:156.26)) },fill:nil,stroke:0x42776E,width:1.32,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-eye-white
-            Layer(name:"fish-1-eye-white",path:Path { p in p.move(to:CGPoint(x:123.64,y:144.38)); p.addCurve(to:CGPoint(x:116.38,y:152.3),control1:CGPoint(x:123.64,y:148.754),control2:CGPoint(x:120.39,y:152.3)); p.addCurve(to:CGPoint(x:109.12,y:144.38),control1:CGPoint(x:112.37,y:152.3),control2:CGPoint(x:109.12,y:148.754)); p.addCurve(to:CGPoint(x:116.38,y:136.46),control1:CGPoint(x:109.12,y:140.006),control2:CGPoint(x:112.37,y:136.46)); p.addCurve(to:CGPoint(x:123.64,y:144.38),control1:CGPoint(x:120.39,y:136.46),control2:CGPoint(x:123.64,y:140.006)); p.closeSubpath() },fill:0xFFF7D8,stroke:0x42776E,width:1.32,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-eye-pupil
-            Layer(name:"fish-1-eye-pupil",path:Path { p in p.move(to:CGPoint(x:121.99,y:146.36)); p.addCurve(to:CGPoint(x:119.02,y:150.32),control1:CGPoint(x:121.99,y:148.547),control2:CGPoint(x:120.66,y:150.32)); p.addCurve(to:CGPoint(x:116.05,y:146.36),control1:CGPoint(x:117.38,y:150.32),control2:CGPoint(x:116.05,y:148.547)); p.addCurve(to:CGPoint(x:119.02,y:142.4),control1:CGPoint(x:116.05,y:144.173),control2:CGPoint(x:117.38,y:142.4)); p.addCurve(to:CGPoint(x:121.99,y:146.36),control1:CGPoint(x:120.66,y:142.4),control2:CGPoint(x:121.99,y:144.173)); p.closeSubpath() },fill:0x28524F,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-eye-shine
-            Layer(name:"fish-1-eye-shine",path:Path { p in p.move(to:CGPoint(x:120.802,y:143.72)); p.addCurve(to:CGPoint(x:119.68,y:145.04),control1:CGPoint(x:120.802,y:144.449),control2:CGPoint(x:120.3,y:145.04)); p.addCurve(to:CGPoint(x:118.558,y:143.72),control1:CGPoint(x:119.06,y:145.04),control2:CGPoint(x:118.558,y:144.449)); p.addCurve(to:CGPoint(x:119.68,y:142.4),control1:CGPoint(x:118.558,y:142.991),control2:CGPoint(x:119.06,y:142.4)); p.addCurve(to:CGPoint(x:120.802,y:143.72),control1:CGPoint(x:120.3,y:142.4),control2:CGPoint(x:120.802,y:142.991)); p.closeSubpath() },fill:0xFFFFFF,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-1-cheeky-brow
-            Layer(name:"fish-1-cheeky-brow",path:Path { p in p.move(to:CGPoint(x:107.8,y:135.8)); p.addLine(to:CGPoint(x:122.32,y:140.42)) },fill:nil,stroke:0x42776E,width:2.11,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:1.32,ty:-1.811757)),
-            // fish-1-mouth
-            Layer(name:"fish-1-mouth",path:Path { p in p.move(to:CGPoint(x:128.92,y:154.28)); p.addCurve(to:CGPoint(x:137.5,y:154.94),control1:CGPoint(x:132.22,y:152.3),control2:CGPoint(x:135.52,y:153.62)) },fill:nil,stroke:0x42776E,width:1.32,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:-5.068155,ty:1.333333)),
+            Layer(name:"fish-1-tail",path:Path { p in p.move(to:CGPoint(x:39,y:53)); p.addCurve(to:CGPoint(x:5,y:36),control1:CGPoint(x:26,y:45),control2:CGPoint(x:14,y:34)); p.addCurve(to:CGPoint(x:18,y:51),control1:CGPoint(x:8,y:44),control2:CGPoint(x:14,y:49)); p.addCurve(to:CGPoint(x:3,y:64),control1:CGPoint(x:10,y:53),control2:CGPoint(x:4,y:58)); p.addCurve(to:CGPoint(x:41,y:57),control1:CGPoint(x:16,y:64),control2:CGPoint(x:29,y:58)); p.closeSubpath() },fill:0x98776C,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
             // fish-1-tail-lines
-            Layer(name:"fish-1-tail-lines",path:Path { p in p.move(to:CGPoint(x:27.28,y:138.44)); p.addLine(to:CGPoint(x:41.8,y:147.68)); p.move(to:CGPoint(x:26.62,y:157.58)); p.addLine(to:CGPoint(x:41.14,y:152.3)) },fill:nil,stroke:0xFFE8B8,width:1.06,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
+            Layer(name:"fish-1-tail-lines",path:Path { p in p.move(to:CGPoint(x:10,y:40)); p.addCurve(to:CGPoint(x:39,y:53),control1:CGPoint(x:21,y:46),control2:CGPoint(x:28,y:50)); p.move(to:CGPoint(x:9,y:60)); p.addCurve(to:CGPoint(x:39,y:54),control1:CGPoint(x:20,y:59),control2:CGPoint(x:29,y:56)) },fill:nil,stroke:0xD0B99B,width:1.3,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-dorsal-fin
+            Layer(name:"fish-1-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:48,y:52)); p.addCurve(to:CGPoint(x:68,y:27),control1:CGPoint(x:55,y:45),control2:CGPoint(x:61,y:34)); p.addCurve(to:CGPoint(x:77,y:40),control1:CGPoint(x:73,y:29),control2:CGPoint(x:75,y:35)); p.addCurve(to:CGPoint(x:94,y:19),control1:CGPoint(x:82,y:32),control2:CGPoint(x:87,y:23)); p.addCurve(to:CGPoint(x:102,y:35),control1:CGPoint(x:99,y:22),control2:CGPoint(x:101,y:29)); p.addCurve(to:CGPoint(x:122,y:20),control1:CGPoint(x:108,y:28),control2:CGPoint(x:115,y:20)); p.addCurve(to:CGPoint(x:128,y:37),control1:CGPoint(x:127,y:24),control2:CGPoint(x:127,y:31)); p.addCurve(to:CGPoint(x:149,y:33),control1:CGPoint(x:135,y:32),control2:CGPoint(x:142,y:30)); p.addLine(to:CGPoint(x:142,y:45)); p.closeSubpath() },fill:0x4E625B,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-body
+            Layer(name:"fish-1-body",path:Path { p in p.move(to:CGPoint(x:33,y:57)); p.addCurve(to:CGPoint(x:83,y:27),control1:CGPoint(x:43,y:40),control2:CGPoint(x:61,y:30)); p.addCurve(to:CGPoint(x:155,y:33),control1:CGPoint(x:108,y:19),control2:CGPoint(x:138,y:23)); p.addCurve(to:CGPoint(x:190,y:42),control1:CGPoint(x:168,y:32),control2:CGPoint(x:181,y:36)); p.addCurve(to:CGPoint(x:191,y:57),control1:CGPoint(x:198,y:46),control2:CGPoint(x:197,y:52)); p.addCurve(to:CGPoint(x:163,y:66),control1:CGPoint(x:183,y:62),control2:CGPoint(x:171,y:61)); p.addCurve(to:CGPoint(x:81,y:71),control1:CGPoint(x:142,y:78),control2:CGPoint(x:108,y:78)); p.addCurve(to:CGPoint(x:33,y:57),control1:CGPoint(x:60,y:68),control2:CGPoint(x:43,y:63)); p.closeSubpath() },fill:0x71817A,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-belly
+            Layer(name:"fish-1-belly",path:Path { p in p.move(to:CGPoint(x:54,y:59)); p.addCurve(to:CGPoint(x:163,y:57),control1:CGPoint(x:83,y:68),control2:CGPoint(x:126,y:69)); p.addCurve(to:CGPoint(x:111,y:73),control1:CGPoint(x:158,y:68),control2:CGPoint(x:136,y:74)); p.addCurve(to:CGPoint(x:54,y:59),control1:CGPoint(x:85,y:72),control2:CGPoint(x:66,y:68)); p.closeSubpath() },fill:0xB7BBA5,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-back-light
+            Layer(name:"fish-1-back-light",path:Path { p in p.move(to:CGPoint(x:52,y:48)); p.addCurve(to:CGPoint(x:121,y:29),control1:CGPoint(x:72,y:34),control2:CGPoint(x:97,y:28)) },fill:nil,stroke:0xAEB5A0,width:2.1,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-side-fin
+            Layer(name:"fish-1-side-fin",path:Path { p in p.move(to:CGPoint(x:103,y:57)); p.addCurve(to:CGPoint(x:90,y:69),control1:CGPoint(x:95,y:55),control2:CGPoint(x:88,y:61)); p.addCurve(to:CGPoint(x:103,y:57),control1:CGPoint(x:100,y:67),control2:CGPoint(x:107,y:64)); p.closeSubpath() },fill:0xB28C61,stroke:0x395E59,width:1.8,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-hood
+            Layer(name:"fish-1-hood",path:Path { p in p.move(to:CGPoint(x:135,y:35)); p.addCurve(to:CGPoint(x:154,y:18),control1:CGPoint(x:140,y:26),control2:CGPoint(x:146,y:19)); p.addCurve(to:CGPoint(x:175,y:31),control1:CGPoint(x:163,y:17),control2:CGPoint(x:171,y:23)); p.addLine(to:CGPoint(x:181,y:39)); p.addCurve(to:CGPoint(x:159,y:43),control1:CGPoint(x:175,y:45),control2:CGPoint(x:167,y:47)); p.addCurve(to:CGPoint(x:135,y:35),control1:CGPoint(x:151,y:39),control2:CGPoint(x:143,y:39)); p.closeSubpath() },fill:0xA1816B,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-hood-crease
+            Layer(name:"fish-1-hood-crease",path:Path { p in p.move(to:CGPoint(x:145,y:27)); p.addCurve(to:CGPoint(x:157,y:23),control1:CGPoint(x:149,y:23),control2:CGPoint(x:153,y:22)); p.move(to:CGPoint(x:147,y:33)); p.addCurve(to:CGPoint(x:162,y:31),control1:CGPoint(x:152,y:29),control2:CGPoint(x:157,y:29)); p.move(to:CGPoint(x:155,y:37)); p.addCurve(to:CGPoint(x:169,y:38),control1:CGPoint(x:160,y:34),control2:CGPoint(x:165,y:35)) },fill:nil,stroke:0xC6A28C,width:1.35,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-eye-white
+            Layer(name:"fish-1-eye-white",path:Path { p in p.move(to:CGPoint(x:160,y:29)); p.addCurve(to:CGPoint(x:170,y:30),control1:CGPoint(x:163,y:26.5),control2:CGPoint(x:168,y:27.5)); p.addCurve(to:CGPoint(x:161,y:31),control1:CGPoint(x:168,y:32),control2:CGPoint(x:164,y:33)); p.closeSubpath() },fill:0xB9927D,stroke:0x395E59,width:1,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-eye-pupil
+            Layer(name:"fish-1-eye-pupil",path:Path { p in p.move(to:CGPoint(x:165,y:28)); p.addCurve(to:CGPoint(x:168,y:30),control1:CGPoint(x:166.8,y:28.1),control2:CGPoint(x:168,y:29.1)); p.addCurve(to:CGPoint(x:164.9,y:30.8),control1:CGPoint(x:167.4,y:31.3),control2:CGPoint(x:165.9,y:31.6)); p.addCurve(to:CGPoint(x:165,y:28),control1:CGPoint(x:164.5,y:29.8),control2:CGPoint(x:164.7,y:29)); p.closeSubpath() },fill:0x182E2D,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-eye-shine
+            Layer(name:"fish-1-eye-shine",path:Path { p in p.move(to:CGPoint(x:166,y:28.4)); p.addCurve(to:CGPoint(x:166.5,y:29.1),control1:CGPoint(x:166.5,y:28.4),control2:CGPoint(x:166.7,y:28.8)); p.addCurve(to:CGPoint(x:166,y:28.4),control1:CGPoint(x:166.1,y:29.2),control2:CGPoint(x:165.9,y:28.9)); p.closeSubpath() },fill:0xE4D5BB,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-brow
+            Layer(name:"fish-1-brow",path:Path { p in p.move(to:CGPoint(x:158,y:27)); p.addCurve(to:CGPoint(x:176,y:30),control1:CGPoint(x:163,y:23),control2:CGPoint(x:171,y:24)) },fill:nil,stroke:0x354D48,width:3.4,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-gill
+            Layer(name:"fish-1-gill",path:Path { p in p.move(to:CGPoint(x:126,y:43)); p.addCurve(to:CGPoint(x:126,y:59),control1:CGPoint(x:121,y:48),control2:CGPoint(x:121,y:55)); p.move(to:CGPoint(x:132,y:42)); p.addCurve(to:CGPoint(x:132,y:56),control1:CGPoint(x:128,y:47),control2:CGPoint(x:128,y:52)) },fill:nil,stroke:0x4D6A63,width:1.5,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-hooked-beak
+            Layer(name:"fish-1-hooked-beak",path:Path { p in p.move(to:CGPoint(x:174,y:37)); p.addCurve(to:CGPoint(x:199,y:42),control1:CGPoint(x:183,y:34),control2:CGPoint(x:193,y:37)); p.addCurve(to:CGPoint(x:197,y:52),control1:CGPoint(x:203,y:46),control2:CGPoint(x:201,y:50)); p.addCurve(to:CGPoint(x:188,y:63),control1:CGPoint(x:193,y:54),control2:CGPoint(x:191,y:58)); p.addCurve(to:CGPoint(x:183,y:60),control1:CGPoint(x:186,y:66),control2:CGPoint(x:183,y:63)); p.addCurve(to:CGPoint(x:189,y:49),control1:CGPoint(x:183,y:56),control2:CGPoint(x:186,y:52)); p.addCurve(to:CGPoint(x:174,y:42),control1:CGPoint(x:183,y:49),control2:CGPoint(x:178,y:46)); p.closeSubpath() },fill:0xAA7845,stroke:0x395E59,width:2.2,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-beak-hook
+            Layer(name:"fish-1-beak-hook",path:Path { p in p.move(to:CGPoint(x:198,y:50)); p.addCurve(to:CGPoint(x:189,y:60),control1:CGPoint(x:194,y:51),control2:CGPoint(x:191,y:55)); p.move(to:CGPoint(x:183,y:41)); p.addCurve(to:CGPoint(x:195,y:47),control1:CGPoint(x:188,y:42),control2:CGPoint(x:192,y:44)) },fill:nil,stroke:0x6D513C,width:1.4,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
+            // fish-1-ruff-lines
+            Layer(name:"fish-1-ruff-lines",path:Path { p in p.move(to:CGPoint(x:60,y:42)); p.addCurve(to:CGPoint(x:69,y:30),control1:CGPoint(x:65,y:36),control2:CGPoint(x:67,y:32)); p.move(to:CGPoint(x:79,y:38)); p.addCurve(to:CGPoint(x:93,y:23),control1:CGPoint(x:85,y:31),control2:CGPoint(x:89,y:25)); p.move(to:CGPoint(x:103,y:35)); p.addCurve(to:CGPoint(x:120,y:23),control1:CGPoint(x:110,y:28),control2:CGPoint(x:115,y:24)); p.move(to:CGPoint(x:126,y:39)); p.addCurve(to:CGPoint(x:144,y:34),control1:CGPoint(x:133,y:34),control2:CGPoint(x:139,y:33)) },fill:nil,stroke:0x9BA397,width:1.45,swayGroup:-1,transform:CGAffineTransform(a:0.6,b:0,c:0,d:0.6,tx:8,ty:110)),
             // fish-2-tail
-            Layer(name:"fish-2-tail",path:Path { p in p.move(to:CGPoint(x:167.34,y:178.43)); p.addCurve(to:CGPoint(x:140.43,y:166.01),control1:CGPoint(x:154.92,y:166.01),control2:CGPoint(x:143.88,y:161.18)); p.addCurve(to:CGPoint(x:139.74,y:197.06),control1:CGPoint(x:145.95,y:177.05),control2:CGPoint(x:145.95,y:187.4)); p.addCurve(to:CGPoint(x:168.72,y:186.71),control1:CGPoint(x:148.71,y:201.89),control2:CGPoint(x:159.75,y:192.23)); p.addLine(to:CGPoint(x:167.34,y:178.43)); p.closeSubpath() },fill:0xE7A294,stroke:0x42776E,width:2.07,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-dorsal-fin
-            Layer(name:"fish-2-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:188.04,y:160.49)); p.addCurve(to:CGPoint(x:216.33,y:158.42),control1:CGPoint(x:199.77,y:146.69),control2:CGPoint(x:210.81,y:145.31)); p.addLine(to:CGPoint(x:231.51,y:163.94)); p.addLine(to:CGPoint(x:188.04,y:160.49)); p.closeSubpath() },fill:0xB9D8BA,stroke:0x42776E,width:1.38,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-body
-            Layer(name:"fish-2-body",path:Path { p in p.move(to:CGPoint(x:159.75,y:181.88)); p.addCurve(to:CGPoint(x:248.76,y:168.08),control1:CGPoint(x:177.69,y:158.42),control2:CGPoint(x:221.85,y:149.45)); p.addCurve(to:CGPoint(x:250.83,y:197.75),control1:CGPoint(x:266.01,y:175.67),control2:CGPoint(x:263.94,y:190.16)); p.addCurve(to:CGPoint(x:159.75,y:181.88),control1:CGPoint(x:216.33,y:215.69),control2:CGPoint(x:177.69,y:201.89)); p.closeSubpath() },fill:0x79AA9E,stroke:0x42776E,width:2.07,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-belly
-            Layer(name:"fish-2-belly",path:Path { p in p.move(to:CGPoint(x:170.1,y:185.33)); p.addCurve(to:CGPoint(x:257.04,y:181.19),control1:CGPoint(x:199.77,y:191.54),control2:CGPoint(x:233.58,y:192.92)); p.addCurve(to:CGPoint(x:207.36,y:201.2),control1:CGPoint(x:263.94,y:196.37),control2:CGPoint(x:230.13,y:205.34)); p.addCurve(to:CGPoint(x:170.1,y:185.33),control1:CGPoint(x:190.11,y:200.51),control2:CGPoint(x:178.38,y:192.92)); p.closeSubpath() },fill:0xC7DCC0,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-back-light
-            Layer(name:"fish-2-back-light",path:Path { p in p.move(to:CGPoint(x:179.07,y:174.29)); p.addCurve(to:CGPoint(x:232.89,y:165.32),control1:CGPoint(x:198.39,y:161.87),control2:CGPoint(x:217.71,y:160.49)) },fill:nil,stroke:0xDBE7C2,width:2.76,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-side-fin
-            Layer(name:"fish-2-side-fin",path:Path { p in p.move(to:CGPoint(x:207.36,y:183.26)); p.addCurve(to:CGPoint(x:193.56,y:196.37),control1:CGPoint(x:199.08,y:181.19),control2:CGPoint(x:192.18,y:187.4)); p.addCurve(to:CGPoint(x:207.36,y:183.26),control1:CGPoint(x:202.53,y:194.3),control2:CGPoint(x:209.43,y:190.16)); p.closeSubpath() },fill:0xEABB75,stroke:0x42776E,width:1.24,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-gill
-            Layer(name:"fish-2-gill",path:Path { p in p.move(to:CGPoint(x:224.61,y:177.74)); p.addCurve(to:CGPoint(x:226.68,y:189.47),control1:CGPoint(x:219.78,y:183.26),control2:CGPoint(x:222.54,y:188.09)) },fill:nil,stroke:0x42776E,width:1.38,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-eye-white
-            Layer(name:"fish-2-eye-white",path:Path { p in p.move(to:CGPoint(x:248.76,y:175.67)); p.addCurve(to:CGPoint(x:241.17,y:183.95),control1:CGPoint(x:248.76,y:180.243),control2:CGPoint(x:245.362,y:183.95)); p.addCurve(to:CGPoint(x:233.58,y:175.67),control1:CGPoint(x:236.978,y:183.95),control2:CGPoint(x:233.58,y:180.243)); p.addCurve(to:CGPoint(x:241.17,y:167.39),control1:CGPoint(x:233.58,y:171.097),control2:CGPoint(x:236.978,y:167.39)); p.addCurve(to:CGPoint(x:248.76,y:175.67),control1:CGPoint(x:245.362,y:167.39),control2:CGPoint(x:248.76,y:171.097)); p.closeSubpath() },fill:0xFFF7D8,stroke:0x42776E,width:1.38,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-eye-pupil
-            Layer(name:"fish-2-eye-pupil",path:Path { p in p.move(to:CGPoint(x:247.035,y:177.74)); p.addCurve(to:CGPoint(x:243.93,y:181.88),control1:CGPoint(x:247.035,y:180.026),control2:CGPoint(x:245.645,y:181.88)); p.addCurve(to:CGPoint(x:240.825,y:177.74),control1:CGPoint(x:242.215,y:181.88),control2:CGPoint(x:240.825,y:180.026)); p.addCurve(to:CGPoint(x:243.93,y:173.6),control1:CGPoint(x:240.825,y:175.454),control2:CGPoint(x:242.215,y:173.6)); p.addCurve(to:CGPoint(x:247.035,y:177.74),control1:CGPoint(x:245.645,y:173.6),control2:CGPoint(x:247.035,y:175.454)); p.closeSubpath() },fill:0x28524F,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-eye-shine
-            Layer(name:"fish-2-eye-shine",path:Path { p in p.move(to:CGPoint(x:245.793,y:174.98)); p.addCurve(to:CGPoint(x:244.62,y:176.36),control1:CGPoint(x:245.793,y:175.742),control2:CGPoint(x:245.268,y:176.36)); p.addCurve(to:CGPoint(x:243.447,y:174.98),control1:CGPoint(x:243.972,y:176.36),control2:CGPoint(x:243.447,y:175.742)); p.addCurve(to:CGPoint(x:244.62,y:173.6),control1:CGPoint(x:243.447,y:174.218),control2:CGPoint(x:243.972,y:173.6)); p.addCurve(to:CGPoint(x:245.793,y:174.98),control1:CGPoint(x:245.268,y:173.6),control2:CGPoint(x:245.793,y:174.218)); p.closeSubpath() },fill:0xFFFFFF,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
-            // fish-2-cheeky-brow
-            Layer(name:"fish-2-cheeky-brow",path:Path { p in p.move(to:CGPoint(x:232.2,y:166.7)); p.addLine(to:CGPoint(x:247.38,y:171.53)) },fill:nil,stroke:0x42776E,width:2.21,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:1.38,ty:-1.725)),
-            // fish-2-mouth
-            Layer(name:"fish-2-mouth",path:Path { p in p.move(to:CGPoint(x:254.28,y:186.02)); p.addCurve(to:CGPoint(x:263.25,y:186.71),control1:CGPoint(x:257.73,y:183.95),control2:CGPoint(x:261.18,y:185.33)) },fill:nil,stroke:0x42776E,width:1.38,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:-10,ty:4.989768)),
+            Layer(name:"fish-2-tail",path:Path { p in p.move(to:CGPoint(x:39,y:53)); p.addCurve(to:CGPoint(x:5,y:36),control1:CGPoint(x:26,y:45),control2:CGPoint(x:14,y:34)); p.addCurve(to:CGPoint(x:18,y:51),control1:CGPoint(x:8,y:44),control2:CGPoint(x:14,y:49)); p.addCurve(to:CGPoint(x:3,y:64),control1:CGPoint(x:10,y:53),control2:CGPoint(x:4,y:58)); p.addCurve(to:CGPoint(x:41,y:57),control1:CGPoint(x:16,y:64),control2:CGPoint(x:29,y:58)); p.closeSubpath() },fill:0xA27A69,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
             // fish-2-tail-lines
-            Layer(name:"fish-2-tail-lines",path:Path { p in p.move(to:CGPoint(x:148.02,y:169.46)); p.addLine(to:CGPoint(x:163.2,y:179.12)); p.move(to:CGPoint(x:147.33,y:189.47)); p.addLine(to:CGPoint(x:162.51,y:183.95)) },fill:nil,stroke:0xFFE8B8,width:1.1,swayGroup:-1,transform:CGAffineTransform(a:1,b:0,c:0,d:1,tx:0,ty:0)),
+            Layer(name:"fish-2-tail-lines",path:Path { p in p.move(to:CGPoint(x:10,y:40)); p.addCurve(to:CGPoint(x:39,y:53),control1:CGPoint(x:21,y:46),control2:CGPoint(x:28,y:50)); p.move(to:CGPoint(x:9,y:60)); p.addCurve(to:CGPoint(x:39,y:54),control1:CGPoint(x:20,y:59),control2:CGPoint(x:29,y:56)) },fill:nil,stroke:0xD0B99B,width:1.3,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-dorsal-fin
+            Layer(name:"fish-2-dorsal-fin",path:Path { p in p.move(to:CGPoint(x:48,y:52)); p.addCurve(to:CGPoint(x:68,y:27),control1:CGPoint(x:55,y:45),control2:CGPoint(x:61,y:34)); p.addCurve(to:CGPoint(x:77,y:40),control1:CGPoint(x:73,y:29),control2:CGPoint(x:75,y:35)); p.addCurve(to:CGPoint(x:94,y:19),control1:CGPoint(x:82,y:32),control2:CGPoint(x:87,y:23)); p.addCurve(to:CGPoint(x:102,y:35),control1:CGPoint(x:99,y:22),control2:CGPoint(x:101,y:29)); p.addCurve(to:CGPoint(x:122,y:20),control1:CGPoint(x:108,y:28),control2:CGPoint(x:115,y:20)); p.addCurve(to:CGPoint(x:128,y:37),control1:CGPoint(x:127,y:24),control2:CGPoint(x:127,y:31)); p.addCurve(to:CGPoint(x:149,y:33),control1:CGPoint(x:135,y:32),control2:CGPoint(x:142,y:30)); p.addLine(to:CGPoint(x:142,y:45)); p.closeSubpath() },fill:0x4E625B,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-body
+            Layer(name:"fish-2-body",path:Path { p in p.move(to:CGPoint(x:33,y:57)); p.addCurve(to:CGPoint(x:83,y:27),control1:CGPoint(x:43,y:40),control2:CGPoint(x:61,y:30)); p.addCurve(to:CGPoint(x:155,y:33),control1:CGPoint(x:108,y:19),control2:CGPoint(x:138,y:23)); p.addCurve(to:CGPoint(x:190,y:42),control1:CGPoint(x:168,y:32),control2:CGPoint(x:181,y:36)); p.addCurve(to:CGPoint(x:191,y:57),control1:CGPoint(x:198,y:46),control2:CGPoint(x:197,y:52)); p.addCurve(to:CGPoint(x:163,y:66),control1:CGPoint(x:183,y:62),control2:CGPoint(x:171,y:61)); p.addCurve(to:CGPoint(x:81,y:71),control1:CGPoint(x:142,y:78),control2:CGPoint(x:108,y:78)); p.addCurve(to:CGPoint(x:33,y:57),control1:CGPoint(x:60,y:68),control2:CGPoint(x:43,y:63)); p.closeSubpath() },fill:0x667C74,stroke:0x395E59,width:2.8,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-belly
+            Layer(name:"fish-2-belly",path:Path { p in p.move(to:CGPoint(x:54,y:59)); p.addCurve(to:CGPoint(x:163,y:57),control1:CGPoint(x:83,y:68),control2:CGPoint(x:126,y:69)); p.addCurve(to:CGPoint(x:111,y:73),control1:CGPoint(x:158,y:68),control2:CGPoint(x:136,y:74)); p.addCurve(to:CGPoint(x:54,y:59),control1:CGPoint(x:85,y:72),control2:CGPoint(x:66,y:68)); p.closeSubpath() },fill:0xB7BBA5,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-back-light
+            Layer(name:"fish-2-back-light",path:Path { p in p.move(to:CGPoint(x:52,y:48)); p.addCurve(to:CGPoint(x:121,y:29),control1:CGPoint(x:72,y:34),control2:CGPoint(x:97,y:28)) },fill:nil,stroke:0xAEB5A0,width:2.1,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-side-fin
+            Layer(name:"fish-2-side-fin",path:Path { p in p.move(to:CGPoint(x:103,y:57)); p.addCurve(to:CGPoint(x:90,y:69),control1:CGPoint(x:95,y:55),control2:CGPoint(x:88,y:61)); p.addCurve(to:CGPoint(x:103,y:57),control1:CGPoint(x:100,y:67),control2:CGPoint(x:107,y:64)); p.closeSubpath() },fill:0xB28C61,stroke:0x395E59,width:1.8,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-hood
+            Layer(name:"fish-2-hood",path:Path { p in p.move(to:CGPoint(x:135,y:35)); p.addCurve(to:CGPoint(x:154,y:18),control1:CGPoint(x:140,y:26),control2:CGPoint(x:146,y:19)); p.addCurve(to:CGPoint(x:175,y:31),control1:CGPoint(x:163,y:17),control2:CGPoint(x:171,y:23)); p.addLine(to:CGPoint(x:181,y:39)); p.addCurve(to:CGPoint(x:159,y:43),control1:CGPoint(x:175,y:45),control2:CGPoint(x:167,y:47)); p.addCurve(to:CGPoint(x:135,y:35),control1:CGPoint(x:151,y:39),control2:CGPoint(x:143,y:39)); p.closeSubpath() },fill:0x967266,stroke:0x395E59,width:2.4,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-hood-crease
+            Layer(name:"fish-2-hood-crease",path:Path { p in p.move(to:CGPoint(x:145,y:27)); p.addCurve(to:CGPoint(x:157,y:23),control1:CGPoint(x:149,y:23),control2:CGPoint(x:153,y:22)); p.move(to:CGPoint(x:147,y:33)); p.addCurve(to:CGPoint(x:162,y:31),control1:CGPoint(x:152,y:29),control2:CGPoint(x:157,y:29)); p.move(to:CGPoint(x:155,y:37)); p.addCurve(to:CGPoint(x:169,y:38),control1:CGPoint(x:160,y:34),control2:CGPoint(x:165,y:35)) },fill:nil,stroke:0xC6A28C,width:1.35,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-eye-white
+            Layer(name:"fish-2-eye-white",path:Path { p in p.move(to:CGPoint(x:160,y:29)); p.addCurve(to:CGPoint(x:170,y:30),control1:CGPoint(x:163,y:26.5),control2:CGPoint(x:168,y:27.5)); p.addCurve(to:CGPoint(x:161,y:31),control1:CGPoint(x:168,y:32),control2:CGPoint(x:164,y:33)); p.closeSubpath() },fill:0xB9927D,stroke:0x395E59,width:1,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-eye-pupil
+            Layer(name:"fish-2-eye-pupil",path:Path { p in p.move(to:CGPoint(x:165,y:28)); p.addCurve(to:CGPoint(x:168,y:30),control1:CGPoint(x:166.8,y:28.1),control2:CGPoint(x:168,y:29.1)); p.addCurve(to:CGPoint(x:164.9,y:30.8),control1:CGPoint(x:167.4,y:31.3),control2:CGPoint(x:165.9,y:31.6)); p.addCurve(to:CGPoint(x:165,y:28),control1:CGPoint(x:164.5,y:29.8),control2:CGPoint(x:164.7,y:29)); p.closeSubpath() },fill:0x182E2D,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-eye-shine
+            Layer(name:"fish-2-eye-shine",path:Path { p in p.move(to:CGPoint(x:166,y:28.4)); p.addCurve(to:CGPoint(x:166.5,y:29.1),control1:CGPoint(x:166.5,y:28.4),control2:CGPoint(x:166.7,y:28.8)); p.addCurve(to:CGPoint(x:166,y:28.4),control1:CGPoint(x:166.1,y:29.2),control2:CGPoint(x:165.9,y:28.9)); p.closeSubpath() },fill:0xE4D5BB,stroke:nil,width:0,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-brow
+            Layer(name:"fish-2-brow",path:Path { p in p.move(to:CGPoint(x:158,y:27)); p.addCurve(to:CGPoint(x:176,y:30),control1:CGPoint(x:163,y:23),control2:CGPoint(x:171,y:24)) },fill:nil,stroke:0x354D48,width:3.4,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-gill
+            Layer(name:"fish-2-gill",path:Path { p in p.move(to:CGPoint(x:126,y:43)); p.addCurve(to:CGPoint(x:126,y:59),control1:CGPoint(x:121,y:48),control2:CGPoint(x:121,y:55)); p.move(to:CGPoint(x:132,y:42)); p.addCurve(to:CGPoint(x:132,y:56),control1:CGPoint(x:128,y:47),control2:CGPoint(x:128,y:52)) },fill:nil,stroke:0x4D6A63,width:1.5,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-hooked-beak
+            Layer(name:"fish-2-hooked-beak",path:Path { p in p.move(to:CGPoint(x:174,y:37)); p.addCurve(to:CGPoint(x:199,y:42),control1:CGPoint(x:183,y:34),control2:CGPoint(x:193,y:37)); p.addCurve(to:CGPoint(x:197,y:52),control1:CGPoint(x:203,y:46),control2:CGPoint(x:201,y:50)); p.addCurve(to:CGPoint(x:188,y:63),control1:CGPoint(x:193,y:54),control2:CGPoint(x:191,y:58)); p.addCurve(to:CGPoint(x:183,y:60),control1:CGPoint(x:186,y:66),control2:CGPoint(x:183,y:63)); p.addCurve(to:CGPoint(x:189,y:49),control1:CGPoint(x:183,y:56),control2:CGPoint(x:186,y:52)); p.addCurve(to:CGPoint(x:174,y:42),control1:CGPoint(x:183,y:49),control2:CGPoint(x:178,y:46)); p.closeSubpath() },fill:0xB9854E,stroke:0x395E59,width:2.2,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-beak-hook
+            Layer(name:"fish-2-beak-hook",path:Path { p in p.move(to:CGPoint(x:198,y:50)); p.addCurve(to:CGPoint(x:189,y:60),control1:CGPoint(x:194,y:51),control2:CGPoint(x:191,y:55)); p.move(to:CGPoint(x:183,y:41)); p.addCurve(to:CGPoint(x:195,y:47),control1:CGPoint(x:188,y:42),control2:CGPoint(x:192,y:44)) },fill:nil,stroke:0x6D513C,width:1.4,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
+            // fish-2-ruff-lines
+            Layer(name:"fish-2-ruff-lines",path:Path { p in p.move(to:CGPoint(x:60,y:42)); p.addCurve(to:CGPoint(x:69,y:30),control1:CGPoint(x:65,y:36),control2:CGPoint(x:67,y:32)); p.move(to:CGPoint(x:79,y:38)); p.addCurve(to:CGPoint(x:93,y:23),control1:CGPoint(x:85,y:31),control2:CGPoint(x:89,y:25)); p.move(to:CGPoint(x:103,y:35)); p.addCurve(to:CGPoint(x:120,y:23),control1:CGPoint(x:110,y:28),control2:CGPoint(x:115,y:24)); p.move(to:CGPoint(x:126,y:39)); p.addCurve(to:CGPoint(x:144,y:34),control1:CGPoint(x:133,y:34),control2:CGPoint(x:139,y:33)) },fill:nil,stroke:0x9BA397,width:1.45,swayGroup:-1,transform:CGAffineTransform(a:0.7,b:0,c:0,d:0.7,tx:137,ty:112)),
         ],
         .food: [
             // food-shadow

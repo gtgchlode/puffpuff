@@ -46,15 +46,16 @@ import Foundation
         for level in 1...ReefStore.levelLimit {
             var p = CoralPuzzle.make(level: level)
             var order: [BloomMove] = []
-            if let wrong = p.coralIndices.first(where: { i in var q=p;q.pulse(at:i);return !q.isComplete }) {
+            if let wrong = p.coralIndices.first(where: { i in var q=p;q.pulse(at:i);return !p.isCaged(i) && !q.isComplete }) {
                 for _ in 0..<2 {
                     let action = BloomMove(kind:.tap,index:wrong)
                     precondition(p.playTap(at:wrong));order.append(action)
                 }
             }
-            for i in p.solution()! {
-                let action = BloomMove(kind:.tap,index:i)
-                precondition(p.playTap(at:i));order.append(action)
+            for action in p.solutionActions()! {
+                if action.kind == .cover {precondition(p.moveCover(to:action.index))}
+                else {precondition(p.playTap(at:action.index))}
+                order.append(action)
             }
             precondition(p.isComplete && p.recording!.moves == order)
             let frames = p.recordedFrames!
@@ -62,10 +63,13 @@ import Foundation
             precondition(frames.count == order.count + 1)
             var practice = p.freePractice()
             precondition(practice.cells == frames[0].cells && practice.moves == 0 && practice.recording == nil)
-            for i in practice.solution()! {precondition(practice.playTap(at:i))}
+            for action in practice.solutionActions()! {
+                if action.kind == .cover {precondition(practice.moveCover(to:action.index))}
+                else {precondition(practice.playTap(at:action.index))}
+            }
             precondition(practice.isComplete && !practice.rewarded && practice.recordedFrames != nil)
         }
-        print("Actual action order, mistakes, every special tile, and free practice verified on 100 boards")
+        print("Actual action order, mistakes, every special tile, covers and free practice verified on \(ReefStore.levelLimit) boards")
 
         var saved = ReefProgress();saved.puzzle = .make(level:58);saved.puzzle.attemptStarted=true;saved.supplies.lighters=2
         saved.glow=84;saved.shots=11
@@ -119,13 +123,15 @@ import Foundation
         let (limited,_)=try refundFixture("last-tap",limit:1)
         limited.tapCoral(0);precondition(limited.isOutOfTaps)
         let afterLoss=limited.progress.supplies.lives
-        limited.tapCoral(1);precondition(limited.puzzle.moves==1)
         limited.tapCoral(0)
-        precondition(!limited.isOutOfTaps && limited.puzzle.tapsRemaining==1 && limited.puzzle.moves==2)
+        precondition(limited.isOutOfTaps && limited.puzzle.tapsRemaining==0 && limited.puzzle.moves==1)
         precondition(limited.progress.supplies.lives==afterLoss,"Refund taps only, never hearts")
         limited.tapCoral(0);precondition(limited.isOutOfTaps)
         limited.claimFreeTapRefill()
         precondition(limited.puzzle.tapsRemaining==5,"Refill must use counted taps, not recorded clicks")
+        limited.tapCoral(0)
+        precondition(limited.puzzle.spentTaps==2 && limited.puzzle.tapsRemaining==4,
+                     "The last tap before zero cannot be undone after a refill")
 
         let (interrupted,_)=try refundFixture("lighter-interruption")
         interrupted.tapCoral(0)

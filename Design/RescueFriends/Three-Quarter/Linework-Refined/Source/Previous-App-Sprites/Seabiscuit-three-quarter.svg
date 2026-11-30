@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Seabiscuit · three-quarter swim</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Seabiscuit-three-quarter--Seabiscuit" stroke-linecap="round" stroke-linejoin="round">
+    <g id="Seabiscuit-three-quarter--far-fin-joint" data-motion="far-fin" data-pivot="128 166">
+      <path id="Seabiscuit-three-quarter--far-fin" d="M 127 144 C 107 129 88 136 98 152 C 80 160 89 175 102 178 C 88 188 101 202 124 189 L 139 171 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-three-quarter--far-fin-rays" d="M 103 148 L 125 159 M 98 166 L 126 169 M 106 184 L 127 179" fill="none" stroke="#DDE9AE" stroke-width="2.7" />
+    </g>
+    <path id="Seabiscuit-three-quarter--body-and-curled-tail" d="M 140 118 C 130 137 119 146 119 165 C 118 187 132 205 141 224 C 150 245 132 245 128 259 C 123 278 143 286 159 275 C 172 267 177 255 166 249 C 156 243 146 252 150 260 C 153 264 158 262 158 257 C 161 263 154 272 146 271 C 135 269 139 260 148 252 C 169 236 187 214 187 192 C 188 169 174 148 180 127 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+    <path id="Seabiscuit-three-quarter--belly" d="M 158 140 C 137 148 132 164 137 181 C 142 199 153 215 151 233 C 166 220 178 205 178 188 C 179 167 167 151 170 139 Z" fill="#FFE4A0" stroke="none" stroke-width="0" />
+    <path id="Seabiscuit-three-quarter--belly-ridges" d="M 143 155 Q 154 160 172 156 M 136 170 Q 154 177 176 171 M 139 186 Q 157 194 178 186 M 146 203 Q 161 209 172 201 M 151 219 L 161 216" fill="none" stroke="#DCAE66" stroke-width="2.5" />
+    <g id="Seabiscuit-three-quarter--near-fin-joint" data-motion="near-fin" data-pivot="145 170">
+      <path id="Seabiscuit-three-quarter--near-fin" d="M 142 160 C 128 151 113 159 116 172 C 119 186 137 182 151 172 Z" fill="#9BCDAF" stroke="#111510" stroke-width="3.2" />
+      <path id="Seabiscuit-three-quarter--near-fin-rays" d="M 124 166 L 142 168 M 126 175 L 143 171" fill="none" stroke="#DDE9AE" stroke-width="2.5" />
+    </g>
+    <g id="Seabiscuit-three-quarter--head-joint" data-motion="head" data-pivot="169 97">
+      <path id="Seabiscuit-three-quarter--head" d="M 123 86 C 125 63 142 51 166 52 C 194 53 212 73 209 97 C 218 102 231 108 236 116 C 244 129 230 138 219 134 L 192 125 C 180 141 158 144 142 131 C 126 122 119 103 123 86 Z" fill="url(#gold)" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-three-quarter--crown" d="M 133 58 L 125 33 L 142 42 L 151 23 L 163 43 L 182 32 L 184 60 Z" fill="#FFD16A" stroke="#111510" stroke-width="3.8" />
+      <path id="Seabiscuit-three-quarter--crown-glint" d="M 141 49 L 172 51" fill="none" stroke="#FFE7A4" stroke-width="3" />
+      <g id="Seabiscuit-three-quarter--left-eye">
+        <ellipse id="Seabiscuit-three-quarter--warm-white" cx="151" cy="89" rx="17.8" ry="20" fill="#FFFEF6" stroke="#111510" stroke-width="2.3941574" />
+        <ellipse id="Seabiscuit-three-quarter--colored-iris" cx="151.135" cy="89.8" rx="11.57" ry="13.4" fill="#B58BBC" stroke="#111510" stroke-width="1.2768839" />
+        <ellipse id="Seabiscuit-three-quarter--dark-pupil" cx="151.669" cy="90.08" rx="7.654" ry="8.8" fill="#172326" stroke="none" />
+        <ellipse id="Seabiscuit-three-quarter--large-glint" cx="154.8018" cy="85.22" rx="2.6166" ry="3.08" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Seabiscuit-three-quarter--small-glint" cx="148.0022" cy="94.94" rx="0.9434" ry="0.98" fill="#FFF5DE" stroke="none" />
+      </g>
+      <g id="Seabiscuit-three-quarter--right-eye">
+        <ellipse id="Seabiscuit-three-quarter--warm-white" cx="187" cy="87" rx="14.1" ry="16.8" fill="#FFFEF6" stroke="#111510" stroke-width="1.9547099" />
+        <ellipse id="Seabiscuit-three-quarter--colored-iris" cx="186.8575" cy="87.672" rx="9.165" ry="11.256" fill="#B58BBC" stroke="#111510" stroke-width="1.0425119" />
+        <ellipse id="Seabiscuit-three-quarter--dark-pupil" cx="187.2805" cy="87.9072" rx="6.063" ry="7.392" fill="#172326" stroke="none" />
+        <ellipse id="Seabiscuit-three-quarter--large-glint" cx="189.7621" cy="83.8248" rx="2.0727" ry="2.5872" fill="#FFFFFF" stroke="none" />
+        <ellipse id="Seabiscuit-three-quarter--small-glint" cx="184.3759" cy="91.9896" rx="0.7473" ry="0.8232" fill="#FFF5DE" stroke="none" />
+      </g>
+      <ellipse id="Seabiscuit-three-quarter--left-cheek" cx="139" cy="115" rx="7" ry="4" fill="#EEA995" stroke="none" stroke-width="0" />
+      <ellipse id="Seabiscuit-three-quarter--right-cheek" cx="199" cy="109" rx="5.5" ry="3.7" fill="#EEA995" stroke="none" stroke-width="0" />
+      <path id="Seabiscuit-three-quarter--snout-warmth" d="M 207 108 Q 227 107 236 119 Q 238 129 225 131 L 207 123 Z" fill="#F7B643" stroke="none" stroke-width="0" />
+      <path id="Seabiscuit-three-quarter--snout-tip" d="M 231 113 C 225 115 225 128 232 131" fill="none" stroke="#111510" stroke-width="2.3" />
+      <path id="Seabiscuit-three-quarter--smile" d="M 207 120 Q 217 130 228 123" fill="none" stroke="#111510" stroke-width="2.6" />
+      <path id="Seabiscuit-three-quarter--head-glint" d="M 145 64 Q 156 59 167 64" fill="none" stroke="#FFE4A0" stroke-width="3" />
+    </g>
+  </g>
+</svg>

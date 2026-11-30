@@ -1,0 +1,2583 @@
+[
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 23,
+        "kind": "tap"
+      },
+      {
+        "index": 24,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 up/down, 1 left/right",
+    "coverMoves": 0,
+    "level": 186,
+    "minimumTaps": 8,
+    "theme": "Directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      },
+      {
+        "index": 23,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 up/down, 2 pebble",
+    "coverMoves": 0,
+    "level": 187,
+    "minimumTaps": 8,
+    "theme": "Directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 left/right, 1 diagonal",
+    "coverMoves": 0,
+    "level": 188,
+    "minimumTaps": 7,
+    "theme": "Directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      },
+      {
+        "index": 24,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked pair, 1 up/down",
+    "coverMoves": 0,
+    "level": 189,
+    "minimumTaps": 8,
+    "theme": "Directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "2 up/down, 2 left/right",
+    "coverMoves": 0,
+    "level": 190,
+    "minimumTaps": 8,
+    "theme": "Directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 burst, 2 pebble",
+    "coverMoves": 0,
+    "level": 191,
+    "minimumTaps": 6,
+    "theme": "Bursts and cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 burst, 1 linked pair",
+    "coverMoves": 0,
+    "level": 192,
+    "minimumTaps": 8,
+    "theme": "Bursts and cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 caged coral, 1 diagonal",
+    "coverMoves": 0,
+    "level": 193,
+    "minimumTaps": 6,
+    "theme": "Bursts and cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 burst",
+    "coverMoves": 0,
+    "level": 194,
+    "minimumTaps": 5,
+    "theme": "Bursts and cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 0,
+        "kind": "tap"
+      },
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 24,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 burst, 1 caged coral",
+    "coverMoves": 0,
+    "level": 195,
+    "minimumTaps": 8,
+    "theme": "Bursts and cages"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 4
+      },
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      }
+    ],
+    "combination": "2 bud coral",
+    "coverMoves": 0,
+    "level": 196,
+    "minimumTaps": 6,
+    "theme": "Bud coral returns"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 18
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      }
+    ],
+    "combination": "2 bud coral, 2 pebble",
+    "coverMoves": 0,
+    "level": 197,
+    "minimumTaps": 10,
+    "theme": "Bud coral returns"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 20
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      },
+      {
+        "kind": "tap",
+        "index": 24
+      }
+    ],
+    "combination": "2 bud coral, 1 up/down",
+    "coverMoves": 0,
+    "level": 198,
+    "minimumTaps": 10,
+    "theme": "Bud coral returns"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      }
+    ],
+    "combination": "2 bud coral, 1 left/right, 2 pebble",
+    "coverMoves": 0,
+    "level": 199,
+    "minimumTaps": 8,
+    "theme": "Bud coral returns"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      },
+      {
+        "kind": "tap",
+        "index": 30
+      },
+      {
+        "kind": "tap",
+        "index": 32
+      },
+      {
+        "kind": "tap",
+        "index": 25
+      },
+      {
+        "kind": "tap",
+        "index": 32
+      },
+      {
+        "kind": "tap",
+        "index": 31
+      },
+      {
+        "kind": "tap",
+        "index": 30
+      },
+      {
+        "kind": "tap",
+        "index": 25
+      },
+      {
+        "kind": "tap",
+        "index": 33
+      }
+    ],
+    "combination": "3 bud coral, 1 whole-row, 2 pebble",
+    "coverMoves": 0,
+    "level": 200,
+    "minimumTaps": 12,
+    "theme": "Bud coral returns"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "cover"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover",
+    "coverMoves": 1,
+    "level": 201,
+    "minimumTaps": 3,
+    "theme": "Meet the cover"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 1,
+        "kind": "cover"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover",
+    "coverMoves": 1,
+    "level": 202,
+    "minimumTaps": 4,
+    "theme": "Meet the cover"
+  },
+  {
+    "actions": [
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 0,
+        "kind": "cover"
+      },
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "cover"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 2 pebble",
+    "coverMoves": 2,
+    "level": 203,
+    "minimumTaps": 4,
+    "theme": "Meet the cover"
+  },
+  {
+    "actions": [
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "cover"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "cover"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "cover"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 up/down",
+    "coverMoves": 3,
+    "level": 204,
+    "minimumTaps": 4,
+    "theme": "Meet the cover"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 2,
+        "kind": "cover"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "cover"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "cover"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 left/right",
+    "coverMoves": 3,
+    "level": 205,
+    "minimumTaps": 4,
+    "theme": "Meet the cover"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked pair, 1 diagonal",
+    "coverMoves": 0,
+    "level": 206,
+    "minimumTaps": 6,
+    "theme": "Linked combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      }
+    ],
+    "combination": "2 bud coral, 1 linked pair, 1 left/right",
+    "coverMoves": 0,
+    "level": 207,
+    "minimumTaps": 12,
+    "theme": "Linked combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked trio, 2 pebble",
+    "coverMoves": 0,
+    "level": 208,
+    "minimumTaps": 6,
+    "theme": "Linked combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 up/down, 1 left/right",
+    "coverMoves": 0,
+    "level": 209,
+    "minimumTaps": 5,
+    "theme": "Linked combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      },
+      {
+        "kind": "tap",
+        "index": 24
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      }
+    ],
+    "combination": "2 bud coral, 1 linked pair, 1 whole-column",
+    "coverMoves": 0,
+    "level": 210,
+    "minimumTaps": 8,
+    "theme": "Linked combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "2 caged coral, 1 up/down",
+    "coverMoves": 0,
+    "level": 211,
+    "minimumTaps": 7,
+    "theme": "Reach the cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 caged coral, 1 diagonal",
+    "coverMoves": 0,
+    "level": 212,
+    "minimumTaps": 8,
+    "theme": "Reach the cages"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      },
+      {
+        "kind": "tap",
+        "index": 20
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      }
+    ],
+    "combination": "2 bud coral, 1 caged coral, 2 pebble",
+    "coverMoves": 0,
+    "level": 213,
+    "minimumTaps": 8,
+    "theme": "Reach the cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 caged coral, 1 linked pair",
+    "coverMoves": 0,
+    "level": 214,
+    "minimumTaps": 7,
+    "theme": "Reach the cages"
+  },
+  {
+    "actions": [
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "2 caged coral, 1 whole-row",
+    "coverMoves": 0,
+    "level": 215,
+    "minimumTaps": 6,
+    "theme": "Reach the cages"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      },
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      }
+    ],
+    "combination": "2 bud coral, 1 up/down, 2 pebble",
+    "coverMoves": 0,
+    "level": 216,
+    "minimumTaps": 8,
+    "theme": "Bud coral combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      }
+    ],
+    "combination": "2 bud coral, 1 diagonal",
+    "coverMoves": 0,
+    "level": 217,
+    "minimumTaps": 8,
+    "theme": "Bud coral combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      }
+    ],
+    "combination": "2 bud coral, 1 linked pair",
+    "coverMoves": 0,
+    "level": 218,
+    "minimumTaps": 10,
+    "theme": "Bud coral combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 left/right, 2 pebble",
+    "coverMoves": 0,
+    "level": 219,
+    "minimumTaps": 4,
+    "theme": "Bud coral combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 1
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 18
+      }
+    ],
+    "combination": "3 bud coral, 1 caged coral",
+    "coverMoves": 0,
+    "level": 220,
+    "minimumTaps": 10,
+    "theme": "Bud coral combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 23,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "cover"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 diagonal",
+    "coverMoves": 1,
+    "level": 221,
+    "minimumTaps": 5,
+    "theme": "Cover practice"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "cover"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "cover"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 whole-row",
+    "coverMoves": 2,
+    "level": 222,
+    "minimumTaps": 5,
+    "theme": "Cover practice"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 2,
+        "kind": "cover"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "cover"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 up/down, 1 left/right",
+    "coverMoves": 2,
+    "level": 223,
+    "minimumTaps": 5,
+    "theme": "Cover practice"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      }
+    ],
+    "combination": "ordinary coral only",
+    "coverMoves": 0,
+    "level": 224,
+    "minimumTaps": 5,
+    "theme": "Cover practice"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "cover"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 burst, 2 pebble",
+    "coverMoves": 1,
+    "level": 225,
+    "minimumTaps": 5,
+    "theme": "Cover practice"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 18
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      }
+    ],
+    "combination": "2 bud coral, 1 whole-row, 1 whole-column",
+    "coverMoves": 0,
+    "level": 226,
+    "minimumTaps": 7,
+    "theme": "Rows and columns"
+  },
+  {
+    "actions": [
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 whole-row, 1 caged coral",
+    "coverMoves": 0,
+    "level": 227,
+    "minimumTaps": 9,
+    "theme": "Rows and columns"
+  },
+  {
+    "actions": [
+      {
+        "index": 0,
+        "kind": "tap"
+      },
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 whole-column, 1 linked pair",
+    "coverMoves": 0,
+    "level": 228,
+    "minimumTaps": 9,
+    "theme": "Rows and columns"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      }
+    ],
+    "combination": "2 bud coral, 1 whole-row, 2 pebble",
+    "coverMoves": 0,
+    "level": 229,
+    "minimumTaps": 10,
+    "theme": "Rows and columns"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 whole-row, 1 whole-column, 1 burst",
+    "coverMoves": 0,
+    "level": 230,
+    "minimumTaps": 8,
+    "theme": "Rows and columns"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      },
+      {
+        "index": 23,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked pair, 1 burst",
+    "coverMoves": 0,
+    "level": 231,
+    "minimumTaps": 10,
+    "theme": "Links revisited"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      }
+    ],
+    "combination": "2 bud coral, 1 linked trio, 1 left/right",
+    "coverMoves": 0,
+    "level": 232,
+    "minimumTaps": 8,
+    "theme": "Links revisited"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "2 linked pair, 1 diagonal",
+    "coverMoves": 0,
+    "level": 233,
+    "minimumTaps": 9,
+    "theme": "Links revisited"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 4,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 burst, 2 pebble",
+    "coverMoves": 0,
+    "level": 234,
+    "minimumTaps": 6,
+    "theme": "Links revisited"
+  },
+  {
+    "actions": [
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 15,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked trio, 1 caged coral",
+    "coverMoves": 0,
+    "level": 235,
+    "minimumTaps": 9,
+    "theme": "Links revisited"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 7
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 18
+      }
+    ],
+    "combination": "2 bud coral, 1 whole-column",
+    "coverMoves": 0,
+    "level": 236,
+    "minimumTaps": 9,
+    "theme": "Bud coral planning"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 24
+      },
+      {
+        "kind": "tap",
+        "index": 14
+      },
+      {
+        "kind": "tap",
+        "index": 4
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      }
+    ],
+    "combination": "3 bud coral, 1 burst",
+    "coverMoves": 0,
+    "level": 237,
+    "minimumTaps": 8,
+    "theme": "Bud coral planning"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 6
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 13
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      }
+    ],
+    "combination": "2 bud coral, 1 diagonal, 2 pebble",
+    "coverMoves": 0,
+    "level": 238,
+    "minimumTaps": 8,
+    "theme": "Bud coral planning"
+  },
+  {
+    "actions": [
+      {
+        "index": 1,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 up/down, 1 left/right",
+    "coverMoves": 0,
+    "level": 239,
+    "minimumTaps": 6,
+    "theme": "Bud coral planning"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 18
+      },
+      {
+        "kind": "tap",
+        "index": 24
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 0
+      },
+      {
+        "kind": "tap",
+        "index": 22
+      },
+      {
+        "kind": "tap",
+        "index": 20
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 21
+      }
+    ],
+    "combination": "3 bud coral, 1 linked pair, 1 caged coral",
+    "coverMoves": 0,
+    "level": 240,
+    "minimumTaps": 10,
+    "theme": "Bud coral planning"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "cover"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 up/down",
+    "coverMoves": 1,
+    "level": 241,
+    "minimumTaps": 5,
+    "theme": "Careful directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 9,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 diagonal, 1 caged coral",
+    "coverMoves": 0,
+    "level": 242,
+    "minimumTaps": 9,
+    "theme": "Careful directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "cover"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "cover"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 left/right, 2 pebble",
+    "coverMoves": 2,
+    "level": 243,
+    "minimumTaps": 5,
+    "theme": "Careful directions"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 9
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 10
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 15
+      },
+      {
+        "kind": "tap",
+        "index": 5
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 19
+      }
+    ],
+    "combination": "2 bud coral, 1 linked pair, 1 whole-row",
+    "coverMoves": 0,
+    "level": 244,
+    "minimumTaps": 8,
+    "theme": "Careful directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 up/down, 1 left/right, 1 diagonal",
+    "coverMoves": 0,
+    "level": 245,
+    "minimumTaps": 8,
+    "theme": "Careful directions"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "cover"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "cover"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 movable cover, 1 burst",
+    "coverMoves": 2,
+    "level": 246,
+    "minimumTaps": 5,
+    "theme": "Final combinations"
+  },
+  {
+    "actions": [
+      {
+        "kind": "tap",
+        "index": 11
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 3
+      },
+      {
+        "kind": "tap",
+        "index": 2
+      },
+      {
+        "kind": "tap",
+        "index": 17
+      },
+      {
+        "kind": "tap",
+        "index": 12
+      },
+      {
+        "kind": "tap",
+        "index": 8
+      },
+      {
+        "kind": "tap",
+        "index": 16
+      },
+      {
+        "kind": "tap",
+        "index": 23
+      }
+    ],
+    "combination": "3 bud coral, 1 diagonal",
+    "coverMoves": 0,
+    "level": 247,
+    "minimumTaps": 10,
+    "theme": "Final combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 3,
+        "kind": "tap"
+      },
+      {
+        "index": 5,
+        "kind": "tap"
+      },
+      {
+        "index": 6,
+        "kind": "tap"
+      },
+      {
+        "index": 11,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 13,
+        "kind": "tap"
+      },
+      {
+        "index": 16,
+        "kind": "tap"
+      },
+      {
+        "index": 18,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      }
+    ],
+    "combination": "2 linked pair, 1 caged coral",
+    "coverMoves": 0,
+    "level": 248,
+    "minimumTaps": 10,
+    "theme": "Final combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 2,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      }
+    ],
+    "combination": "ordinary coral only",
+    "coverMoves": 0,
+    "level": 249,
+    "minimumTaps": 4,
+    "theme": "Final combinations"
+  },
+  {
+    "actions": [
+      {
+        "index": 7,
+        "kind": "tap"
+      },
+      {
+        "index": 8,
+        "kind": "tap"
+      },
+      {
+        "index": 10,
+        "kind": "tap"
+      },
+      {
+        "index": 12,
+        "kind": "tap"
+      },
+      {
+        "index": 14,
+        "kind": "tap"
+      },
+      {
+        "index": 17,
+        "kind": "tap"
+      },
+      {
+        "index": 19,
+        "kind": "tap"
+      },
+      {
+        "index": 20,
+        "kind": "tap"
+      },
+      {
+        "index": 21,
+        "kind": "tap"
+      },
+      {
+        "index": 22,
+        "kind": "tap"
+      },
+      {
+        "index": 27,
+        "kind": "tap"
+      },
+      {
+        "index": 28,
+        "kind": "tap"
+      },
+      {
+        "index": 29,
+        "kind": "tap"
+      }
+    ],
+    "combination": "1 linked trio, 1 whole-row, 1 whole-column, 1 burst, 1 caged coral, 2 pebble",
+    "coverMoves": 0,
+    "level": 250,
+    "minimumTaps": 13,
+    "theme": "Final combinations"
+  }
+]

@@ -1,0 +1,823 @@
+[
+  {
+    "corals" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "level" : 150,
+    "matchedAfter" : 2,
+    "route" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "shortest" : 4,
+    "target" : [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "level" : 151,
+    "matchedAfter" : 2,
+    "route" : [
+      1,
+      8,
+      0,
+      2,
+      6
+    ],
+    "shortest" : 5,
+    "target" : [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "level" : 152,
+    "matchedAfter" : 2,
+    "route" : [
+      2,
+      3,
+      0,
+      1,
+      6,
+      8
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "level" : 153,
+    "matchedAfter" : 2,
+    "route" : [
+      0,
+      8,
+      2,
+      6
+    ],
+    "shortest" : 4,
+    "target" : [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      2,
+      6,
+      8
+    ],
+    "level" : 154,
+    "matchedAfter" : 2,
+    "route" : [
+      1,
+      6,
+      0,
+      2,
+      8
+    ],
+    "shortest" : 5,
+    "target" : [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 155,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      4,
+      24,
+      1,
+      8,
+      20
+    ],
+    "shortest" : 6,
+    "target" : [
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 156,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      4,
+      20,
+      8,
+      24
+    ],
+    "shortest" : 5,
+    "target" : [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 157,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      4,
+      24,
+      8,
+      20
+    ],
+    "shortest" : 5,
+    "target" : [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 158,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      4,
+      20,
+      1,
+      8,
+      24
+    ],
+    "shortest" : 6,
+    "target" : [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 159,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      20,
+      24,
+      4,
+      8
+    ],
+    "shortest" : 5,
+    "target" : [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      4,
+      20,
+      24
+    ],
+    "level" : 160,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      4,
+      20,
+      8,
+      24
+    ],
+    "shortest" : 5,
+    "target" : [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      7,
+      0,
+      5,
+      6
+    ],
+    "level" : 196,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      3,
+      6,
+      1,
+      5
+    ],
+    "shortest" : 5,
+    "target" : [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      21,
+      7,
+      13,
+      14
+    ],
+    "level" : 197,
+    "matchedAfter" : 3,
+    "route" : [
+      21,
+      6,
+      18,
+      3,
+      7,
+      14
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      10,
+      8,
+      0,
+      23
+    ],
+    "level" : 198,
+    "matchedAfter" : 3,
+    "route" : [
+      11,
+      8,
+      1,
+      4,
+      12,
+      13,
+      20,
+      21
+    ],
+    "shortest" : 8,
+    "target" : [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      3,
+      15,
+      23,
+      16
+    ],
+    "level" : 199,
+    "matchedAfter" : 3,
+    "route" : [
+      3,
+      10,
+      18,
+      1,
+      10,
+      16,
+      18
+    ],
+    "shortest" : 7,
+    "target" : [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      18,
+      0,
+      13,
+      7
+    ],
+    "level" : 200,
+    "matchedAfter" : 3,
+    "route" : [
+      18,
+      0,
+      13,
+      1,
+      8,
+      25
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      10,
+      14,
+      22,
+      13
+    ],
+    "level" : 207,
+    "matchedAfter" : 3,
+    "route" : [
+      10,
+      22,
+      9,
+      3,
+      9,
+      11,
+      13,
+      14,
+      16,
+      23
+    ],
+    "shortest" : 10,
+    "target" : [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      0,
+      13,
+      15,
+      23
+    ],
+    "level" : 210,
+    "matchedAfter" : 3,
+    "route" : [
+      0,
+      12,
+      15,
+      2,
+      9,
+      13,
+      16,
+      23
+    ],
+    "shortest" : 8,
+    "target" : [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      17,
+      21,
+      4,
+      24
+    ],
+    "level" : 213,
+    "matchedAfter" : 3,
+    "route" : [
+      17,
+      24,
+      3,
+      3,
+      20,
+      21
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      11,
+      4,
+      5,
+      8
+    ],
+    "level" : 216,
+    "matchedAfter" : 3,
+    "route" : [
+      4,
+      6,
+      8,
+      1,
+      5,
+      11,
+      21
+    ],
+    "shortest" : 7,
+    "target" : [
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      7,
+      15,
+      8,
+      22
+    ],
+    "level" : 217,
+    "matchedAfter" : 3,
+    "route" : [
+      15,
+      7,
+      17,
+      1,
+      8,
+      14,
+      17,
+      18
+    ],
+    "shortest" : 8,
+    "target" : [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      15,
+      11,
+      7,
+      22
+    ],
+    "level" : 218,
+    "matchedAfter" : 3,
+    "route" : [
+      15,
+      11,
+      21,
+      2,
+      7,
+      9,
+      14,
+      22
+    ],
+    "shortest" : 8,
+    "target" : [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      12,
+      22,
+      23,
+      13
+    ],
+    "level" : 220,
+    "matchedAfter" : 3,
+    "route" : [
+      7,
+      23,
+      12,
+      1,
+      19,
+      21
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      18,
+      13,
+      6,
+      21
+    ],
+    "level" : 226,
+    "matchedAfter" : 3,
+    "route" : [
+      17,
+      21,
+      1,
+      1,
+      12,
+      13,
+      14,
+      18,
+      23
+    ],
+    "shortest" : 9,
+    "target" : [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      7,
+      8,
+      12,
+      14
+    ],
+    "level" : 229,
+    "matchedAfter" : 2,
+    "route" : [
+      7,
+      14,
+      8,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "shortest" : 8,
+    "target" : [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      16,
+      11,
+      14,
+      2
+    ],
+    "level" : 232,
+    "matchedAfter" : 3,
+    "route" : [
+      11,
+      14,
+      1,
+      2,
+      5,
+      8,
+      16,
+      17,
+      18,
+      19
+    ],
+    "shortest" : 10,
+    "target" : [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      15,
+      8,
+      5,
+      14
+    ],
+    "level" : 236,
+    "matchedAfter" : 3,
+    "route" : [
+      16,
+      7,
+      13,
+      2,
+      6,
+      10,
+      18
+    ],
+    "shortest" : 7,
+    "target" : [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "corals" : [
+      19,
+      15,
+      9,
+      21
+    ],
+    "level" : 237,
+    "matchedAfter" : 3,
+    "route" : [
+      19,
+      9,
+      17,
+      1,
+      11,
+      15,
+      20,
+      21,
+      22
+    ],
+    "shortest" : 9,
+    "target" : [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      15,
+      5,
+      16,
+      13
+    ],
+    "level" : 238,
+    "matchedAfter" : 3,
+    "route" : [
+      6,
+      10,
+      16,
+      2,
+      3,
+      13
+    ],
+    "shortest" : 6,
+    "target" : [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      18,
+      2,
+      11,
+      7
+    ],
+    "level" : 240,
+    "matchedAfter" : 3,
+    "route" : [
+      18,
+      11,
+      2,
+      2,
+      15,
+      16,
+      22
+    ],
+    "shortest" : 7,
+    "target" : [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      1,
+      13,
+      15,
+      5
+    ],
+    "level" : 244,
+    "matchedAfter" : 3,
+    "route" : [
+      1,
+      13,
+      15,
+      2,
+      5,
+      7,
+      14,
+      21,
+      22
+    ],
+    "shortest" : 9,
+    "target" : [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "corals" : [
+      18,
+      9,
+      11,
+      2
+    ],
+    "level" : 247,
+    "matchedAfter" : 3,
+    "route" : [
+      9,
+      11,
+      2,
+      10,
+      13,
+      16,
+      23
+    ],
+    "shortest" : 7,
+    "target" : [
+      true,
+      true,
+      false,
+      true
+    ]
+  }
+]

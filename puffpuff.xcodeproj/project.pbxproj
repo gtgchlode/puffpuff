@@ -11,17 +11,24 @@
 		1DEE17457BE88BD1B5138A21 /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = B72EFF089EA971495DD27781 /* THIRD_PARTY_NOTICES.txt */; };
 		21C0B4326109C591F04D097B /* puffpuff/Game/ReefPurchases.swift in Sources */ = {isa = PBXBuildFile; fileRef = A486692BB5AC3B772DBB9823 /* puffpuff/Game/ReefPurchases.swift */; };
 		2844C1F0B19A162017E0C5F3 /* puffpuff/Game/ReefStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5F6780D8C544CAE26A4E27 /* puffpuff/Game/ReefStore.swift */; };
+		5E987D9761F1DB118AB227F1 /* puffpuff/App/ReefLifeActivityLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0D9F7499F491DFA36E4FBD /* puffpuff/App/ReefLifeActivityLifecycle.swift */; };
 		652D574B559FBE692412B35A /* puffpuff/Resources/BloomLevels.json in Resources */ = {isa = PBXBuildFile; fileRef = FB4FA326A7561E735868E585 /* puffpuff/Resources/BloomLevels.json */; };
 		6BE43EC1CF2E4AAAD5CB8E07 /* puffpuff/App/PuffPuffApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D7D50C8D15F535369F16A81 /* puffpuff/App/PuffPuffApp.swift */; };
 		6ECD0AE1C77A37AF1989B7BC /* puffpuff/Game/ReefSaveFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD13A7A5C51DA309B33528B /* puffpuff/Game/ReefSaveFile.swift */; };
 		72045C385EA5218A37BE592E /* puffpuff/Art/OceanScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C250894B377549C46C6984C2 /* puffpuff/Art/OceanScene.swift */; };
 		74066EB4DE203A075461D8B2 /* puffpuff/Art/ReefMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF48C4C3F52608EB522F718 /* puffpuff/Art/ReefMotion.swift */; };
 		A035B64988F1D4B3656DB131 /* puffpuff/Art/CoralPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06F7EB5CB733300F6BE3394 /* puffpuff/Art/CoralPaths.swift */; };
+		A51000000000000000000001 /* puffpuff/Art/PipPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9911B54A7052231922D989 /* puffpuff/Art/PipPaths.swift */; };
+		A701292C5997BC47385048EE /* puffpuff/Shared/LifeRefillActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D203C02C99E8DAF84BEB724 /* puffpuff/Shared/LifeRefillActivityState.swift */; };
 		AB2026110500000000000002 /* puffpuff/Game/ReefMiniChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB2026110500000000000001 /* puffpuff/Game/ReefMiniChallenge.swift */; };
 		AB7CE8758EA0B1E42F1E8373 /* puffpuff/Views/ReefTrailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D046C87015A537B568BCF547 /* puffpuff/Views/ReefTrailView.swift */; };
+		AF64AA116D93E2907CED85DD /* puffpuff/Shared/LifeRefillActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D203C02C99E8DAF84BEB724 /* puffpuff/Shared/LifeRefillActivityState.swift */; };
 		BA0600000000000000000001 /* puffpuff/Views/BloomReplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0600000000000000000002 /* puffpuff/Views/BloomReplay.swift */; };
 		BA07913B961AD761ED1C1BE5 /* puffpuff/Game/CoralPuzzle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C466D834D3BDE873D7163E /* puffpuff/Game/CoralPuzzle.swift */; };
 		BC1EFFC457CFA457A9465D47 /* puffpuff/Art/PipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A33D5DB6D6C8C0CD5FDED4 /* puffpuff/Art/PipView.swift */; };
+		BF2026111100000000000002 /* puffpuff/Art/ReefFriendArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2026111100000000000001 /* puffpuff/Art/ReefFriendArtwork.swift */; };
+		BF2026111100000000000004 /* puffpuff/Art/ReefFriendPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2026111100000000000003 /* puffpuff/Art/ReefFriendPaths.swift */; };
+		BF2026111200000000000002 /* puffpuff/Art/ReefGuestSwim.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2026111200000000000001 /* puffpuff/Art/ReefGuestSwim.swift */; };
 		D3FB0B6331EEEFDBE9877DCD /* puffpuff/Views/BloomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 489E42CBEB6892230B9E7A8E /* puffpuff/Views/BloomView.swift */; };
 		EAF1383574FC9A10EC887102 /* puffpuff/Game/FirstReef.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF1383574FC9A10EC887101 /* puffpuff/Game/FirstReef.swift */; };
 		EAF1383574FC9A10EC887104 /* puffpuff/Art/CoralHomeArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF1383574FC9A10EC887103 /* puffpuff/Art/CoralHomeArt.swift */; };
@@ -31,7 +38,10 @@
 		EAF1383574FC9A10EC887112 /* puffpuff/Views/ReefExploredMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF1383574FC9A10EC887111 /* puffpuff/Views/ReefExploredMap.swift */; };
 		EAF1383574FC9A10EC887114 /* puffpuff/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EAF1383574FC9A10EC887113 /* puffpuff/Assets.xcassets */; };
 		EAF1383574FC9A10EC887116 /* puffpuff/Art/ReefIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF1383574FC9A10EC887115 /* puffpuff/Art/ReefIcons.swift */; };
+		F01920261119000000000002 /* puffpuff/Views/ReefTrailLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01920261119000000000001 /* puffpuff/Views/ReefTrailLayout.swift */; };
 		F3585E911F4BA53886BB55E4 /* puffpuff/Views/ReefTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF9E6DC1572272A81470EBE /* puffpuff/Views/ReefTheme.swift */; };
+		F76FEEA22A4C7EE77E42727D /* LifeRefillActivity/ReefLifeActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DA40075E2FDC15C88B8535A /* LifeRefillActivity/ReefLifeActivityWidget.swift */; };
+		F841344BAED1B0F865A7E988 /* LifeRefillActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = DCDB8195423B6ED4257FA650 /* LifeRefillActivity.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F89540D654D3E478CAE88499 /* puffpuff/Views/ReefSaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BA1CF29D873260855D4C76 /* puffpuff/Views/ReefSaveView.swift */; };
 		FA2026110100000000000002 /* puffpuff/Game/ReefCove.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2026110100000000000001 /* puffpuff/Game/ReefCove.swift */; };
 		FA2026110100000000000004 /* puffpuff/Views/ReefCoveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2026110100000000000003 /* puffpuff/Views/ReefCoveView.swift */; };
@@ -47,15 +57,43 @@
 		FE2B6389905B7B86F866007F /* puffpuff/Art/PipPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9911B54A7052231922D989 /* puffpuff/Art/PipPaths.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C9396DAC9A5ED023DFD61422 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 54BE709FC09AFCA7722BB83D;
+			remoteInfo = LifeRefillActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3FBCF8E80C24DA8576AB4F23 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F841344BAED1B0F865A7E988 /* LifeRefillActivity.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1EF9E6DC1572272A81470EBE /* puffpuff/Views/ReefTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefTheme.swift; sourceTree = "<group>"; };
 		2D7D50C8D15F535369F16A81 /* puffpuff/App/PuffPuffApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/App/PuffPuffApp.swift; sourceTree = "<group>"; };
 		2DD13A7A5C51DA309B33528B /* puffpuff/Game/ReefSaveFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/ReefSaveFile.swift; sourceTree = "<group>"; };
 		38A007151ABE87CC01A5B6E9 /* puffpuff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = puffpuff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DB890C260DC1AAEE66AC1A9 /* LifeRefillActivity/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = LifeRefillActivity/Info.plist; sourceTree = "<group>"; };
 		40C466D834D3BDE873D7163E /* puffpuff/Game/CoralPuzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/CoralPuzzle.swift; sourceTree = "<group>"; };
 		489E42CBEB6892230B9E7A8E /* puffpuff/Views/BloomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/BloomView.swift; sourceTree = "<group>"; };
 		4B5F6780D8C544CAE26A4E27 /* puffpuff/Game/ReefStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/ReefStore.swift; sourceTree = "<group>"; };
+		5A0D9F7499F491DFA36E4FBD /* puffpuff/App/ReefLifeActivityLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/App/ReefLifeActivityLifecycle.swift; sourceTree = "<group>"; };
 		61A33D5DB6D6C8C0CD5FDED4 /* puffpuff/Art/PipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/PipView.swift; sourceTree = "<group>"; };
+		7D203C02C99E8DAF84BEB724 /* puffpuff/Shared/LifeRefillActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Shared/LifeRefillActivityState.swift; sourceTree = "<group>"; };
+		7DA40075E2FDC15C88B8535A /* LifeRefillActivity/ReefLifeActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeRefillActivity/ReefLifeActivityWidget.swift; sourceTree = "<group>"; };
 		937D473FA8A881A54546CF67 /* puffpuff/Art/CoralArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/CoralArt.swift; sourceTree = "<group>"; };
 		A06F7EB5CB733300F6BE3394 /* puffpuff/Art/CoralPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/CoralPaths.swift; sourceTree = "<group>"; };
 		A486692BB5AC3B772DBB9823 /* puffpuff/Game/ReefPurchases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/ReefPurchases.swift; sourceTree = "<group>"; };
@@ -64,9 +102,13 @@
 		AF6959FCF56D90F112D76C79 /* puffpuff/Views/ReefStopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefStopView.swift; sourceTree = "<group>"; };
 		B72EFF089EA971495DD27781 /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_NOTICES.txt; sourceTree = "<group>"; };
 		BA0600000000000000000002 /* puffpuff/Views/BloomReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/BloomReplay.swift; sourceTree = "<group>"; };
+		BF2026111100000000000001 /* puffpuff/Art/ReefFriendArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/ReefFriendArtwork.swift; sourceTree = "<group>"; };
+		BF2026111100000000000003 /* puffpuff/Art/ReefFriendPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/ReefFriendPaths.swift; sourceTree = "<group>"; };
+		BF2026111200000000000001 /* puffpuff/Art/ReefGuestSwim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/ReefGuestSwim.swift; sourceTree = "<group>"; };
 		C250894B377549C46C6984C2 /* puffpuff/Art/OceanScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/OceanScene.swift; sourceTree = "<group>"; };
 		C6BA1CF29D873260855D4C76 /* puffpuff/Views/ReefSaveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefSaveView.swift; sourceTree = "<group>"; };
 		D046C87015A537B568BCF547 /* puffpuff/Views/ReefTrailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefTrailView.swift; sourceTree = "<group>"; };
+		DCDB8195423B6ED4257FA650 /* LifeRefillActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LifeRefillActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EAF1383574FC9A10EC887101 /* puffpuff/Game/FirstReef.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/FirstReef.swift; sourceTree = "<group>"; };
 		EAF1383574FC9A10EC887103 /* puffpuff/Art/CoralHomeArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/CoralHomeArt.swift; sourceTree = "<group>"; };
 		EAF1383574FC9A10EC887105 /* puffpuff/Art/BloomVictory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/BloomVictory.swift; sourceTree = "<group>"; };
@@ -76,6 +118,7 @@
 		EAF1383574FC9A10EC887113 /* puffpuff/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = puffpuff/Assets.xcassets; sourceTree = "<group>"; };
 		EAF1383574FC9A10EC887115 /* puffpuff/Art/ReefIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/ReefIcons.swift; sourceTree = "<group>"; };
 		EC9911B54A7052231922D989 /* puffpuff/Art/PipPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Art/PipPaths.swift; sourceTree = "<group>"; };
+		F01920261119000000000001 /* puffpuff/Views/ReefTrailLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefTrailLayout.swift; sourceTree = "<group>"; };
 		FA2026110100000000000001 /* puffpuff/Game/ReefCove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Game/ReefCove.swift; sourceTree = "<group>"; };
 		FA2026110100000000000003 /* puffpuff/Views/ReefCoveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = puffpuff/Views/ReefCoveView.swift; sourceTree = "<group>"; };
 		FA2026110100000000000007 /* Archive/Golf/Art/ReefCurrentArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive/Golf/Art/ReefCurrentArt.swift; sourceTree = "<group>"; };
@@ -90,6 +133,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2CF07099218D5E06ACE97523 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7561BFB015D8F536760CB671 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -103,6 +153,10 @@
 		B28B7AF69320201D1CF206EB = {
 			isa = PBXGroup;
 			children = (
+				7D203C02C99E8DAF84BEB724 /* puffpuff/Shared/LifeRefillActivityState.swift */,
+				5A0D9F7499F491DFA36E4FBD /* puffpuff/App/ReefLifeActivityLifecycle.swift */,
+				7DA40075E2FDC15C88B8535A /* LifeRefillActivity/ReefLifeActivityWidget.swift */,
+				3DB890C260DC1AAEE66AC1A9 /* LifeRefillActivity/Info.plist */,
 				FE2026110700000000000002 /* puffpuff/Views/ReefHouseView.swift */,
 				FE2026110700000000000001 /* puffpuff/Art/RescueArt.swift */,
 				FA2026110100000000000007 /* Archive/Golf/Art/ReefCurrentArt.swift */,
@@ -113,6 +167,7 @@
 				FB2026110100000000000003 /* puffpuff/Art/GlowTwinkles.swift */,
 				FB2026110100000000000001 /* puffpuff/Art/GlowLightArt.swift */,
 				FA2026110100000000000003 /* puffpuff/Views/ReefCoveView.swift */,
+				F01920261119000000000001 /* puffpuff/Views/ReefTrailLayout.swift */,
 				FA2026110100000000000001 /* puffpuff/Game/ReefCove.swift */,
 				EAF1383574FC9A10EC887115 /* puffpuff/Art/ReefIcons.swift */,
 				EAF1383574FC9A10EC887113 /* puffpuff/Assets.xcassets */,
@@ -131,6 +186,9 @@
 				2D7D50C8D15F535369F16A81 /* puffpuff/App/PuffPuffApp.swift */,
 				EC9911B54A7052231922D989 /* puffpuff/Art/PipPaths.swift */,
 				61A33D5DB6D6C8C0CD5FDED4 /* puffpuff/Art/PipView.swift */,
+				BF2026111100000000000001 /* puffpuff/Art/ReefFriendArtwork.swift */,
+				BF2026111200000000000001 /* puffpuff/Art/ReefGuestSwim.swift */,
+				BF2026111100000000000003 /* puffpuff/Art/ReefFriendPaths.swift */,
 				AEF48C4C3F52608EB522F718 /* puffpuff/Art/ReefMotion.swift */,
 				40C466D834D3BDE873D7163E /* puffpuff/Game/CoralPuzzle.swift */,
 				4B5F6780D8C544CAE26A4E27 /* puffpuff/Game/ReefStore.swift */,
@@ -148,6 +206,7 @@
 		FBDC4F23F93125BBEEAE800C /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				DCDB8195423B6ED4257FA650 /* LifeRefillActivity.appex */,
 				38A007151ABE87CC01A5B6E9 /* puffpuff.app */,
 			);
 			name = Products;
@@ -160,6 +219,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C57128001CE614BF8549D6BB /* Build configuration list for PBXNativeTarget "puffpuff" */;
 			buildPhases = (
+				3FBCF8E80C24DA8576AB4F23 /* Embed App Extensions */,
 				BCE16DD0260827ECF338C787 /* Sources */,
 				7561BFB015D8F536760CB671 /* Frameworks */,
 				0189424A5A60FED329FA868E /* Resources */,
@@ -167,11 +227,29 @@
 			buildRules = (
 			);
 			dependencies = (
+				D9F8F9CA2A1831CFA85D735B /* PBXTargetDependency */,
 			);
 			name = puffpuff;
 			productName = puffpuff;
 			productReference = 38A007151ABE87CC01A5B6E9 /* puffpuff.app */;
 			productType = "com.apple.product-type.application";
+		};
+		54BE709FC09AFCA7722BB83D /* LifeRefillActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E312C3FF29689ED209FA37B2 /* Build configuration list for PBXNativeTarget "LifeRefillActivity" */;
+			buildPhases = (
+				33B30A79FA79A3260B15FDFA /* Sources */,
+				2CF07099218D5E06ACE97523 /* Frameworks */,
+				C1CBC75377B708EF0719759B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LifeRefillActivity;
+			productName = LifeRefillActivity;
+			productReference = DCDB8195423B6ED4257FA650 /* LifeRefillActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -195,6 +273,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				54BE709FC09AFCA7722BB83D /* LifeRefillActivity */,
 				0E8A3AD980EC179856012B7E /* puffpuff */,
 			);
 		};
@@ -211,13 +290,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1CBC75377B708EF0719759B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		33B30A79FA79A3260B15FDFA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A701292C5997BC47385048EE /* puffpuff/Shared/LifeRefillActivityState.swift in Sources */,
+				F76FEEA22A4C7EE77E42727D /* LifeRefillActivity/ReefLifeActivityWidget.swift in Sources */,
+				A51000000000000000000001 /* puffpuff/Art/PipPaths.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BCE16DD0260827ECF338C787 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AF64AA116D93E2907CED85DD /* puffpuff/Shared/LifeRefillActivityState.swift in Sources */,
+				5E987D9761F1DB118AB227F1 /* puffpuff/App/ReefLifeActivityLifecycle.swift in Sources */,
 				FE2026110700000000000012 /* puffpuff/Views/ReefHouseView.swift in Sources */,
 				FE2026110700000000000011 /* puffpuff/Art/RescueArt.swift in Sources */,
 				FA2026110100000000000008 /* Archive/Golf/Art/ReefCurrentArt.swift in Sources */,
@@ -228,6 +326,7 @@
 				FB2026110100000000000004 /* puffpuff/Art/GlowTwinkles.swift in Sources */,
 				FB2026110100000000000002 /* puffpuff/Art/GlowLightArt.swift in Sources */,
 				FA2026110100000000000004 /* puffpuff/Views/ReefCoveView.swift in Sources */,
+				F01920261119000000000002 /* puffpuff/Views/ReefTrailLayout.swift in Sources */,
 				FA2026110100000000000002 /* puffpuff/Game/ReefCove.swift in Sources */,
 				EAF1383574FC9A10EC887116 /* puffpuff/Art/ReefIcons.swift in Sources */,
 				EAF1383574FC9A10EC887112 /* puffpuff/Views/ReefExploredMap.swift in Sources */,
@@ -245,6 +344,9 @@
 				6BE43EC1CF2E4AAAD5CB8E07 /* puffpuff/App/PuffPuffApp.swift in Sources */,
 				FE2B6389905B7B86F866007F /* puffpuff/Art/PipPaths.swift in Sources */,
 				BC1EFFC457CFA457A9465D47 /* puffpuff/Art/PipView.swift in Sources */,
+				BF2026111100000000000002 /* puffpuff/Art/ReefFriendArtwork.swift in Sources */,
+				BF2026111200000000000002 /* puffpuff/Art/ReefGuestSwim.swift in Sources */,
+				BF2026111100000000000004 /* puffpuff/Art/ReefFriendPaths.swift in Sources */,
 				74066EB4DE203A075461D8B2 /* puffpuff/Art/ReefMotion.swift in Sources */,
 				BA07913B961AD761ED1C1BE5 /* puffpuff/Game/CoralPuzzle.swift in Sources */,
 				2844C1F0B19A162017E0C5F3 /* puffpuff/Game/ReefStore.swift in Sources */,
@@ -258,6 +360,15 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		D9F8F9CA2A1831CFA85D735B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = 54BE709FC09AFCA7722BB83D /* LifeRefillActivity */;
+			targetProxy = C9396DAC9A5ED023DFD61422 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		639A7CA24D39909E713B47F7 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -265,7 +376,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026110903;
+				CURRENT_PROJECT_VERSION = 2026112401;
 				DEVELOPMENT_TEAM = GG4T8PC2A5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -274,10 +385,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = puffpuff;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
@@ -300,7 +413,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026110903;
+				CURRENT_PROJECT_VERSION = 2026112401;
 				DEVELOPMENT_TEAM = GG4T8PC2A5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -310,10 +423,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = puffpuff;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
@@ -330,11 +445,75 @@
 			};
 			name = Debug;
 		};
+		819895AAF6F6CDFCDC9A650C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2026110904;
+				DEVELOPMENT_TEAM = GG4T8PC2A5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LifeRefillActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = puffpuff;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.puffpuff.app.LifeRefillActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		89E1FD6268CC0F221A2BE178 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_OBJC_ARC = YES;
+			};
+			name = Debug;
+		};
+		DFA255DA31B95B3C903C256C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2026110904;
+				DEVELOPMENT_TEAM = GG4T8PC2A5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LifeRefillActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = puffpuff;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.puffpuff.app.LifeRefillActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -363,6 +542,15 @@
 			buildConfigurations = (
 				7082CC0B6FC1282FCEABD07A /* Debug */,
 				639A7CA24D39909E713B47F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E312C3FF29689ED209FA37B2 /* Build configuration list for PBXNativeTarget "LifeRefillActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFA255DA31B95B3C903C256C /* Debug */,
+				819895AAF6F6CDFCDC9A650C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

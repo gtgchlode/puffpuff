@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Baby turtle · front</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Baby-turtle-front--Baby-turtle-front" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Baby-turtle-front--shell" d="M 77 178 C 67 131 90 86 125 76 C 169 60 207 87 220 124 Q 230 150 222 182 Z" fill="url(#honey)" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-front--shell-plates" d="M 89 130 L 120 115 L 129 80 M 120 115 L 156 119 L 173 83 M 156 119 L 202 126 L 217 150" fill="none" stroke="#FFE8AF" stroke-width="4" />
+    <path id="Baby-turtle-front--shell-rim" d="M 82 158 Q 150 171 218 158 L 221 183 Q 152 202 78 182 Z" fill="#E4C98D" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-front--belly" d="M 111 178 L 191 178 L 189 214 Q 151 233 108 213 Z" fill="#E7EDBF" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-front--belly-ridge" d="M 116 206 Q 152 215 187 206" fill="none" stroke="#A4BC8A" stroke-width="2.8" />
+    <path id="Baby-turtle-front--left-flipper" d="M 112 185 C 90 176 66 207 77 221 C 88 234 113 217 127 199 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" />
+    <path id="Baby-turtle-front--right-flipper" d="M 112 185 C 90 176 66 207 77 221 C 88 234 113 217 127 199 Z" fill="url(#mint)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+    <ellipse id="Baby-turtle-front--head" cx="150" cy="155" rx="63" ry="56" fill="url(#mint)" stroke="#111510" stroke-width="4" />
+    <g id="Baby-turtle-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Baby-turtle-front--white" cx="122" cy="143" rx="18" ry="23" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Baby-turtle-front--pupil" cx="126.86" cy="144" rx="12.06" ry="17.48" fill="#151B1C" stroke="none" />
+      <ellipse id="Baby-turtle-front--large-glint" cx="129.56" cy="134.49" rx="4.86" ry="6.44" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Baby-turtle-front--small-glint" cx="118.76" cy="153.81" rx="1.98" ry="2.3000000000000003" fill="#FFFFFF" stroke="none" />
+    </g>
+    <g id="Baby-turtle-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Baby-turtle-front--white" cx="178" cy="143" rx="18" ry="23" fill="#FFFDF0" stroke="#111510" stroke-width="2.4" />
+      <ellipse id="Baby-turtle-front--pupil" cx="173.14" cy="144" rx="12.06" ry="17.48" fill="#151B1C" stroke="none" />
+      <ellipse id="Baby-turtle-front--large-glint" cx="170.44" cy="134.49" rx="4.86" ry="6.44" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Baby-turtle-front--small-glint" cx="181.24" cy="153.81" rx="1.98" ry="2.3000000000000003" fill="#FFFFFF" stroke="none" />
+    </g>
+    <ellipse id="Baby-turtle-front--left-cheek" cx="107" cy="173" rx="8" ry="5" fill="#EDB09A" stroke="none" />
+    <ellipse id="Baby-turtle-front--right-cheek" cx="193" cy="173" rx="8" ry="5" fill="#EDB09A" stroke="none" />
+    <path id="Baby-turtle-front--smile" d="M 136 184 Q 150 199 164 184" fill="none" stroke="#111510" stroke-width="3.2" />
+    <path id="Baby-turtle-front--head-glint" d="M 126 111 Q 143 105 153 109" fill="none" stroke="#E9F1C7" stroke-width="4" />
+    <path id="Baby-turtle-front--left-flipper-glint" d="M 100 199 L 87 212" fill="none" stroke="#E4EFBC" stroke-width="3" />
+    <path id="Baby-turtle-front--right-flipper-glint" d="M 200 199 L 213 212" fill="none" stroke="#E4EFBC" stroke-width="3" />
+  </g>
+</svg>

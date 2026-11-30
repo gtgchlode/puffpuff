@@ -1,0 +1,57 @@
+{
+  "id": "moonlitPearl",
+  "title": "Moonlit Pearl",
+  "setRarity": "common",
+  "status": "design-concept",
+  "pieces": [
+    {
+      "id": "bed",
+      "title": "Moon shell bed",
+      "rarity": "common",
+      "interaction": "rest",
+      "svg": "Moon-Shell-Bed.svg"
+    },
+    {
+      "id": "lamp",
+      "title": "Pearl lamp",
+      "rarity": "common",
+      "interaction": "light",
+      "svg": "Pearl-Lamp.svg"
+    },
+    {
+      "id": "music",
+      "title": "Tide tune music box",
+      "rarity": "common",
+      "interaction": "play",
+      "svg": "Tide-Tune-Music-Box.svg"
+    },
+    {
+      "id": "shelf",
+      "title": "Pearl bookcase",
+      "rarity": "common",
+      "interaction": null,
+      "svg": "Pearl-Bookcase.svg"
+    },
+    {
+      "id": "table",
+      "title": "Crescent side table",
+      "rarity": "common",
+      "interaction": null,
+      "svg": "Crescent-Side-Table.svg"
+    },
+    {
+      "id": "rug",
+      "title": "Moon ripple rug",
+      "rarity": "common",
+      "interaction": null,
+      "svg": "Moon-Ripple-Rug.svg"
+    },
+    {
+      "id": "fountain",
+      "title": "Moon pearl fountain",
+      "rarity": "uncommon",
+      "interaction": "bubbles",
+      "svg": "Moon-Pearl-Fountain.svg"
+    }
+  ]
+}

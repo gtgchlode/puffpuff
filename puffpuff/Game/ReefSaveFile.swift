@@ -31,7 +31,7 @@ struct ReefSaveFile {
                 let saved = try decode(Data(contentsOf: url))
                 return ReefLoadedSave(progress: saved,
                     message: index == 1 ? "Your last save couldn't be opened, so puffpuff recovered the previous backup. The original file is kept for recovery." : nil,
-                    needsSave: index == 1 || saved.version < 32)
+                    needsSave: index == 1 || saved.version < 36)
             } catch ReefSaveError.newerVersion {
                 return ReefLoadedSave(message: "This reef was saved by a newer version of puffpuff. Update the app to continue. Your save has been kept.", blocked: true)
             } catch { foundUnreadableSave = true }
@@ -94,7 +94,7 @@ struct ReefSaveFile {
         guard Set(progress.pendingDiscoveries).count == progress.pendingDiscoveries.count,
               progress.learnedDiscoveries.isDisjoint(with:progress.pendingDiscoveries) else {throw ReefSaveError.invalidData}
         guard progress.lastBloomTapTotals.allSatisfy({ key, value in
-            Int(key).map { (1...185).contains($0) } == true && value.valid
+            Int(key).map { (1...CoralPuzzle.levelLimit).contains($0) } == true && value.valid
         }) else { throw ReefSaveError.invalidData }
         try validatePuzzle(progress.puzzle)
         if progress.version >= 11 {
@@ -132,8 +132,8 @@ struct ReefSaveFile {
               progress.hintRefillHistory.allSatisfy({ $0.hints > 0 }),
               progress.clearedObjects.isSubset(of: obstacleIDs),
               progress.restoredStops.allSatisfy({ (0..<10).contains($0) }),
-              progress.completedBloomLevels.allSatisfy({ (1...185).contains($0) }),
-              progress.bestBloomMoves.allSatisfy({ key, moves in Int(key).map { (1...185).contains($0) } == true && moves >= 0 }),
+              progress.completedBloomLevels.allSatisfy({ (1...CoralPuzzle.levelLimit).contains($0) }),
+              progress.bestBloomMoves.allSatisfy({ key, moves in Int(key).map { (1...CoralPuzzle.levelLimit).contains($0) } == true && moves >= 0 }),
               progress.distances.allSatisfy({ key, distance in Int(key).map { (0..<10).contains($0) } == true && distance.isFinite && (0...1).contains(distance) }),
               progress.activeStopID.map({ (0..<10).contains($0) }) ?? true,
               progress.lastTrailStopID.map({ (0..<10).contains($0) }) ?? true
@@ -170,9 +170,9 @@ struct ReefSaveFile {
         let miniOrder = puzzle.miniOrder ?? []
         let ruleTiles = [puzzle.stones, puzzle.currents, puzzle.stars, puzzle.verticals ?? [],
                          puzzle.rowCorals ?? [], puzzle.columnCorals ?? [], puzzle.burstCorals ?? [], puzzle.gaps ?? [],
-                         linkedTiles, Array(cages), miniColors].flatMap { $0 }
+                         linkedTiles, Array(cages), miniColors, puzzle.budCorals ?? []].flatMap { $0 }
         let lighterCorals = Set(puzzle.lighterCorals ?? [])
-        guard (1...185).contains(puzzle.level), (1...6).contains(puzzle.size),
+        guard (1...CoralPuzzle.levelLimit).contains(puzzle.level), (1...6).contains(puzzle.size),
               puzzle.cells.count == puzzle.size * puzzle.size, puzzle.moves >= 0,
               puzzle.history.count <= 100, puzzle.history.allSatisfy({ $0.count == puzzle.cells.count }),
               Set(puzzle.stones + puzzle.currents + puzzle.stars).isSubset(of: indices),
@@ -192,20 +192,47 @@ struct ReefSaveFile {
               cages.allSatisfy({ puzzle.isCoral($0) }),
               (puzzle.tapLimit ?? 1) > 0, (puzzle.extraTaps ?? 0) >= 0
         else { throw ReefSaveError.invalidData }
+        let buds = puzzle.budCorals ?? [], openBuds = puzzle.openedBuds ?? []
+        guard buds.count <= 3, Set(openBuds).count == openBuds.count,
+              Set(openBuds).isSubset(of: Set(buds)),
+              buds.allSatisfy({ puzzle.isCoral($0) && !puzzle.budNeighbors(at: $0).isEmpty }),
+              !puzzle.hasBuds || (!puzzle.hasMiniBoard && !puzzle.hasCover),
+              puzzle.openedBuds == nil || puzzle.budCorals != nil
+        else { throw ReefSaveError.invalidData }
         if let mini = puzzle.miniCells {
             guard mini.count == 4, miniColors.count == 4, Set(miniColors).count == 4,
-                  miniColors.allSatisfy({ puzzle.isCoral($0) }),
-                  miniPatterns.count == 4,
-                  miniPatterns.allSatisfy({ !$0.isEmpty && Set($0).count == $0.count && $0.allSatisfy { (0..<mini.count).contains($0) } }),
-                  miniOrder.count == 4, Set(miniOrder) == Set(0..<4),
-                  (0...miniOrder.count).contains(puzzle.miniStep ?? 0)
-            else { throw ReefSaveError.invalidData }
-        } else if puzzle.miniColorCorals != nil || puzzle.miniPatterns != nil || puzzle.miniOrder != nil || puzzle.miniStep != nil {
+                  miniColors.allSatisfy({ puzzle.isCoral($0) }) else { throw ReefSaveError.invalidData }
+            if puzzle.usesMiniPattern {
+                guard mini.contains(true), mini.contains(false), miniPatterns.isEmpty, miniOrder.isEmpty,
+                      (0...1).contains(puzzle.miniStep ?? 0),
+                      puzzle.miniMatched || !puzzle.matchesMiniTarget,
+                      puzzle.miniMatched || miniColors.enumerated().allSatisfy({ mini[$0.offset] || !lighterCorals.contains($0.element) })
+                else { throw ReefSaveError.invalidData }
+            } else {
+                guard miniPatterns.count == 4,
+                      miniPatterns.allSatisfy({ !$0.isEmpty && Set($0).count == $0.count && $0.allSatisfy { (0..<mini.count).contains($0) } }),
+                      miniOrder.count == 4, Set(miniOrder) == Set(0..<4),
+                      (0...miniOrder.count).contains(puzzle.miniStep ?? 0) else { throw ReefSaveError.invalidData }
+            }
+        } else if puzzle.miniPatternMatching != nil || puzzle.miniColorCorals != nil || puzzle.miniPatterns != nil || puzzle.miniOrder != nil || puzzle.miniStep != nil {
             throw ReefSaveError.invalidData
+        }
+        if let cover = puzzle.coverCoral {
+            guard puzzle.level >= 201, puzzle.isCoral(cover), puzzle.coralCount <= 16,
+                  !puzzle.hasMiniBoard else { throw ReefSaveError.invalidData }
+        }
+        if let cover = puzzle.revealedCover {
+            guard puzzle.hasCover, puzzle.revealedHint != nil, puzzle.canMoveCover(to: cover)
+            else { throw ReefSaveError.invalidData }
+        }
+        if let cover = puzzle.futureTellerCoverCoral {
+            guard puzzle.hasCover, puzzle.futureTellerFinalTap != nil, puzzle.isCoral(cover)
+            else { throw ReefSaveError.invalidData }
         }
         if let final = puzzle.futureTellerFinalTap {
             guard puzzle.isCoral(final), !puzzle.isTutorial, !puzzle.isComplete,
-                  !puzzle.affected(at: final).isEmpty else { throw ReefSaveError.invalidData }
+                  puzzle.futureTellerBoard != nil,
+                  !puzzle.hasCover || puzzle.futureTellerCoverCoral != nil else { throw ReefSaveError.invalidData }
         }
         if puzzle.recording != nil, puzzle.recordedFrames == nil { throw ReefSaveError.invalidData }
         if let hint = puzzle.revealedHint {

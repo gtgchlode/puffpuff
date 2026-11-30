@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="312" viewBox="88 203 124 52">
+  <g id="Rug">
+    <path id="rug" d="M 92 229 C 92 216.8497355 117.9674845 207 150 207 C 182.0325155 207 208 216.8497355 208 229 C 208 241.1502645 182.0325155 251 150 251 C 117.9674845 251 92 241.1502645 92 229 Z" fill="#91BCAA" stroke="#65968B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="rug-ring" d="M 104 228 C 121 212 178 214 195 229 C 177 246 123 245 104 228 Z" fill="none" stroke="#D4E2B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+puffpuff — levels 186–250
+Shortest counts include coral taps only; cover moves are free.
+Solutions verified with production rules, including the November 23 bud-coral revision. No consumables required.
+
+186 | Directions | 5×5 square reef | 1 up/down, 1 left/right | 42 taps; shortest solution 8
+187 | Directions | 5×5 shaped reef | 1 up/down, 2 pebble | 42 taps; shortest solution 8
+188 | Directions | 5×5 shaped reef | 1 left/right, 1 diagonal | 42 taps; shortest solution 7
+189 | Directions | 5×5 square reef | 1 linked pair, 1 up/down | 42 taps; shortest solution 8
+190 | Directions | 5×5 shaped reef | 2 up/down, 2 left/right | 42 taps; shortest solution 8
+191 | Bursts and cages | 5×5 shaped reef | 1 burst, 2 pebble | 42 taps; shortest solution 6
+192 | Bursts and cages | 5×5 square reef | 1 burst, 1 linked pair | 42 taps; shortest solution 8
+193 | Bursts and cages | 5×5 shaped reef | 1 caged coral, 1 diagonal | 42 taps; shortest solution 6
+194 | Bursts and cages | 4×4 shaped reef | 1 burst | 42 taps; shortest solution 5
+195 | Bursts and cages | 5×5 square reef | 1 burst, 1 caged coral | 42 taps; shortest solution 8
+196 | Bud coral returns | 3×3 square reef | 2 bud coral | 42 taps; shortest solution 6
+197 | Bud coral returns | 5×5 shaped reef | 2 bud coral, 2 pebble | 42 taps; shortest solution 10
+198 | Bud coral returns | 5×5 square reef | 2 bud coral, 1 up/down | 42 taps; shortest solution 10
+199 | Bud coral returns | 5×5 shaped reef | 2 bud coral, 1 left/right, 2 pebble | 42 taps; shortest solution 8
+200 | Bud coral returns | 6×6 square reef | 3 bud coral, 1 whole-row, 2 pebble | 40 taps; shortest solution 12; SPECIAL; extra bonuses TBD
+201 | Meet the cover | 3×3 shaped reef | 1 movable cover | 40 taps; shortest solution 3; 1 free cover moves in this solution
+202 | Meet the cover | 4×4 square reef | 1 movable cover | 40 taps; shortest solution 4; 1 free cover moves in this solution
+203 | Meet the cover | 4×4 square reef | 1 movable cover, 2 pebble | 40 taps; shortest solution 4; 2 free cover moves in this solution
+204 | Meet the cover | 4×4 square reef | 1 movable cover, 1 up/down | 40 taps; shortest solution 4; 3 free cover moves in this solution
+205 | Meet the cover | 4×4 square reef | 1 movable cover, 1 left/right | 40 taps; shortest solution 4; 3 free cover moves in this solution
+206 | Linked combinations | 5×5 shaped reef | 1 linked pair, 1 diagonal | 40 taps; shortest solution 6
+207 | Linked combinations | 5×5 square reef | 2 bud coral, 1 linked pair, 1 left/right | 40 taps; shortest solution 12
+208 | Linked combinations | 5×5 shaped reef | 1 linked trio, 2 pebble | 40 taps; shortest solution 6
+209 | Linked combinations | 4×4 shaped reef | 1 up/down, 1 left/right | 40 taps; shortest solution 5
+210 | Linked combinations | 5×5 square reef | 2 bud coral, 1 linked pair, 1 whole-column | 38 taps; shortest solution 8
+211 | Reach the cages | 5×5 shaped reef | 2 caged coral, 1 up/down | 38 taps; shortest solution 7
+212 | Reach the cages | 5×5 shaped reef | 1 caged coral, 1 diagonal | 38 taps; shortest solution 8
+213 | Reach the cages | 5×5 square reef | 2 bud coral, 1 caged coral, 2 pebble | 38 taps; shortest solution 8
+214 | Reach the cages | 5×5 shaped reef | 1 caged coral, 1 linked pair | 38 taps; shortest solution 7
+215 | Reach the cages | 5×5 shaped reef | 2 caged coral, 1 whole-row | 38 taps; shortest solution 6
+216 | Bud coral combinations | 5×5 square reef | 2 bud coral, 1 up/down, 2 pebble | 38 taps; shortest solution 8
+217 | Bud coral combinations | 5×5 shaped reef | 2 bud coral, 1 diagonal | 38 taps; shortest solution 8
+218 | Bud coral combinations | 5×5 shaped reef | 2 bud coral, 1 linked pair | 38 taps; shortest solution 10
+219 | Bud coral combinations | 4×4 shaped reef | 1 left/right, 2 pebble | 38 taps; shortest solution 4
+220 | Bud coral combinations | 5×5 shaped reef | 3 bud coral, 1 caged coral | 36 taps; shortest solution 10
+221 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 diagonal | 36 taps; shortest solution 5; 1 free cover moves in this solution
+222 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 whole-row | 36 taps; shortest solution 5; 2 free cover moves in this solution
+223 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 up/down, 1 left/right | 36 taps; shortest solution 5; 2 free cover moves in this solution
+224 | Cover practice | 4×4 shaped reef | ordinary coral only | 36 taps; shortest solution 5
+225 | Cover practice | 5×5 shaped reef | 1 movable cover, 1 burst, 2 pebble | 36 taps; shortest solution 5; 1 free cover moves in this solution
+226 | Rows and columns | 5×5 shaped reef | 2 bud coral, 1 whole-row, 1 whole-column | 36 taps; shortest solution 7
+227 | Rows and columns | 5×5 shaped reef | 1 whole-row, 1 caged coral | 36 taps; shortest solution 9
+228 | Rows and columns | 5×5 square reef | 1 whole-column, 1 linked pair | 36 taps; shortest solution 9
+229 | Rows and columns | 5×5 shaped reef | 2 bud coral, 1 whole-row, 2 pebble | 36 taps; shortest solution 10
+230 | Rows and columns | 5×5 shaped reef | 1 whole-row, 1 whole-column, 1 burst | 34 taps; shortest solution 8
+231 | Links revisited | 5×5 square reef | 1 linked pair, 1 burst | 34 taps; shortest solution 10
+232 | Links revisited | 5×5 shaped reef | 2 bud coral, 1 linked trio, 1 left/right | 34 taps; shortest solution 8
+233 | Links revisited | 5×5 shaped reef | 2 linked pair, 1 diagonal | 34 taps; shortest solution 9
+234 | Links revisited | 4×4 shaped reef | 1 burst, 2 pebble | 34 taps; shortest solution 6
+235 | Links revisited | 5×5 shaped reef | 1 linked trio, 1 caged coral | 34 taps; shortest solution 9
+236 | Bud coral planning | 5×5 shaped reef | 2 bud coral, 1 whole-column | 34 taps; shortest solution 9
+237 | Bud coral planning | 5×5 square reef | 3 bud coral, 1 burst | 34 taps; shortest solution 8
+238 | Bud coral planning | 5×5 shaped reef | 2 bud coral, 1 diagonal, 2 pebble | 34 taps; shortest solution 8
+239 | Bud coral planning | 4×4 shaped reef | 1 up/down, 1 left/right | 34 taps; shortest solution 6
+240 | Bud coral planning | 5×5 square reef | 3 bud coral, 1 linked pair, 1 caged coral | 32 taps; shortest solution 10
+241 | Careful directions | 5×5 shaped reef | 1 movable cover, 1 up/down | 32 taps; shortest solution 5; 1 free cover moves in this solution
+242 | Careful directions | 5×5 shaped reef | 1 diagonal, 1 caged coral | 32 taps; shortest solution 9
+243 | Careful directions | 5×5 shaped reef | 1 movable cover, 1 left/right, 2 pebble | 32 taps; shortest solution 5; 2 free cover moves in this solution
+244 | Careful directions | 5×5 shaped reef | 2 bud coral, 1 linked pair, 1 whole-row | 32 taps; shortest solution 8
+245 | Careful directions | 5×5 shaped reef | 1 up/down, 1 left/right, 1 diagonal | 32 taps; shortest solution 8
+246 | Final combinations | 5×5 shaped reef | 1 movable cover, 1 burst | 32 taps; shortest solution 5; 2 free cover moves in this solution
+247 | Final combinations | 5×5 shaped reef | 3 bud coral, 1 diagonal | 32 taps; shortest solution 10
+248 | Final combinations | 5×5 shaped reef | 2 linked pair, 1 caged coral | 32 taps; shortest solution 10
+249 | Final combinations | 4×4 shaped reef | ordinary coral only | 32 taps; shortest solution 4
+250 | Final combinations | 6×6 square reef | 1 linked trio, 1 whole-row, 1 whole-column, 1 burst, 1 caged coral, 2 pebble | 30 taps; shortest solution 13; SPECIAL; extra bonuses TBD

@@ -11,3 +11,11 @@ Glow-Light-and-Key.af — editable Affinity master for the sea-glass lightbulb a
 Current-Adder.af / Current-Adder.svg: centered coral plus badge at (50,50), matching ReefCurrentArt.currentAdder. Current-Changer remains unchanged.
 
 Future-Teller.af / Future-Teller.svg: editable crystal-reef glimpse icon. Matching native ReefPowerupArt.futureTeller layers in ReefIcons.swift. Shows a possible final Bloom arrangement; preserve later master edits.
+
+Movable-Cover.svg — approved November 12, 2026. Editable transparent sea-glass
+dome with a small shell handle and gold rim. Named vector layers preserve the
+glass translucency so covered coral remains visibly lit or unlit.
+Movable-Cover-Approved-Sheet.svg / .png show the exact approved artwork and board
+context. Introduced at level 201 on November 13, 2026. The MovableCover image
+catalog contains the approved SVG unchanged. Protective-Cover.svg remains
+preserved as the earlier design.

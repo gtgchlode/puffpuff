@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="840" viewBox="218 114 82 90">
+  <g id="Hidden-room-collapsed-wall">
+    <g id="Fractured-plaster">
+      <path id="hidden-room-fractures" d="M 250 139 L 245 132 L 242 124 L 233 124 M 242 124 L 245 118 M 273 139 L 280 134 L 285 125 L 284 119 M 285 125 L 287 125.5 M 234 150 L 227 150 L 222 153" fill="none" stroke="#829F8B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-broken-edge" d="M 235 180 L 235 163 L 238 157 L 234 150 L 241 148 L 242 138 L 250 139 L 254 130 L 261 134 L 269 129 L 273 139 L 281 138 L 281 149 L 289 155 L 286 163 L 291 177 L 285 184 L 244 187 Z" fill="#D4D4B8" stroke="#799786" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-recess" d="M 244 177 L 243 163 L 249 158 L 246 149 L 255 147 L 260 140 L 266 145 L 274 144 L 273 155 L 280 161 L 277 178 Z" fill="#73978A" stroke="#658678" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-plaster-gleams" d="M 240 166 L 240 175 M 247 143 L 252 144 M 266 136 L 269 141 M 282 163 L 284 174" fill="none" stroke="#E6E2C6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Rubble-ground-shadow">
+      <path id="hidden-room-contact-shadow" d="M 229 190 C 232 184 283 183 297 190 C 304 198 244 200 231 195 C 228 194 227 192 229 190 Z" fill="#CCBE98" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Back-rubble">
+      <path id="hidden-room-upper-block" d="M 252 153 Q 251 149 256 148 L 266 149 Q 270 150 269 155 L 265 162 Q 261 164 255 161 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-upper-face" d="M 256 152 L 265 153 M 256 154 L 258 158" fill="none" stroke="#E4E3C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-block" d="M 238 167 Q 235 162 240 159 L 250 157 Q 254 157 255 162 L 254 174 L 243 178 Q 239 176 238 172 Z" fill="#DDD9BE" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-face" d="M 242 163 L 250 161 M 242 166 L 243 171" fill="none" stroke="#EEE5CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-block" d="M 269 164 L 275 156 Q 278 153 282 158 L 288 167 Q 290 173 284 176 L 272 175 Q 268 171 269 164 Z" fill="#B2BBA9" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-face" d="M 274 165 L 278 160 L 282 166" fill="none" stroke="#D5DAC1" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Front-rubble">
+      <path id="hidden-room-center-block" d="M 252 170 L 263 162 Q 267 160 271 164 L 278 176 Q 280 180 275 184 L 260 188 Q 254 187 251 181 Q 249 176 252 170 Z" fill="#DDD9BE" stroke="#678377" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-center-face" d="M 255 172 L 264 166 L 269 169 M 255 175 L 255 179" fill="none" stroke="#EEE5CB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-foot-block" d="M 233 181 L 240 174 Q 244 171 248 176 L 253 186 Q 255 191 250 193 L 236 194 Q 231 192 231 188 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-left-foot-face" d="M 236 183 L 242 177 L 245 180" fill="none" stroke="#E6E4C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-foot-block" d="M 275 182 L 282 175 Q 285 172 289 178 L 294 187 Q 295 192 290 194 L 276 194 Q 271 191 275 182 Z" fill="#C4CBB6" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-right-foot-face" d="M 278 184 L 284 178 L 287 182" fill="none" stroke="#E6E4C9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-flat-front-block" d="M 251 190 Q 252 186 257 186 L 269 187 Q 275 188 274 193 Q 273 197 268 197 L 254 197 Q 249 196 251 190 Z" fill="#D8CDB0" stroke="#678377" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-front-face" d="M 256 190 L 267 191" fill="none" stroke="#EDE1C2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="Small-plaster-chips">
+      <path id="hidden-room-chip-left" d="M 226 195 L 229 191 L 232 196 Z" fill="#DAD6B8" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-chip-right" d="M 217 197 L 220 193 L 223 197 Q 220 199 217 197 Z" fill="#C4CBB2" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="hidden-room-chip-front" d="M 258 201 L 261 198 L 264 201 Z" fill="#DAD6B8" stroke="#8A9C84" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

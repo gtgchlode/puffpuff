@@ -3,13 +3,26 @@ PuffPuff: Glow Puzzle — storm, home and friends
 1. THE FADED GARDEN · 50–100 Glow wins · playable
 A storm scattered the reef and put out its coral lights. PuffPuff follows the dark
 trail, relights three gardens, and restores his cottage so it feels like home again.
-Goal bar: mystery house outline + ?, then a check. Tap for the brief story/tasks.
+The explored map keeps one house marker at the cottage's final spot: a silhouette
+and ? while it is hidden, replaced by the cottage when found. The goal bar tracks
+garden lights and story text without duplicating a second mystery-house marker.
 Required route: 220 Lumes (about 55–74 wins at 3–4 Lumes each); straightforward 242.
 Optional treasure chests and furnishings cost extra. No extra completion requirement.
 
-2. THE HIDDEN REEF · 75–125 Glow wins · planned
-PuffPuff lights hidden coral paths and rescues Bailey, a little clownfish lost in
-the dark. Bailey is the new name for the draft previously called Bubba.
+2. THE HIDDEN REEF · 75–125 Glow wins · playable
+PuffPuff searches the reef for Bailey, a little clownfish lost in the dark. Like
+World 1's search for the cottage, the player explores coves, can backtrack, and
+uncovers clues along the way that point toward Bailey. Clues are interactive
+discoveries with a short PuffPuff thought bubble; they guide the search without
+becoming a beacon checklist. Bailey is the new name for the draft previously
+called Bubba. No Bailey rescue is pre-awarded, and his draft artwork stays out of
+the game until approved. The route branches between the shell shelf and kelp
+pocket, then passes through two coral arches before Bailey's hidden hollow. Clue
+shells are free to inspect; opening passages uses the existing Lume cost range.
+World 2 has its own local map. The expanded map marks the entrance portal clearly,
+shows portals for each world, and lets players travel between the built worlds;
+later-world portals stay sealed until those worlds are built. Clue thoughts remain
+visible until dismissed or until PuffPuff leaves that cove.
 
 3. THE DEEP BLUE · planned
 Awaken deep coral lights and guide a baby sea turtle back to its mom.
@@ -20,7 +33,7 @@ Light a safe route through kelp and rescue Seabiscuit the seahorse.
 Earlier 100–150-win target remains provisional until this later world is designed.
 
 Targets are rounds needed per world, not exclusive ranges of puzzle numbers.
-Only 100 Glow levels and the first Trail are currently built.
+Glow levels 1–185 and the first two Trails are currently built.
 
 HOME
 Visit after relighting the cottage. Existing owners retain access. The shop opens

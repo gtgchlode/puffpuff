@@ -4,6 +4,14 @@ First-Reef-Art.af is the editable Affinity master. First-Reef-Art.svg and
 First-Reef-Art.png are the matching portable sheet and preview. Individual
 SVGs have transparent backgrounds; chest accents are mint, coral and gold,
 each with closed/open poses. Named vector layers match Art/TrailArt.swift.
+The enemy school has bare russet heads, narrow wary eyes, hooked bills and
+ragged mantles in editable Affinity paths. Native motion follows PuffPuff's
+shared ReefMotion choreography for breathing, blinks, glances, tail and fin
+paddles. The fish hold a loose school while paddling and drifting by a few pixels
+on independent current arcs, with a short dart when startled.
+
+Clearing the main Kelp grove passage uncovers a trampled shell-roof home clue.
+The first reef's story is about searching for PuffPuff's home.
 
 Gentle-Current.gif previews the subtle live coral and kelp motion. The app
 animates the original vector paths, with each kelp frond rooted separately;

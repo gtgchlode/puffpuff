@@ -42,6 +42,22 @@ struct ReefQuestView: View {
         case "frond-cache": "Frond hollow"
         case "lantern-cache": "Buried lantern"
         case "pearl-cache": "Pearl hideaway"
+        case "w2-entry": "The Hidden Reef"
+        case "w2-shell-shelf": "Shell shelf"
+        case "w2-kelp-pocket": "Quiet kelp pocket"
+        case "w2-whisper-pool": "Whisper pool"
+        case "w2-silt-basin": "Silt basin"
+        case "w2-sea-glass-cove": "Sea-glass cove"
+        case "w2-sound-shell": "Sounding shell"
+        case "w2-shimmer-ledge": "Shimmer ledge"
+        case "w2-singing-coral": "Singing coral"
+        case "w2-bubble-cut": "Bubble cut"
+        case "w2-deep-current": "Deep current"
+        case "w2-ripple-run": "Ripple run"
+        case "w2-coral-arch": "Coral arch"
+        case "w2-shell-tunnel": "Shell tunnel"
+        case "w2-anemone-arch": "Anemone arch"
+        case "w2-bailey-hollow": "Hidden hollow"
         default: "Quiet cove"
         }
     }
@@ -120,7 +136,7 @@ struct ReefQuestView: View {
                 if cost > 0 {
                     ReefClearanceLabel(destination: destination, cost: cost, compact: true)
                 } else {
-                    Text(known ? Self.areaName(destination.id) : "Explore")
+                    Text(destination.id == "w2-entry" ? "The Hidden Reef" : known ? Self.areaName(destination.id) : "Explore")
                         .reefFont(size: 11, weight: .semibold).lineLimit(1).minimumScaleFactor(0.85)
                         .padding(.horizontal, 16).padding(.vertical, 9)
                         .background(MembraneShape().fill(ReefTheme.glass.opacity(0.94)))
@@ -129,7 +145,7 @@ struct ReefQuestView: View {
         }
         .buttonStyle(ReefButtonStyle(kind: .navigation))
         .disabled(!enabled)
-        .accessibilityLabel(cost > 0 ? "\(destination.actionLabel), \(cost) Lumes" : known ? "Swim to \(Self.areaName(destination.id))" : "Explore an unknown path")
+        .accessibilityLabel(cost > 0 ? "\(destination.actionLabel), \(cost) Lumes" : destination.id == "w2-entry" ? "Enter The Hidden Reef" : known ? "Swim to \(Self.areaName(destination.id))" : "Explore an unknown path")
     }
 
     /// Separate adjacent exits into eight shore positions, keeping targets clear of the fish.
@@ -312,7 +328,11 @@ enum ReefQuestArt {
                     TrailArt.draw(.food, in: world, at: CGPoint(x: p.x, y: p.y), size: 68, time: time)
                 }
             case .home:
-                CoralHomeArt.draw(in: world, at: CGPoint(x: node.point.x, y: node.point.y), scale: 0.47, open: progress.food.count == 3)
+                if progress.coveSearches?.contains("home:2") == true {
+                    CoralHomeArt.draw(in: world, at: CGPoint(x: node.point.x, y: node.point.y), scale: 0.47, open: progress.hasRestoredHome)
+                } else {
+                    TrailArt.draw(.sandpit,in:world,at:CGPoint(x:p.x,y:p.y),size:86,time:time)
+                }
             case .path: break
             }
         }
@@ -464,7 +484,7 @@ enum ReefRestorationArt {
             c.fill(Path(ellipseIn:.init(x:x,y:y,width:1.2,height:0.8)),with:.color(Color(hex:0xB4B49A).opacity(0.65)))
         }
     }
-    static func homeMarker(in context:GraphicsContext,at point:CGPoint,size:Double,restored:Bool) {
+    static func homeMarker(in context:GraphicsContext,at point:CGPoint,size:Double,located:Bool=false,restored:Bool) {
         var c=context;c.translateBy(x:point.x-size/2,y:point.y-size/2);c.scaleBy(x:size/100,y:size/100)
         let ink=restored ? ReefTheme.gold:ReefTheme.ink
         var house=Path();house.move(to:.init(x:20,y:44));house.addLine(to:.init(x:20,y:85))
@@ -474,21 +494,22 @@ enum ReefRestorationArt {
         house.addCurve(to:.init(x:35,y:22),control1:.init(x:53,y:3),control2:.init(x:34,y:7))
         house.addCurve(to:.init(x:13,y:36),control1:.init(x:21,y:16),control2:.init(x:11,y:23))
         house.addCurve(to:.init(x:20,y:44),control1:.init(x:1,y:39),control2:.init(x:9,y:52));house.closeSubpath()
-        c.fill(house,with:.color(ink.opacity(0.06)))
+        c.fill(house,with:.color(ink.opacity(located ? 0.2 : 0.06)))
         c.stroke(house,with:.color(ink),style:.init(lineWidth:3.4,lineCap:.round,lineJoin:.round))
         if restored {
             var check=Path();check.move(to:.init(x:35,y:61));check.addLine(to:.init(x:46,y:71));check.addLine(to:.init(x:66,y:48))
             c.stroke(check,with:.color(ink),style:.init(lineWidth:5,lineCap:.round,lineJoin:.round))
-        } else {
+        } else if !located {
             c.draw(Text("?").font(.custom("ChalkboardSE-Bold",size:43)).foregroundColor(ink),at:.init(x:51,y:59))
         }
     }
 }
 
 struct ReefMysteryHome:View {
+    var located=false
     var restored=false
     var body:some View {
-        Canvas {c,s in ReefRestorationArt.homeMarker(in:c,at:.init(x:s.width/2,y:s.height/2),size:min(s.width,s.height),restored:restored)}
+        Canvas {c,s in ReefRestorationArt.homeMarker(in:c,at:.init(x:s.width/2,y:s.height/2),size:min(s.width,s.height),located:located,restored:restored)}
             .accessibilityHidden(true)
     }
 }

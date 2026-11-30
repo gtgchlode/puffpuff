@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+    <clipPath id="Mama-turtle-three-quarter--shell-clip" clipPathUnits="userSpaceOnUse">
+      <path d="M 53 162 C 59 132 89 104 127 104 C 164 103 194 122 207 153 C 189 178 148 193 110 186 C 88.667 184.667 69.667 176.667 53 162 Z " />
+    </clipPath>
+  </defs>
+  <g id="Mama-turtle-three-quarter--Mama-turtle">
+    <g id="Mama-turtle-three-quarter--tail-joint" data-motion="tail" data-pivot="63 174">
+      <path id="Mama-turtle-three-quarter--tail" d="M 67 164 C 44 153 30 161 35 173 C 40.333 179.667 50.667 182.667 66 182 L 67 164 Z " fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    </g>
+    <g id="Mama-turtle-three-quarter--far-flipper-joint" data-motion="far-fin" data-pivot="202 174">
+      <path id="Mama-turtle-three-quarter--far-flipper" d="M 201 164 C 229 168 248 197 238 213 C 227 229 204 204 194 181 L 201 164 Z " fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    </g>
+    <g id="Mama-turtle-three-quarter--back-flipper-joint" data-motion="back-fin" data-pivot="85 180">
+      <path id="Mama-turtle-three-quarter--back-flipper" d="M 83 173 C 61 169 35 201 32 220 C 32 236 64 223 88 198 L 99 185 L 83 173 Z " fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-three-quarter--back-flipper-glint" d="M 64 200 Q 54 213 45 217" fill="none" stroke="#BBDDB7" stroke-width="3" />
+    </g>
+    <path id="Mama-turtle-three-quarter--belly" d="M 60 163 C 104.667 157.667 151.333 159.667 200 169 L 197 200 C 155 220 91 202 62 184 L 60 163 Z " fill="#DDEAB8" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-three-quarter--belly-ridges" d="M 79 182 C 115 196.667 150 199 184 189" fill="none" stroke="#97BF91" stroke-width="3" />
+    <path id="Mama-turtle-three-quarter--neck" d="M 184 114 L 224 116 C 221 144 219 168 198 191 L 175 184 C 187.667 164.667 190.667 141.333 184 114 Z " fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-three-quarter--neck-highlight" d="M 209 130 C 209 146 205.333 159.333 198 170" fill="none" stroke="#CBE1B6" stroke-width="4" />
+    <path id="Mama-turtle-three-quarter--shell" d="M 53 162 C 59 132 89 104 127 104 C 164 103 194 122 207 153 C 189 178 148 193 110 186 C 88.667 184.667 69.667 176.667 53 162 Z " fill="url(#teal)" stroke="#111510" stroke-width="3.8" />
+    <path id="Mama-turtle-three-quarter--shell-plates" d="M 62 129 L 96 142 L 92 176.606317 M 96 142 L 135 119 L 169 140 L 157 178.387287 M 135 119 L 130 100 M 169 140 L 208 146 M 169 140 L 195 159.560584" fill="none" stroke="#93C9AD" stroke-width="3" clip-path="url(#Mama-turtle-three-quarter--shell-clip)" />
+    <path id="Mama-turtle-three-quarter--shell-rim" d="M 64 164 C 102 188 161 190 198 157" fill="none" stroke="#B4D9B2" stroke-width="3.5" clip-path="url(#Mama-turtle-three-quarter--shell-clip)" />
+    <path id="Mama-turtle-three-quarter--shell-shine" d="M 83 124 C 95.667 116.667 107.667 113.333 119 114" fill="none" stroke="#8ACBB0" stroke-width="3.5" clip-path="url(#Mama-turtle-three-quarter--shell-clip)" />
+    <path id="Mama-turtle-three-quarter--shell-outline" d="M 53 162 C 59 132 89 104 127 104 C 164 103 194 122 207 153 C 189 178 148 193 110 186 C 88.667 184.667 69.667 176.667 53 162 Z " fill="none" stroke="#111510" stroke-width="3.8" />
+    <g id="Mama-turtle-three-quarter--near-flipper-joint" data-motion="near-fin" data-pivot="174 181">
+      <path id="Mama-turtle-three-quarter--near-flipper" d="M 170 172 C 150 178 133 203 121 230 C 108 258 123 262 145 244 C 164 230 181 206 185 190 C 186.333 181.333 181.333 175.333 170 172 Z " fill="url(#green)" stroke="#111510" stroke-width="3.8" />
+      <path id="Mama-turtle-three-quarter--near-flipper-glint" d="M 168 190 C 160.667 208 149 224.333 133 239" fill="none" stroke="#BBDDB7" stroke-width="3.2" />
+    </g>
+    <g id="Mama-turtle-three-quarter--head-joint" data-motion="head" data-pivot="216 99">
+      <path id="Mama-turtle-three-quarter--head" d="M 170 101 C 170 73 190 53 218 54 C 244 55 263 71 265 93 C 268 117 250 137 226 142 C 198 148 170 129 170 101 Z" fill="url(#green)" stroke="#111510" stroke-width="4" />
+      <g id="Mama-turtle-three-quarter--left-eye">
+        <ellipse id="Mama-turtle-three-quarter-left-eye--warm-white" cx="204" cy="90" rx="17.7" ry="19.8" fill="#FFFEF6" stroke="#111510" stroke-width="2.38" />
+        <ellipse id="Mama-turtle-three-quarter-left-eye--colored-iris" cx="204.127" cy="90.792" rx="11.505" ry="13.266" fill="#55AC9D" stroke="#111510" stroke-width="1.27" />
+        <ellipse id="Mama-turtle-three-quarter-left-eye--dark-pupil" cx="204.659" cy="91.069" rx="7.611" ry="8.712" fill="#172326" />
+        <ellipse id="Mama-turtle-three-quarter-left-eye--large-glint" cx="207.774" cy="86.258" rx="2.602" ry="3.049" fill="#FFFFFF" />
+        <ellipse id="Mama-turtle-three-quarter-left-eye--small-glint" cx="201.012" cy="95.881" rx="0.938" ry="0.97" fill="#FFF5DE" />
+      </g>
+      <g id="Mama-turtle-three-quarter--right-eye">
+        <ellipse id="Mama-turtle-three-quarter-right-eye--warm-white" cx="239.845749" cy="88.700013" rx="15.6457164" ry="18.5000025" fill="#FFFEF6" stroke="#111510" stroke-width="2.15657172" />
+        <ellipse id="Mama-turtle-three-quarter-right-eye--colored-iris" cx="239.75060613" cy="89.4400131" rx="10.16971566" ry="12.395001675" fill="#55AC9D" stroke="#111510" stroke-width="1.15228587" />
+        <ellipse id="Mama-turtle-three-quarter-right-eye--dark-pupil" cx="240.219977622" cy="89.699013135" rx="6.727658052" ry="8.1400011" fill="#172326" />
+        <ellipse id="Mama-turtle-three-quarter-right-eye--large-glint" cx="242.973835137" cy="85.202983956" rx="2.300343168" ry="2.849000385" fill="#FFFFFF" />
+        <ellipse id="Mama-turtle-three-quarter-right-eye--small-glint" cx="236.996748615" cy="94.195042314" rx="0.828800112" ry="0.907028694" fill="#FFF5DE" />
+      </g>
+      <ellipse id="Mama-turtle-three-quarter--left-cheek" cx="191" cy="117" rx="7" ry="4.6" fill="#E7AC97" />
+      <ellipse id="Mama-turtle-three-quarter--right-cheek" cx="252" cy="111" rx="6" ry="4" fill="#E7AC97" />
+      <path id="Mama-turtle-three-quarter--smile" d="M 211 121 C 223 131.667 234.333 130.333 245 117" fill="none" stroke="#111510" stroke-width="3" />
+      <path id="Mama-turtle-three-quarter--head-glint" d="M 197 66 C 207.667 62.667 217 62.667 225 66" fill="none" stroke="#C6E1BF" stroke-width="3.5" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300">
+  <title>Bailey · front</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB23E" />
+      <stop offset="1" stop-color="#F99A2F" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD06B" />
+      <stop offset="1" stop-color="#F8BA49" />
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6E5A3" />
+      <stop offset="1" stop-color="#ACD18F" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCEAA" />
+      <stop offset="1" stop-color="#82B797" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#469D88" />
+      <stop offset="1" stop-color="#287D70" />
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CF7C" />
+      <stop offset="1" stop-color="#EAB768" />
+    </linearGradient>
+  </defs>
+  <g id="Bailey-front--Bailey-front" stroke-linecap="round" stroke-linejoin="round">
+    <path id="Bailey-front--top-fin" d="M 134 81 C 129 47 166 42 167 80 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bailey-front--lower-fin" d="M 133 224 C 134 254 165 260 172 225 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bailey-front--left-fin" d="M 91 151 C 68 136 43 138 44 157 C 46 180 65 194 80 184 L 100 171 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" />
+    <path id="Bailey-front--right-fin" d="M 91 151 C 68 136 43 138 44 157 C 46 180 65 194 80 184 L 100 171 Z" fill="url(#orange)" stroke="#111510" stroke-width="3.8" transform="translate(300 0) scale(-1 1)" />
+    <path id="Bailey-front--left-fin-glint" d="M 61 153 Q 57 164 69 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+    <path id="Bailey-front--right-fin-glint" d="M 239 153 Q 243 164 231 175" fill="none" stroke="#FFE7A0" stroke-width="4" />
+    <ellipse id="Bailey-front--white-body-band" cx="150" cy="153" rx="74" ry="78" fill="#FFF4D7" stroke="#111510" stroke-width="4" />
+    <ellipse id="Bailey-front--orange-face" cx="150" cy="159" rx="65" ry="66" fill="url(#orange)" stroke="#111510" stroke-width="3" />
+    <path id="Bailey-front--lower-face-warmth" d="M 95 184 Q 150 211 205 184 C 196 213 175 225 150 225 C 125 225 104 213 95 184 Z" fill="#FFC466" stroke="none" />
+    <g id="Bailey-front--left-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Bailey-front--warm-white" cx="124" cy="146" rx="19.549999999999997" ry="21.275" fill="#FFFEF6" stroke="#111510" stroke-width="2.5875" />
+      <ellipse id="Bailey-front--colored-iris" cx="125.46625" cy="146.851" rx="12.707499999999998" ry="14.25425" fill="#B98453" stroke="#111510" stroke-width="1.38" />
+      <ellipse id="Bailey-front--dark-pupil" cx="126.05275" cy="147.14885" rx="8.4065" ry="9.360999999999999" fill="#172326" stroke="none" />
+      <ellipse id="Bailey-front--large-glint" cx="129.49355" cy="141.979025" rx="2.8738499999999996" ry="3.27635" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Bailey-front--small-glint" cx="122.02545" cy="152.318675" rx="1.03615" ry="1.042475" fill="#FFF5DE" stroke="none" />
+    </g>
+    <g id="Bailey-front--right-eye" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse id="Bailey-front--warm-white" cx="176" cy="146" rx="19.549999999999997" ry="21.275" fill="#FFFEF6" stroke="#111510" stroke-width="2.5875" />
+      <ellipse id="Bailey-front--colored-iris" cx="177.46625" cy="146.851" rx="12.707499999999998" ry="14.25425" fill="#B98453" stroke="#111510" stroke-width="1.38" />
+      <ellipse id="Bailey-front--dark-pupil" cx="178.05275" cy="147.14885" rx="8.4065" ry="9.360999999999999" fill="#172326" stroke="none" />
+      <ellipse id="Bailey-front--large-glint" cx="181.49355" cy="141.979025" rx="2.8738499999999996" ry="3.27635" fill="#FFFFFF" stroke="none" />
+      <ellipse id="Bailey-front--small-glint" cx="174.02545" cy="152.318675" rx="1.03615" ry="1.042475" fill="#FFF5DE" stroke="none" />
+    </g>
+    <ellipse id="Bailey-front--left-cheek" cx="111" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+    <ellipse id="Bailey-front--right-cheek" cx="189" cy="181" rx="9" ry="5.7" fill="#F6AB97" stroke="none" />
+    <path id="Bailey-front--smile" d="M 135 187 Q 150 204 165 187" fill="none" stroke="#111510" stroke-width="3.6" />
+    <path id="Bailey-front--forehead-glint" d="M 127 106 Q 145 98 159 102" fill="none" stroke="#FFE7B3" stroke-width="4" />
+  </g>
+</svg>

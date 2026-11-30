@@ -1,3 +1,203 @@
+# Bud coral — November 23, 2026
+
+This supersedes the mini-board design for fresh attempts. Bud coral replaces all
+32 former mini levels, starting at 150; the other special tiles, footprints,
+tap allowances, 250-level cap and milestone rewards stay unchanged. Levels
+150–151 teach one bud, later boards use two, and 200/220/237/240/247 use three.
+There is no separate board, target pattern, numbered sequence or readiness hint.
+The small center mark changes from a closed bud to an open flower.
+
+A direct tap opens a closed bud only when every existing orthogonal coral
+neighbor is lit BEFORE that tap. Ignore water/pebbles; diagonals do not count.
+The bud itself may be lit or unlit. Every tap still sends the ordinary ripple,
+even if it cannot open. Open buds stay open while their lights keep toggling.
+Win by opening every bud AND lighting every coral. Lighters help light neighbors
+but never open buds. An opening costs a tap and cannot be refunded, including
+when the second same-coral tap opens it; ordinary undo and zero-tap rules remain.
+
+Schema 36 adds optional budCorals/openedBuds and recording initial/frame state.
+Content revision 18 upgrades zero-move mini boards with no purchased hints,
+glimpses, lighters or extra taps, including one already entered. Preserve its
+attempt/life flags. Played or paid-for attempts/checkpoints retain their exact
+mini rules, cells, resources and recordings until Restart or advancing. Legacy UI is a compact compatibility strip. Do not silently reset an
+in-progress phone save. Fresh Replay resets buds; Watch your moves displays the
+recorded openings. Hints minimize the entire order-dependent solution. Future
+Teller shows a final arrangement with the needed bud state. All-held buds remain
+solvable with a direct tap even if their ripple changes no lights.
+
+The introduction and World 2 library lesson are free, skippable, unguided practice:
+explain the neighbor rule and permanent opening once, accept every legal tap,
+and never require a prescribed sequence. New budCoral/budUndoTap local tutorial
+keys do not inherit the rejected mini tutorial. Bud lesson badges use a new ID.
+
+Tests/BudSolutions.json records exact routes and openings. Check with
+scripts/check-bud-corals.sh, check-mini-patterns.sh (retained compatibility),
+check-bloom-layouts.sh, check-bloom-playback.sh, check-future-teller.sh,
+check-glow-extension.sh, check-glow-school.sh, check-bloom-lives.sh and
+check-glow-path.sh, plus the native iOS build. Independent exhaustive BFS covers
+7,680 small-board states. Keep authoring candidates separate until inspected.
+
+# Trail edge and map corrections — November 21, 2026
+
+The Trail button says “Glow.” Keep extra header breathing room (24pt horizontal,
+14pt top, 10pt bottom) around rounded screen corners. Render the whole reef canvas
+behind horizontal safe areas; translate the live safe container into that canvas
+for controls and discoveries. A flat background alone must not fill a side gutter.
+Ignore reserved camera regions outside the cove when arranging discoveries.
+
+Clamp local swimming and action poses using PuffPuff's full sprite envelope,
+including after resizing. Keep area-transition travel continuous. The movable map
+avoids discovery artwork/prices, exits, schools and fold regions at rest. Prefer
+clear positions near its selected corner, shrinking when needed with a 48pt touch
+width where space permits. Start a drag at the visible resting position and retain
+that size until release. Keep the same scene identity, map corner and selection
+through folds. No save schema, progression, pricing or reward changes.
+
+Run check-trail-layouts.sh, check-glow-path.sh and iOS/macOS builds. Added regression
+coverage for asymmetric safe areas, whole-fish bounds, off-canvas camera exclusions,
+corner preference and 960 map placements. Use isolated simulator review saves.
+
+# Adaptive Trail viewport — November 19, 2026
+
+Trail fills the available safe-area width on iPad and wider iPhone windows. Glow
+keeps its separate 560-point board limit. Fit the Trail header to content: one row
+when it fits, the existing compact two-row arrangement otherwise. Do not branch
+or recreate the cove to change layouts; preserve the local swim, selected object,
+map corner and reveal state across resizing. World positions and paths follow the
+whole viewport while coral, discovery and character artwork grow only modestly.
+The mini-map stores its chosen corner rather than pixel offsets, so rotation keeps
+it on the same side. Keep the no-footer Trail and existing bottom safe-area clearance.
+iPhone supports portrait and both landscape directions; iPad retains all orientations.
+
+No save schema, progression, cost, reward, level or artwork-master change accompanies
+this layout pass. Run scripts/check-trail-layouts.sh and check-glow-path.sh, plus
+native iOS/macOS builds. The layout check covers every cove at compact, short/wide,
+tablet and multitasking sizes, including exits, school spacing, map bounds and travel.
+Use isolated simulator fixtures for visual review, never replace a player's save.
+Build with Xcode 27.1 or later for the reserved-region APIs; keep iOS 17 and macOS
+14 deployment targets. On iOS 27.1+, use live division/occlusion regions and their
+margins to keep discoveries, exits, map, school signs and popups clear of a fold.
+Keep drawings and hit targets on the same computed positions. Move discovery
+clusters together, with smaller artwork only when needed to fit a folded pane.
+Measure popup content; cap and scroll it inside one unobstructed pane. Water can
+bleed behind horizontal/bottom safe areas, but interactive controls stay inset.
+The pure layout check includes 800 folded discovery groups and tall popup bounds.
+Xcode 27.2 native iOS/macOS builds pass. Live review passed on iPad portrait/
+landscape, compact iPhone portrait/both landscapes, and Duo outer/flat inner/
+vertical and horizontal partial folds. Treasure selection survives fold/rotation;
+popups move into clear panes; the map retains its corner and still opens there.
+Use the dedicated iOS-27-2-iPhone19-4 runtime for the isolated Duo simulator.
+
+# Map-discovered Glow lessons — November 19, 2026
+
+This supersedes the same-day school locations and numbered lesson unlocks below.
+Glow school is at Coral crossing (lower), reached after roughly 15 Glow wins:
+the shortest path costs 46 Lumes, about 12–16 wins. Shell library is at Shell shelf
+(w2-shell-shelf) in World 2. Keep existing route costs and optional spending.
+An Explore sign enters/discovers each location for free. Explicit discovery enables
+its map book marker and revisit button; merely visiting the cove or completing
+Glow levels does not unlock lessons. World 1 teaches rows, 3x3 bottom corrections
+and 5x5 endings; World 2 teaches directional ripples, links and mini patterns.
+All three lessons at a discovered location are available. Mandatory special-tile
+introductions remain separate. Practice stays free and separate from campaign play.
+
+Save format 35 adds optional firstReef.discoveredSchools world IDs. Preserve older
+progress without automatically discovering a school. Validate each known school's
+visited area; save discovery atomically and roll back access on write failure.
+Discovery changes no Lumes, inventory, clearances, world goals or puzzle state.
+Run check-glow-school.sh, check-glow-path.sh, check-mini-patterns.sh and the native
+build. School checks include actual route pricing, independent discoveries,
+persistence, legacy migration, failure rollback and all existing teaching puzzles.
+
+# Glow schools and solving techniques — November 19, 2026
+
+This supersedes the early same-day lesson-library placement and first two lessons.
+Optional free lessons live at the Glow school at Lagoon edge (start) and the Shell
+library at the World 2 entrance (w2-entry). Both have a book-marked entrance sign
+using the approved blank Affinity sign, and a book marker/visit button on that
+world's explored map. No extra route, paid clearance, reward, save field or world
+gate is added. The Glow header lesson button is removed. Leaving school returns
+to the same saved reef; opening lessons pauses underlying gameplay.
+
+The first lessons teach actual solving techniques: Work down the rows after level
+4; Fix the bottom row (3x3) after 6; Five-wide endings (5x5) after 20. Directional,
+linked and mini-pattern lessons remain after 41/105/149. Guided examples follow
+the taught row method, not the shortest-solution hint order. Unguided challenges
+accept every legal tap. Another cycles all seven valid bottom patterns for each
+size. Reference cards show ON/OFF patterns and top-row correction columns counted
+from the left. Then chase down again. Never present this as a universal rule for
+shaped boards, special tiles or lighter-held coral. A plain, solvable 4x4 board
+needs no bottom correction after chasing; do not apply a 3x3/5x5 table to it.
+
+Lesson state remains disposable, with local practiced badges only. No inventory,
+lives, campaign taps, completion flags or rewards change. New technique IDs rows,
+bottom and fiveWide don't inherit the old ripples/overlap badges. Run
+scripts/check-glow-school.sh and the existing mini-pattern/path checks. Tests cover
+all 512 plain 3x3 starts, 256 larger scrambles, all 14 bottom corrections, every
+guided route, seven practice variants per size, unlocks and entrance/exit spacing.
+
+## Mini patterns and optional Glow lessons — November 19, 2026
+
+This supersedes the old ordered-color mini-board direction. All 32 authored mini
+boards (150–160 and the existing later mini-board levels) use miniPatternMatching.
+miniCells is their static four-light ON/OFF target, mapped to miniColorCorals with
+matching colors and numbers. Every normal ripple can help. Match all four at once;
+miniStep then latches at 1 and stays matched while the player lights the whole reef.
+There is no next-color instruction or prescribed opening. Matching spends the usual
+tap; that checkpoint cannot be refunded by an immediate second tap. Other undo rules
+and the zero-tap block remain. Lighters cannot hold an OFF target on before the match.
+
+Schema 34 and content revision 17 preserve started/completed legacy attempts and
+checkpoints, resources and recordings. Only untouched boards, fresh visits and Restart
+adopt new targets. Keep the legacy sequence decoder/rules for these retained attempts.
+Hints minimize the whole two-stage solution. Future Teller shows the final reef with
+the match already completed. Replay shows target/current lights together and pauses
+at the matching frame; Play continues. Free replay resets both goals.
+
+Glow lessons are optional and free from the Glow header after completing level 4.
+Unlock ripples/overlap/directions/links/pattern after levels 4/10/41/105/149. Each has a
+guided example and an unguided challenge. Use isolated puzzle values, never inventory,
+lives, rewards or campaign saves. Local practiced badges use puffpuff.strategy.finished;
+Debug reset clears them. A new miniPattern tutorial preference lets existing players
+see the redesigned introduction. The numbered level 150 remains a normal puzzle.
+
+Tests/MiniPatternSolutions.json records exact routes and counts. Independent BFS checks
+20,160 starting states/targets and three rule combinations against the production
+solver. Run scripts/check-mini-patterns.sh with layout, playback and Future Teller
+checks. scripts/make-mini-patterns.swift writes candidate JSON/audit to explicit output
+paths; inspect before replacing authored content. Earlier level-generation scripts
+predate this revision: preserve these approved mini targets if authoring later levels.
+
+# Direct house interaction — November 15, 2026
+
+Room furniture uses tap to interact and press-and-hold/drag to move; releasing a
+valid placement saves it. Rug and heart chandelier are ordinary free owned items,
+with the same crate placement/storage controls, never visibility switches. Their
+editable Affinity masters remain in Design/CoralHome/Modular-Room. Windows are fixed.
+Keep legacy hiddenDecorations readable as stored furniture. Optional decorationPlacements
+stores new positions without changing purchases, balances or puzzle/trail progress.
+The shellSeat saved ID now displays Shell bed. Tapping an available bed makes
+PuffPuff swim to its cushion and lie down with closed eyes. A reservation covers
+approach and rest for either PuffPuff or a visiting friend; never evict a friend by
+tapping the bed. Guests choose bed visits on their own wander schedule. Moving or
+storing the bed releases occupancy, and tapping elsewhere gets PuffPuff up. These
+are presentation interactions with no rewards. Keep unavailable future friends hidden.
+
+# Life refill Live Activity — November 10, 2026
+
+Natural lives refill every 10 minutes up to five. Preserve an existing saved
+nextLifeAt deadline, including an older five-minute deadline; subsequent intervals
+use ten minutes. No save-schema change, reset, extra grants or changes to losses.
+iOS 17+ has a local ActivityKit/WidgetKit extension for Dynamic Island and Lock
+Screen. It shows the saved next-life countdown and PuffPuff with the custom heart
+when ready. Use approved PipPaths, not new character artwork. Full/overflow balances
+and active unlimited lives hide the activity. Respect system settings and dismissal.
+Only committed state drives the activity; failed/blocked saves cannot show a new
+grant. The widget never reads or writes the game save. No push server, background
+timer entitlement or notification permission. iOS controls stale-state redraw while
+suspended; the system countdown stops at zero. Reconcile elapsed refills through
+the existing save logic when active. macOS 14 remains supported without ActivityKit.
+
 # App Store title — November 9, 2026
 
 The exact App Store listing title is **PuffPuff: Glow Puzzle**. This is a store-only name.
@@ -132,12 +332,13 @@ Power-ups are single-use items. Placement can be reversible before an item is us
   - The visible Hint count spends one; the adjacent + opens an inline refill panel that leaves the board visible. A zero balance also opens this panel when a useful hint is requested.
 - [x] **Collectible lighters.** Existing Trail sources remain, plus one lighter on the first clear of every seventh Bloom (7, 14, 21…). No replay farming or retroactive grants. It joins the floating reward bubbles and first-pickup explanation, then stays in the Bloom bag.
 - [x] **Lighter.** One collected lighter turns a chosen sleepy coral on without changing its neighbors or spending a tap. It stays lit for this attempt; normal taps can still originate there and affect its neighbors. This preserves solvability and hints use the same held-on rule. Canceling selection spends nothing; tapping a lit coral/pebble/gap spends nothing. Can rescue an out-of-taps board. Restart clears the held-on tiles without refunding spent lighters. Debit, tile and any win rewards save atomically; checkpoints preserve them.
-- [ ] **Required protective cover levels (after level 185).** A board supplies one permanent cover; it is not a collectible, prize, purchase or inventory item. The cover must always sit on one coral and can move between coral without a tap cost. It blocks that coral's flips for as long as it is there; never consume it. Design the board around needing the cover, with a verified solution including cover placements/moves. Hints can mark the required cover destination with × before giving the next coral tap. Teach it in a short unnumbered practice. Keep it out of levels 1–185 and the current prize pool.
+- [x] **Required protective cover levels (introduce at level 201).** A board supplies one permanent cover; it is not a collectible, prize, purchase or inventory item. The cover must always sit on one coral and can move between coral without a tap cost. It blocks that coral's flips for as long as it is there; never consume it. Every cover board has a verified solution including cover moves. One hint marks the required cover destination with ×, then reveals the next coral tap. A short unnumbered practice teaches it. Keep it out of levels 1–200 and the current prize pool.
+  - Artwork approved November 12, 2026 and implemented November 13: `Design/Powerups/Movable-Cover.svg`, a clear sea-glass dome with a shell handle and gold rim. The coral's lit/unlit state stays visible. `Movable-Cover-Approved-Sheet.svg/.png` records the approved appearance. Preserve the earlier `Protective-Cover.svg`. Native rendering uses the approved SVG asset. Save format 33, hints, Future Teller, tap reversal, playback, restart and free practice preserve cover state.
   - A one-flip collectible was rejected: an audit of current 1–60 found 46 boards with unsafe positions (605 of 888 coral positions). After a blocked flip these positions cannot recover using normal taps alone. This is a mathematical placement audit, not a player failure rate. Do not restore that collectible implementation.
 
 ## Level difficulty
 
-- [x] **Playable through 185.** Levels 1–185 are playable. Stop progression at 185 and offer an explicit replay or Home. Never erase older progress beyond the current limit.
+- [x] **Playable through 250.** Levels 1–250 are playable. Stop progression at 250 and offer an explicit replay or Home. Preserve the original 1–185 entries and all existing progress. Levels 201–250 contain exactly 16 mini-board levels; cover starts at 201. Starting allowances taper from 40 at 200 to 30 at 250. Full combinations and proven shortest solutions are in `GLOW_LEVELS_186-250.txt`.
 
 
 - [x] **Expanded linked coral groups.** Revised levels 161–185 keep each linked group to two or three coral, mostly one group per board with occasional two-pair boards. Level 170 introduces the trio. Mix links with existing pebbles, directional, diagonal, line, burst and cage tiles; levels 165 (burst plus pebbles) and 180 (whole-row plus up/down) are link-free palate cleansers. Level 185 pairs a trio with a separate pair. Each link group shares a hue and a centered same-color symbol on every member, with no connector line. All levels keep 42 taps.
@@ -173,7 +374,7 @@ Build only the first playable reef before creating further courses. Use the user
 
 The latest life rules were selected by the user on October 27, 2026; these supersede the earlier upfront charge.
 
-- [x] **Lives are lost on failure/abandonment only.** Start and win freely; lose one for exhausting taps, restarting or discarding an unfinished attempt. A saved `lifeLossHandled` flag prevents charging twice for the same attempt after more moves/restart/relaunch. Pause and Trail preserve the board without a charge. New attempts require a positive balance or boost. Refill one every 5 minutes to 5; gifts can exceed 5. Format 12 retains balances and grandfathers prepaid format-11 attempts.
+- [x] **Lives are lost on failure/abandonment only.** Start and win freely; lose one for exhausting taps, restarting or discarding an unfinished attempt. A saved `lifeLossHandled` flag prevents charging twice for the same attempt after more moves/restart/relaunch. Pause and Trail preserve the board without a charge. New attempts require a positive balance or boost. Refill one every 10 minutes to 5; gifts can exceed 5. Format 12 retains balances and grandfathers prepaid format-11 attempts.
 - [x] **Restart confirmation.** The button says Restart. Its confirmation shows lives and the applicable one-life cost. At zero, Watch an ad in Restart gives 1 life and restarts atomically; the separate lives sheet gives 3 lives and keeps the current board. Free offline previews for now, no real ad/payment calls.
 - [x] **Refill lives gift.** The mint chest grants 2 lives. Gifts may exceed the natural cap of 5; regeneration pauses at or above 5.
 - [x] **Unlimited lives boost.** Normal pickups activate immediately, refill lives to at least five and give 15 real-time minutes. Preserve overflow lives. The gold chest guarantees this type; first Bloom clears above level 4 and one-time Trail finds have a 3% chance; a separate 5% reward refills lives without unlimited time. A separate 0.5% chance grants a rare saved boost, activated from Bloom/Settings → Lives & boosts. Stable saved-seed/event rolls prevent rerolling. Expiry persists across relaunch/backgrounding, activations extend remaining time and protected attempts stay protected until finished. Preserve old stored items. Only the saved variant is fully gold and sparkly; the normal heart stays mint.

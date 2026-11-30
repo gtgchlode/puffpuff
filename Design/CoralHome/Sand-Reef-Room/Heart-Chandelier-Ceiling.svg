@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="660" viewBox="130 25 36 105">
+  <g id="Heart-chandelier">
+    <path id="ceiling-canopy" d="M 153 34.81416670155872 C 153 35.97396467613872 150.761423749 36.91416670155872 148 36.91416670155872 C 145.238576251 36.91416670155872 143 35.97396467613872 143 34.81416670155872 C 143 33.65436872697872 145.238576251 32.71416670155872 148 32.71416670155872 C 150.761423749 32.71416670155872 153 33.65436872697872 153 34.81416670155872 Z" fill="#EEDCB2" stroke="#65968B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="hanging-shell" d="M 148 35.21416670155872 L 148 109" fill="none" stroke="#7EA58C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="heart-eyelet" d="M 149.8 109 C 149.8 110.21502644956 148.99411254964 111.2 148 111.2 C 147.00588745036 111.2 146.2 110.21502644956 146.2 109 C 146.2 107.78497355044 147.00588745036 106.8 148 106.8 C 148.99411254964 106.8 149.8 107.78497355044 149.8 109 Z" fill="#EEDCB2" stroke="#B48676" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="shell" d="M 148 125 C 145 123 136 117 137 112 C 138 106 144 106 148 111 C 152 106 158 106 159 112 C 160 117 151 123 148 125 Z" fill="#F2AF9B" stroke="#B48676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="heart-gleam" d="M 140 112 C 141 109 144 110 145 111" fill="none" stroke="#FFE2C7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

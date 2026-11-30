@@ -20,13 +20,14 @@ struct PipPoseArtwork: View, Animatable {
     var inflation: Double
     var joy: Double
     var time = 0.0
-    var animatableData: AnimatablePair<Double, Double> {
-        get { AnimatablePair(inflation, joy) }
-        set { inflation = newValue.first; joy = newValue.second }
+    var resting = 0.0
+    var animatableData: AnimatablePair<AnimatablePair<Double,Double>,Double> {
+        get {AnimatablePair(AnimatablePair(inflation,joy),resting)}
+        set {inflation=newValue.first.first;joy=newValue.first.second;resting=newValue.second}
     }
     var body: some View {
         Canvas { context, size in
-            PipRenderer.drawPose(in: context, size: size, time: time, inflation: inflation, joy: joy)
+            PipRenderer.drawPose(in: context, size: size, time: time, inflation: inflation, joy: joy, resting: resting)
         }
     }
 }
@@ -41,7 +42,7 @@ enum PipRenderer {
         drawPose(in: context, size: size, time: time, inflation: happy ? 0 : puff, joy: happy ? 1 : 0)
     }
 
-    static func drawPose(in context: GraphicsContext, size: CGSize, time: Double, inflation: Double, joy: Double, chew: Double = 0) {
+    static func drawPose(in context: GraphicsContext, size: CGSize, time: Double, inflation: Double, joy: Double, chew: Double = 0, resting: Double = 0) {
         var root = context
         let scale = min(size.width / 320, size.height / 270)
         root.translateBy(x: (size.width - 320 * scale) / 2, y: (size.height - 270 * scale) / 2)
@@ -52,7 +53,7 @@ enum PipRenderer {
         root.rotate(by: .degrees(1.1 * ReefMotion.wave(time, period: 8000)))
         root.scaleBy(x: 1 - 0.004 * wave, y: 1 + 0.006 * wave)
         root.translateBy(x: -173, y: -144)
-        for part in parts(time: time, inflation: inflation, joy: joy, chew: chew) {
+        for part in parts(time: time*(1-resting*0.85), inflation: inflation, joy: joy, chew: chew, resting: resting) {
             var layer = root
             layer.concatenate(part.transform)
             layer.opacity = part.opacity
@@ -64,20 +65,20 @@ enum PipRenderer {
     }
 
     // Official Affinity paths are the resting pose; motion is added relative to it.
-    static func parts(time: Double = 0, inflation: Double, joy: Double, chew: Double = 0) -> [PipVectorPart] {
+    static func parts(time: Double = 0, inflation: Double, joy: Double, chew: Double = 0, resting: Double = 0) -> [PipVectorPart] {
         let artwork = PipPaths.parts(inflation: inflation)
-        let lid = ReefMotion.track(time, PipChoreography.blink)
+        let lid = max(resting,ReefMotion.track(time, PipChoreography.blink))
         let look = (ReefMotion.track(time, PipChoreography.look)
-                    - ReefMotion.track(0, PipChoreography.look)) * 0.55
-        let eyeCenters = Dictionary(uniqueKeysWithValues: artwork.compactMap { part -> (String, CGPoint)? in
+                    - ReefMotion.track(0, PipChoreography.look)) * 0.55 * (1-resting)
+        let eyeBounds = Dictionary(uniqueKeysWithValues: artwork.compactMap { part -> (String, CGRect)? in
             guard part.name == "left-eye-white" || part.name == "right-eye-white" else { return nil }
             let bounds = part.path.applying(part.transform).boundingRect
-            return (part.name.hasPrefix("left") ? "left" : "right", CGPoint(x: bounds.midX, y: bounds.midY))
+            return (part.name.hasPrefix("left") ? "left" : "right", bounds)
         })
         func waveDelta(period: Double, phase: Double = 0) -> Double {
             ReefMotion.wave(time, period: period, phase: phase) - ReefMotion.wave(0, period: period, phase: phase)
         }
-        return artwork.filter { $0.opacity > 0 }.map { original in
+        return artwork.filter { $0.opacity > 0 }.flatMap { original -> [PipVectorPart] in
             var part = original
             if chew>0 && (part.name.contains("mouth") || part.name.contains("smile")) {
                 let b=part.path.applying(part.transform).boundingRect
@@ -101,7 +102,20 @@ enum PipRenderer {
             }
             for side in ["left", "right"] {
                 let eyeLayer = part.name.hasPrefix("\(side)-eye-") || part.name == "\(side)-iris" || part.name == "\(side)-pupil"
-                guard eyeLayer, let center = eyeCenters[side] else { continue }
+                guard eyeLayer, let bounds = eyeBounds[side] else { continue }
+                let center = CGPoint(x: bounds.midX, y: bounds.midY)
+                let closed = min(1, max(0, (lid - 0.7) / 0.3))
+                part.opacity *= 1 - closed
+                if part.name == "\(side)-eye-white", closed > 0 {
+                    let eyelid = PipVectorPart(name: "\(side)-closed-eye",
+                        path: closedEyePath(in: bounds, resting: resting),
+                        fill: nil, stroke: outline, width: 3.1, opacity: closed)
+                    let blink = CGAffineTransform(translationX: center.x, y: center.y)
+                        .scaledBy(x: 1, y: 1 - lid * 0.96).translatedBy(x: -center.x, y: -center.y)
+                    part.transform = part.transform.concatenating(blink)
+                    return closed >= 1 ? [eyelid] : [part, eyelid]
+                }
+                if closed >= 1 { return [] }
                 if part.name != "\(side)-eye-white" {
                     part.transform = part.transform.concatenating(CGAffineTransform(translationX: look, y: 0))
                 }
@@ -109,8 +123,21 @@ enum PipRenderer {
                     .scaledBy(x: 1, y: 1 - lid * 0.96).translatedBy(x: -center.x, y: -center.y)
                 part.transform = part.transform.concatenating(blink)
             }
-            return part
+            return [part]
         }
+    }
+
+    /// A single rounded lid replaces the whole eye at closure. Keep the curve
+    /// inside the authored eye footprint; no iris, white or glint slivers remain.
+    static func closedEyePath(in bounds: CGRect, resting: Double) -> Path {
+        let rest = min(1, max(0, resting))
+        let y = bounds.midY + bounds.height * 0.03 * rest
+        var lid = Path()
+        lid.move(to: CGPoint(x: bounds.minX + bounds.width * 0.12, y: y))
+        lid.addCurve(to: CGPoint(x: bounds.maxX - bounds.width * 0.12, y: y),
+                     control1: CGPoint(x: bounds.minX + bounds.width * 0.29, y: y + bounds.height * (0.13 + 0.08 * rest)),
+                     control2: CGPoint(x: bounds.maxX - bounds.width * 0.29, y: y + bounds.height * (0.13 + 0.08 * rest)))
+        return lid
     }
 
     static func color(_ hex: UInt32) -> Color {
@@ -118,5 +145,45 @@ enum PipRenderer {
     }
     private static func pivot(x: Double, y: Double, degrees: Double) -> CGAffineTransform {
         CGAffineTransform(translationX: x, y: y).rotated(by: degrees * .pi / 180).translatedBy(x: -x, y: -y)
+    }
+}
+
+/// Shared sleep cue for PuffPuff and any visiting friend. Its clock belongs to
+/// the room, and a fixed pair of bubbles remains legible with Reduce Motion.
+struct ReefSleepBubbles: View {
+    let time: Double
+    var moving = true
+    var seed = 0.0
+
+    var body: some View {
+        Canvas { context, size in
+            var root = context
+            root.scaleBy(x: size.width / 80, y: size.height / 100)
+            for index in 0..<(moving ? 3 : 2) {
+                let phase = moving
+                    ? (time / 4800 + Double(index) / 3 + seed).truncatingRemainder(dividingBy: 1)
+                    : 0.22 + Double(index) * 0.44
+                let opacity = moving ? min(1, phase / 0.16, (1 - phase) / 0.22) : 0.85
+                let radius = 7 + phase * 5
+                let x = 22 + phase * 32 + (moving ? sin(phase * .pi * 2) * 3 : 0)
+                let y = 83 - phase * 66
+                let circle = Path(ellipseIn: .init(x: x-radius, y: y-radius, width: radius*2, height: radius*2))
+                var bubble = root
+                bubble.opacity = opacity
+                bubble.fill(circle, with: .color(.init(red: 0.91, green: 0.98, blue: 0.94).opacity(0.92)))
+                bubble.stroke(circle, with: .color(PipRenderer.color(0x659D95)), lineWidth: 1.5)
+                // Draw an upright little Z; mirroring a swimmer must not reverse it.
+                let half = radius * 0.36
+                var z = Path()
+                z.move(to: .init(x: x-half, y: y-half))
+                z.addLine(to: .init(x: x+half, y: y-half))
+                z.addLine(to: .init(x: x-half, y: y+half))
+                z.addLine(to: .init(x: x+half, y: y+half))
+                bubble.stroke(z, with: .color(PipRenderer.color(0x315D5A)),
+                              style: StrokeStyle(lineWidth: 1.7, lineCap: .round, lineJoin: .round))
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
